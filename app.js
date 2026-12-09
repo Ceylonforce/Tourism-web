@@ -1,5 +1,5 @@
 (function () {
-  const DATA = window.ESSENTIA_DATA;
+  const DATA = window.CEYLON_DATA;
   const isMobile = () => window.innerWidth <= 768;
 
   // 1. Initialize Lucide Icons
@@ -128,7 +128,7 @@
       });
     });
 
-    // Hero ESSENTIA scale & translate on scroll
+    // Hero CEYLON scale & translate on scroll
     gsap.to("#heroHeadline", {
       scale: 1.2,
       yPercent: -50,

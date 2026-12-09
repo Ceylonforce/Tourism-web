@@ -24,7 +24,7 @@ body {
   background-color: var(--cream);
   background-image: var(--noise-svg);
   color: var(--espresso);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -103,7 +103,7 @@ button {
 }
 
 .loading-brand {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 1.25vw;
   letter-spacing: 0.2em;
   color: var(--espresso);
@@ -129,7 +129,7 @@ button {
   position: fixed;
   bottom: 3vh;
   right: 4vw;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 10vw;
   line-height: 0.85;
   color: var(--espresso);
@@ -310,7 +310,7 @@ button {
   display: inline-block;
   width: fit-content;
   overflow: hidden;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 7vw;
   font-weight: 600;
   line-height: 90%;
@@ -404,7 +404,7 @@ button {
 }
 
 .one-cover-headline {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 17.3vw;
   font-weight: 600;
   line-height: 72%;
@@ -483,7 +483,7 @@ button {
 }
 
 .two-big-headline {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 4vw;
   font-weight: 600;
   line-height: 90%;
@@ -608,7 +608,7 @@ button {
 }
 
 .six-number {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 8vw;
   font-weight: 600;
   line-height: 75%;
@@ -701,7 +701,7 @@ button {
 }
 
 .three-card-title {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 1.75vw;
   line-height: 105%;
   text-transform: uppercase;
@@ -952,7 +952,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 4vw;
   font-weight: 600;
   line-height: 75%;
@@ -1005,7 +1005,7 @@ button {
 }
 
 .four-number-text {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 8vw;
   font-weight: 600;
   line-height: 75%;
@@ -1084,7 +1084,7 @@ button {
 }
 
 .four-category-pill strong {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 1.5vw;
 }
 
@@ -1241,7 +1241,7 @@ button {
   font-weight: 400;
 }
 
-/* Section 11 (.nine): Tanzania Trivia Cards */
+/* Section 11 (.nine): Sri Lanka Trivia Cards */
 .nine {
   padding: 0 5vw;
   height: 80vh;
@@ -1297,7 +1297,7 @@ button {
 }
 
 .footer-cover-headline {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 17.3vw;
   font-weight: 600;
   line-height: 72%;
@@ -1442,7 +1442,7 @@ button {
 }
 
 .accommodation-headline {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Cormorant', serif;
   font-size: 17.3vw;
   font-weight: 600;
   line-height: 75%;
@@ -1494,7 +1494,7 @@ button {
 }
 
 .accommodation-lodge-num {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Cormorant', serif;
   font-size: 8vw;
   line-height: 0.85;
   color: var(--espresso);
