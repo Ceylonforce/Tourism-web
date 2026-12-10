@@ -103,11 +103,22 @@ button {
 }
 
 .loading-brand {
-  font-family: 'Cormorant', serif;
-  font-size: 1.25vw;
-  letter-spacing: 0.2em;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 2.2vw;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
   color: var(--espresso);
   text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.loading-brand-char,
+.loading-brand-space {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 .loading-track {
@@ -125,17 +136,6 @@ button {
   transition: width 0.12s linear;
 }
 
-.loading-percent {
-  position: fixed;
-  bottom: 3vh;
-  right: 4vw;
-  font-family: 'Cormorant', serif;
-  font-size: 10vw;
-  line-height: 0.85;
-  color: var(--espresso);
-  z-index: 9999;
-  transition: opacity 0.4s ease;
-}
 
 /* Fixed Navigation Bar */
 .navigation-bar {
@@ -602,15 +602,18 @@ button {
 }
 
 .six-item {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 1.5vw;
+  justify-content: center;
+  gap: 1.25vw;
+  min-width: 0;
 }
 
 .six-number {
-  font-family: 'Cormorant', serif;
-  font-size: 8vw;
-  font-weight: 600;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 7vw;
+  font-weight: 900;
   line-height: 75%;
   text-transform: uppercase;
   color: var(--espresso);
@@ -625,8 +628,11 @@ button {
 }
 
 .six-headline {
+  font-family: 'Archivo Black', sans-serif;
   font-size: 1.25vw;
-  font-weight: 300;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--espresso);
 }
 
@@ -720,6 +726,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.three-card-footer .pill-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .pill-btn {
@@ -742,9 +754,12 @@ button {
 }
 
 .three-card-dest {
+  flex: 1;
+  min-width: 0;
   font-size: 0.85vw;
   font-weight: 400;
   opacity: 0.9;
+  text-align: right;
 }
 
 .three-next-btn {
@@ -796,17 +811,18 @@ button {
 .five-mask-layer {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image: url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1920&q=85");
   background-size: cover;
   background-position: center;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cellipse cx='100' cy='128' rx='46' ry='38' fill='black'/%3E%3Cellipse cx='44' cy='78' rx='16' ry='23' transform='rotate(-22 44 78)' fill='black'/%3E%3Cellipse cx='80' cy='50' rx='16' ry='24' transform='rotate(-8 80 50)' fill='black'/%3E%3Cellipse cx='120' cy='50' rx='16' ry='24' transform='rotate(8 120 50)' fill='black'/%3E%3Cellipse cx='156' cy='78' rx='16' ry='23' transform='rotate(22 156 78)' fill='black'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cellipse cx='100' cy='128' rx='46' ry='38' fill='black'/%3E%3Cellipse cx='44' cy='78' rx='16' ry='23' transform='rotate(-22 44 78)' fill='black'/%3E%3Cellipse cx='80' cy='50' rx='16' ry='24' transform='rotate(-8 80 50)' fill='black'/%3E%3Cellipse cx='120' cy='50' rx='16' ry='24' transform='rotate(8 120 50)' fill='black'/%3E%3Cellipse cx='156' cy='78' rx='16' ry='23' transform='rotate(22 156 78)' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("images/paw.svg");
+  mask-image: url("images/paw.svg");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  -webkit-mask-size: 70%;
-  mask-size: 70%;
+  -webkit-mask-size: 40%;
+  mask-size: 40%;
   will-change: mask-size, -webkit-mask-size;
 }
 
@@ -814,7 +830,9 @@ button {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: rgba(24, 25, 25, 0.35);
+  pointer-events: none;
 }
 
 .five-sticky {
@@ -827,9 +845,12 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 2vh;
+  font-family: 'Inter', sans-serif;
 }
 
 .five-sticky .two-big-headline {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 600;
   color: var(--cream);
 }
 
@@ -1001,7 +1022,7 @@ button {
   width: 35%;
   display: flex;
   flex-direction: column;
-  gap: 1.5vh;
+  gap: 3.5vh;
 }
 
 .four-number-text {
@@ -1525,9 +1546,6 @@ button {
     width: 70vw;
   }
 
-  .loading-percent {
-    font-size: 18vw;
-  }
 
   .navigation-bar {
     height: 20vw;
@@ -1645,6 +1663,12 @@ button {
     flex-direction: column;
     align-items: flex-start;
     gap: 3vh;
+  }
+
+  .six-item {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 4vw;
   }
 
   .six-number {

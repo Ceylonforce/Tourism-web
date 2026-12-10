@@ -1,24 +1,24 @@
 window.CEYLON_DATA = {
   heroSlides: [
     {
-      image: "https://images.unsplash.com/photo-1586613839479-1d0bcefc5e9e?auto=format&fit=crop&w=1920&q=85",
-      mobileImage: "https://images.unsplash.com/photo-1586613839479-1d0bcefc5e9e?auto=format&fit=crop&w=900&q=85",
-      alt: "Tea fields in the misty hills of Sri Lanka"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1920&q=85",
-      mobileImage: "https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=900&q=85",
+      image: "images/home-img1-graded.jpg",
+      mobileImage: "images/home-img1-graded-mobile.jpg",
       alt: "The ancient rock fortress of Sigiriya"
     },
     {
-      image: "https://images.unsplash.com/photo-1586861251501-df2c4d4b4f5d?auto=format&fit=crop&w=1920&q=85",
-      mobileImage: "https://images.unsplash.com/photo-1586861251501-df2c4d4b4f5d?auto=format&fit=crop&w=900&q=85",
-      alt: "A tropical Sri Lankan beach"
+      image: "images/leopard-graded.jpg",
+      mobileImage: "images/leopard-graded-mobile.jpg",
+      alt: "A Sri Lankan leopard resting on a tree branch"
     },
     {
-      image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1920&q=85",
-      mobileImage: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=85",
-      alt: "Palm trees beside the Indian Ocean"
+      image: "images/home-img3-graded.jpg",
+      mobileImage: "images/home-img3-graded-mobile.jpg",
+      alt: "A train crossing the Nine Arch Bridge near Ella, Sri Lanka"
+    },
+    {
+      image: "images/home-img4-graded.jpg",
+      mobileImage: "images/home-img4-graded-mobile.jpg",
+      alt: "Surfers at a palm-lined Sri Lankan beach"
     }
   ],
 
@@ -28,7 +28,7 @@ window.CEYLON_DATA = {
       title: "Cultural Triangle",
       category: "Heritage",
       destination: "Sigiriya, Dambulla & Polonnaruwa",
-      image: "https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover1.jpg",
       shortDescription:
         "Explore ancient kingdoms, sacred caves and royal cities with a guide who brings Sri Lanka's long history to life.",
       extendedDescription:
@@ -39,7 +39,7 @@ window.CEYLON_DATA = {
       title: "Tea Country Escape",
       category: "Scenic Journey",
       destination: "Kandy & Ella",
-      image: "https://images.unsplash.com/photo-1586613839479-1d0bcefc5e9e?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover2.jpg",
       shortDescription:
         "Wind through tea gardens, mountain railways and waterfalls on a relaxed journey into Sri Lanka's cool central hills.",
       extendedDescription:
@@ -50,7 +50,7 @@ window.CEYLON_DATA = {
       title: "Wildlife Safari",
       category: "Nature",
       destination: "Yala & Udawalawe",
-      image: "https://images.unsplash.com/photo-1551969014-7d2c4cddf0b6?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover3.jpg",
       shortDescription:
         "Search for elephants, leopards and diverse birdlife with carefully timed visits to Sri Lanka's national parks.",
       extendedDescription:
@@ -61,7 +61,7 @@ window.CEYLON_DATA = {
       title: "South Coast",
       category: "Beach & Culture",
       destination: "Galle to Tangalle",
-      image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=85",
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/SL_Galle_Fort_asv2020-01_img24.jpg/1280px-SL_Galle_Fort_asv2020-01_img24.jpg",
       shortDescription:
         "Discover colonial Galle, tropical coves, turtle sanctuaries and laid-back coastal towns at your own pace.",
       extendedDescription:
@@ -72,7 +72,7 @@ window.CEYLON_DATA = {
       title: "East Coast",
       category: "Sun & Surf",
       destination: "Pasikuda & Arugam Bay",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Pasikuda%2C_Kalkudah%2C_Sri_Lanka_-_panoramio.jpg/1280px-Pasikuda%2C_Kalkudah%2C_Sri_Lanka_-_panoramio.jpg",
       shortDescription:
         "Enjoy warm lagoons, golden beaches and a slower island rhythm along Sri Lanka's spectacular eastern shoreline.",
       extendedDescription:
@@ -83,7 +83,7 @@ window.CEYLON_DATA = {
       title: "Kandy & The Sacred City",
       category: "Culture",
       destination: "Kandy",
-      image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=85",
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/1280px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
       shortDescription:
         "Visit the Temple of the Sacred Tooth Relic, botanical gardens and traditional cultural performances.",
       extendedDescription:
@@ -94,7 +94,7 @@ window.CEYLON_DATA = {
       title: "Waterfalls & Highlands",
       category: "Adventure",
       destination: "Nuwara Eliya & Haputale",
-      image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover7.jpg",
       shortDescription:
         "Discover cool forests, dramatic waterfalls and sweeping mountain views across the island's highlands.",
       extendedDescription:
@@ -105,7 +105,7 @@ window.CEYLON_DATA = {
       title: "Family Journey",
       category: "Family",
       destination: "Island-wide",
-      image: "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover8.jpg",
       shortDescription:
         "A comfortable, flexible island itinerary with child-friendly attractions, beaches and memorable local experiences.",
       extendedDescription:
@@ -116,7 +116,7 @@ window.CEYLON_DATA = {
       title: "Romantic Sri Lanka",
       category: "Honeymoon",
       destination: "Ella, Galle & Bentota",
-      image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover9.jpg",
       shortDescription:
         "Celebrate together with boutique stays, private dining and scenic journeys from the mountains to the sea.",
       extendedDescription:
@@ -127,7 +127,7 @@ window.CEYLON_DATA = {
       title: "Airport Transfer",
       category: "Private Transfer",
       destination: "Colombo & the Island",
-      image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85",
+      image: "images/discover10.png",
       shortDescription:
         "Start and finish your Sri Lanka trip with a punctual, private airport transfer and professional local driver.",
       extendedDescription:

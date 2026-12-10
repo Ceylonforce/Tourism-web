@@ -40,9 +40,32 @@
   // 4. Loading Screen Curtain Animation
   const loadingScreen = document.getElementById("loadingScreen");
   const loadingFill = document.getElementById("loadingFill");
-  const loadingPercent = document.getElementById("loadingPercent");
   const loadingLinebox = document.getElementById("loadingLinebox");
   const navBar = document.getElementById("navBar");
+  const loadingBrand = document.querySelector(".loading-brand");
+
+  if (loadingBrand) {
+    loadingBrand.innerHTML = loadingBrand.textContent
+      .trim()
+      .split("")
+      .map((char) =>
+        char === " "
+          ? '<span class="loading-brand-space">&nbsp;</span>'
+          : `<span class="loading-brand-char">${char}</span>`
+      )
+      .join("");
+
+    if (window.gsap) {
+      gsap.from(".loading-brand-char", {
+        yPercent: 120,
+        opacity: 0,
+        scale: 0.85,
+        duration: 0.75,
+        stagger: 0.025,
+        ease: "power4.out"
+      });
+    }
+  }
 
   let progress = 0;
   const loadInterval = setInterval(() => {
@@ -51,11 +74,9 @@
       progress = 100;
       clearInterval(loadInterval);
       loadingFill.style.width = "100%";
-      loadingPercent.textContent = "100%";
 
       setTimeout(() => {
         loadingLinebox.style.opacity = "0";
-        loadingPercent.style.opacity = "0";
         if (window.gsap) {
           gsap.to(".loading-bar", {
             scaleY: 0,
@@ -76,7 +97,6 @@
       }, 220);
     } else {
       loadingFill.style.width = `${progress}%`;
-      loadingPercent.textContent = `${progress}%`;
     }
   }, 55);
 
@@ -142,21 +162,65 @@
     });
 
     // Section 5 (.five) Sticky Paw-Print Mask Scale
-    gsap.fromTo(
-      "#pawMaskLayer",
-      { webkitMaskSize: "70%", maskSize: "70%" },
-      {
-        webkitMaskSize: "420%",
-        maskSize: "420%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".five",
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true
+    const pawSection = document.querySelector(".five");
+    const pawStickyWrap = document.querySelector(".five-sticky-wrap");
+    const pawMask = document.querySelector("#pawMaskLayer");
+
+    if (pawSection && pawStickyWrap && pawMask) {
+      const isMobile = window.innerWidth <= 768;
+      const initialMask = isMobile ? 1 : 0.4;
+      const maskRange = isMobile ? 23 : 10;
+      const smoothing = 0.5;
+      let easedProgress = 0;
+
+      const updatePawMask = () => {
+        const scrollableDistance =
+          pawSection.getBoundingClientRect().height - window.innerHeight;
+        const rawProgress =
+          Math.max(0, Math.min(1, -pawSection.getBoundingClientRect().top / scrollableDistance));
+
+        easedProgress += (rawProgress - easedProgress) * smoothing;
+
+        const maskSize = (initialMask + maskRange * easedProgress) * 100;
+        pawMask.style.webkitMaskSize = `${maskSize}%`;
+        pawMask.style.maskSize = `${maskSize}%`;
+        requestAnimationFrame(updatePawMask);
+      };
+
+      requestAnimationFrame(updatePawMask);
+
+      gsap.fromTo(
+        ".five-sticky",
+        { opacity: 0, scale: 0.7, yPercent: 4 },
+        {
+          opacity: 1,
+          scale: 1,
+          yPercent: 0,
+          ease: "power1",
+          scrollTrigger: {
+            trigger: ".five",
+            start: "70% 70%",
+            end: "bottom bottom",
+            scrub: true
+          }
         }
-      }
-    );
+      );
+
+      gsap.fromTo(
+        pawMask,
+        { filter: "brightness(1)" },
+        {
+          filter: "brightness(0.5)",
+          ease: "power1",
+          scrollTrigger: {
+            trigger: ".five",
+            start: "top bottom",
+            end: "center center",
+            scrub: true
+          }
+        }
+      );
+    }
 
     // Section 8 (.four) Rating Bars Fill Animation
     ScrollTrigger.create({
