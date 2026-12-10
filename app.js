@@ -293,8 +293,12 @@
       contain: true,
       prevNextButtons: false,
       pageDots: false,
-      freeScroll: true,
-      wrapAround: false
+      freeScroll: false,
+      wrapAround: false,
+      autoPlay: 5000,
+      pauseAutoPlayOnHover: false,
+      selectedAttraction: 0.018,
+      friction: 0.32
     });
 
     document.getElementById("experiencesNextBtn").addEventListener("click", () => {
