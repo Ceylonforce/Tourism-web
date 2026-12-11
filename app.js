@@ -521,12 +521,26 @@
     }
   });
 
-  // 12. Custom Cursor Follower (Desktop Only)
+  // 12. Custom Cursor Follower (Desktop Only, smoothed)
   const cursorFollower = document.getElementById("cursorFollower");
   if (cursorFollower && !isMobile()) {
+    let cursorX = window.innerWidth / 2;
+    let cursorY = window.innerHeight / 2;
+    let targetX = cursorX;
+    let targetY = cursorY;
+
+    const followCursor = () => {
+      cursorX += (targetX - cursorX) * 0.16;
+      cursorY += (targetY - cursorY) * 0.16;
+      cursorFollower.style.left = `${cursorX}px`;
+      cursorFollower.style.top = `${cursorY}px`;
+      requestAnimationFrame(followCursor);
+    };
+    requestAnimationFrame(followCursor);
+
     window.addEventListener("mousemove", (e) => {
-      cursorFollower.style.left = `${e.clientX}px`;
-      cursorFollower.style.top = `${e.clientY}px`;
+      targetX = e.clientX;
+      targetY = e.clientY;
     });
 
     document.addEventListener("mouseover", (e) => {
@@ -536,5 +550,233 @@
         cursorFollower.classList.remove("is-active");
       }
     });
+  }
+
+  // 13. Premium Motion Layer (scroll reveals, parallax, counters, magnetic buttons)
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    const EASE = "power3.out";
+    const reveal = (targets, vars) => {
+      if (!targets || (targets.length === 0 && !targets.nodeType)) return;
+      gsap.from(targets, {
+        y: 40,
+        opacity: 0,
+        duration: 0.95,
+        ease: EASE,
+        stagger: 0.1,
+        clearProps: "transform,opacity",
+        ...vars
+      });
+    };
+
+    // Scroll progress hairline
+    const scrollProgress = document.getElementById("scrollProgress");
+    if (scrollProgress) {
+      gsap.to(scrollProgress, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { start: 0, end: "max", scrub: 0.4 }
+      });
+    }
+
+    // About: image parallax + staggered copy reveals
+    gsap.utils.toArray(".two-image-box-big img, .two-image-box-small img").forEach((img, idx) => {
+      const dir = idx % 2 === 0 ? -1 : 1;
+      gsap.fromTo(
+        img,
+        { yPercent: -9 * dir, scale: 1.14 },
+        {
+          yPercent: 9 * dir,
+          scale: 1.14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: img.closest(".two-content-row-item"),
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          }
+        }
+      );
+    });
+
+    reveal(".two-content-top > *", {
+      y: 30,
+      scrollTrigger: { trigger: ".two", start: "top 82%", once: true }
+    });
+
+    reveal(".two-feature-block, .two-content-right > *", {
+      scrollTrigger: { trigger: ".two-content-row", start: "top 78%", once: true }
+    });
+
+    reveal(".two-content-bottom .two-feature-block", {
+      scrollTrigger: { trigger: ".two-content-bottom", start: "top 92%", once: true }
+    });
+
+    // Stats strip
+    reveal(".six-item", {
+      y: 55,
+      duration: 1,
+      stagger: 0.16,
+      scrollTrigger: { trigger: ".six", start: "top 88%", once: true }
+    });
+
+    // Experiences carousel: gentle rise of the card artwork
+    gsap.from(".three-slider-item-textbox > *", {
+      y: 40,
+      opacity: 0,
+      duration: 0.95,
+      ease: EASE,
+      stagger: 0.12,
+      scrollTrigger: { trigger: ".three", start: "top 75%", once: true }
+    });
+
+    gsap.utils.toArray(".three-card-img").forEach((img) => {
+      gsap.from(img, {
+        scale: 1.16,
+        opacity: 0,
+        duration: 1.4,
+        ease: EASE,
+        scrollTrigger: { trigger: ".three", start: "top 75%", once: true }
+      });
+    });
+
+    // Why us
+    reveal(".ten-card", {
+      y: 50,
+      stagger: 0.13,
+      scrollTrigger: { trigger: ".ten-grid", start: "top 82%", once: true }
+    });
+
+    gsap.from(".ten-divider", {
+      scaleY: 0,
+      transformOrigin: "center center",
+      duration: 1.1,
+      ease: "power2.inOut",
+      stagger: 0.1,
+      scrollTrigger: { trigger: ".ten-grid", start: "top 82%", once: true }
+    });
+
+    // Favorite stays
+    reveal(".twelve-card", {
+      y: 70,
+      scale: 0.95,
+      duration: 1.1,
+      stagger: 0.12,
+      scrollTrigger: { trigger: ".twelve-content-bottom", start: "top 85%", once: true }
+    });
+
+    // Reviews
+    gsap.from(".four-header .divider-line", {
+      scaleX: 0,
+      transformOrigin: "left center",
+      duration: 1.3,
+      ease: "power3.inOut",
+      scrollTrigger: { trigger: ".four", start: "top 78%", once: true }
+    });
+
+    const ratingNumber = document.querySelector(".four-number-text");
+    if (ratingNumber) {
+      const rating = { value: 0 };
+      gsap.to(rating, {
+        value: 5,
+        duration: 1.8,
+        ease: "power2.out",
+        scrollTrigger: { trigger: ".four", start: "top 75%", once: true },
+        onUpdate: () => {
+          ratingNumber.textContent = rating.value.toFixed(1);
+        }
+      });
+    }
+
+    reveal(".four-rating-left > *", {
+      y: 26,
+      stagger: 0.1,
+      scrollTrigger: { trigger: ".four", start: "top 75%", once: true }
+    });
+
+    reveal(".four-category-pill", {
+      y: 30,
+      stagger: 0.09,
+      scrollTrigger: { trigger: ".four-content-center", start: "top 88%", once: true }
+    });
+
+    reveal(".review-row", {
+      y: 36,
+      stagger: 0.12,
+      scrollTrigger: { trigger: ".four-content-bottom", start: "top 88%", once: true }
+    });
+
+    reveal(".four-bottom-button", {
+      y: 20,
+      scrollTrigger: { trigger: ".four-bottom-button", start: "top 95%", once: true }
+    });
+
+    // Full-width showcase parallax
+    gsap.fromTo(
+      ".seven-video-content img",
+      { yPercent: -6, scale: 1.12 },
+      {
+        yPercent: 6,
+        scale: 1.12,
+        ease: "none",
+        scrollTrigger: { trigger: ".seven", start: "top bottom", end: "bottom top", scrub: true }
+      }
+    );
+
+    // Contact
+    reveal(".eight-left > *", {
+      y: 34,
+      stagger: 0.12,
+      scrollTrigger: { trigger: ".eight", start: "top 80%", once: true }
+    });
+
+    gsap.from(".eight-circle-btn", {
+      y: 46,
+      opacity: 0,
+      scale: 0.9,
+      duration: 0.95,
+      ease: "back.out(1.5)",
+      stagger: 0.13,
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: ".eight-right", start: "top 88%", once: true }
+    });
+
+    // Trivia cards
+    reveal(".nine-card", {
+      y: 60,
+      duration: 1.05,
+      stagger: 0.15,
+      scrollTrigger: { trigger: ".nine", start: "top 88%", once: true }
+    });
+
+    // Footer links
+    reveal(".footer-content-bottom a", {
+      y: 22,
+      stagger: 0.1,
+      scrollTrigger: { trigger: ".footer-content-bottom", start: "top 96%", once: true }
+    });
+
+    // Magnetic buttons (pointer devices only)
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      gsap.utils.toArray(".pill-btn, .five-button, .four-bottom-button").forEach((btn) => {
+        const moveX = gsap.quickTo(btn, "x", { duration: 0.45, ease: "power3" });
+        const moveY = gsap.quickTo(btn, "y", { duration: 0.45, ease: "power3" });
+
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          moveX((e.clientX - (rect.left + rect.width / 2)) * 0.16);
+          moveY((e.clientY - (rect.top + rect.height / 2)) * 0.26);
+        });
+
+        btn.addEventListener("mouseleave", () => {
+          moveX(0);
+          moveY(0);
+        });
+      });
+    }
+
+    // Recalculate triggers once fonts and images settle
+    window.addEventListener("load", () => ScrollTrigger.refresh());
   }
 })();
