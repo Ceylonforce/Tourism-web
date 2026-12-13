@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -30,7 +30,7 @@
   <!-- Custom Cursor Follower -->
   <div class="floating-div" id="cursorFollower" aria-hidden="true"></div>
 
-  <!-- Loading Screen -->
+  <!-- Cinematic Boarding-Pass Preloader -->
   <div class="loading-screen" id="loadingScreen" aria-hidden="true">
     <div class="loading-bar"></div>
     <div class="loading-bar"></div>
@@ -43,24 +43,62 @@
     <div class="loading-bar"></div>
     <div class="loading-bar"></div>
 
-    <div class="loading-linebox" id="loadingLinebox">
-      <div class="loading-brand">CEYLON CHAUFFEUR GUIDE</div>
-      <div class="loading-track">
-        <div class="loading-fill" id="loadingFill"></div>
+    <div class="loading-stage" id="loadingLinebox">
+      <div class="loading-eyebrow">CEYLON CHAUFFEUR GUIDE • WELCOME TO</div>
+      <div class="loading-hero-mask" id="loadingHeroMask">SRI LANKA</div>
+
+      <div class="loading-boarding-pass">
+        <div class="bp-top">
+          <div class="bp-port">
+            <span class="bp-label">DEPARTURE</span>
+            <strong class="bp-code">YOU</strong>
+          </div>
+          <div class="bp-route-line">
+            <span class="bp-dot"></span>
+            <span class="bp-dash"></span>
+            <i data-lucide="plane" class="bp-plane"></i>
+            <span class="bp-dash"></span>
+            <span class="bp-dot"></span>
+          </div>
+          <div class="bp-port bp-port-right">
+            <span class="bp-label">ARRIVAL</span>
+            <strong class="bp-code bp-code-accent">CMB</strong>
+          </div>
+        </div>
+        <div class="bp-progress-row">
+          <div class="loading-track">
+            <div class="loading-fill" id="loadingFill"></div>
+          </div>
+          <span class="bp-percent" id="loadingPercent">0%</span>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Fixed Header / Navigation Bar -->
   <header class="navigation-bar" id="navBar">
-    <button
-      class="navigation-left-button"
-      id="menuToggle"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-    >
-      <span></span>
-    </button>
+    <div class="nav-left-group">
+      <button
+        class="navigation-left-button"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+      </button>
+      <a href="#home" class="nav-brand-pill">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span>CEYLON</span>
+      </a>
+    </div>
+
+    <nav class="nav-center-links" aria-label="Quick Navigation">
+      <a href="#many-sides">Destinations</a>
+      <a href="#map-explorer">Island Map</a>
+      <a href="#packages">Packages</a>
+      <a href="#sensory">Experiences</a>
+      <a href="#trip-builder">Trip Builder</a>
+    </nav>
 
     <div class="navigation-bar-right">
       <button
@@ -72,7 +110,7 @@
         <i data-lucide="volume-x" id="soundIcon"></i>
       </button>
 
-      <a href="#contact" class="navigation-contact-button" id="enquireBtn">
+      <a href="#trip-builder" class="navigation-contact-button" id="enquireBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22V10" />
           <path d="M3 10c0-3.5 4-6 9-6s9 2.5 9 6c-3 0-6-.5-9-.5S6 10 3 10z" />
@@ -80,7 +118,7 @@
           <path d="M12 13l3-2.5" />
           <path d="M7 22h10" />
         </svg>
-        <span>ENQUIRE</span>
+        <span>PLAN TRIP</span>
       </a>
     </div>
   </header>
@@ -103,17 +141,21 @@
         <span class="menu-text-main">HOME</span>
         <span class="menu-text-dup" aria-hidden="true">HOME</span>
       </a>
-      <a href="#about" class="menu-button" data-nav-target="#about">
-        <span class="menu-text-main">ABOUT</span>
-        <span class="menu-text-dup" aria-hidden="true">ABOUT</span>
+      <a href="#many-sides" class="menu-button" data-nav-target="#many-sides">
+        <span class="menu-text-main">DISCOVER</span>
+        <span class="menu-text-dup" aria-hidden="true">DISCOVER</span>
       </a>
-      <a href="#explore" class="menu-button" data-nav-target="#explore">
-        <span class="menu-text-main">EXPLORE</span>
-        <span class="menu-text-dup" aria-hidden="true">EXPLORE</span>
+      <a href="#map-explorer" class="menu-button" data-nav-target="#map-explorer">
+        <span class="menu-text-main">ISLAND MAP</span>
+        <span class="menu-text-dup" aria-hidden="true">ISLAND MAP</span>
       </a>
-      <a href="#reviews" class="menu-button" data-nav-target="#reviews">
-        <span class="menu-text-main">REVIEWS</span>
-        <span class="menu-text-dup" aria-hidden="true">REVIEWS</span>
+      <a href="#packages" class="menu-button" data-nav-target="#packages">
+        <span class="menu-text-main">PACKAGES</span>
+        <span class="menu-text-dup" aria-hidden="true">PACKAGES</span>
+      </a>
+      <a href="#trip-builder" class="menu-button" data-nav-target="#trip-builder">
+        <span class="menu-text-main">TRIP BUILDER</span>
+        <span class="menu-text-dup" aria-hidden="true">TRIP BUILDER</span>
       </a>
       <a href="#contact" class="menu-button" data-nav-target="#contact">
         <span class="menu-text-main">CONTACT</span>
@@ -122,133 +164,294 @@
     </div>
   </nav>
 
-  <!-- Section 1: Fixed Hero Layer -->
+  <!-- Section 1: Fixed Interactive Destination Hero -->
   <div class="fixed-position" id="home">
     <section class="one" aria-label="Hero Showcase">
       <div class="hero-slider" id="heroSlider"></div>
 
-      <div class="one-overlay">
-        <h1 class="one-cover-headline split-headline" id="heroHeadline">CEYLON</h1>
-      </div>
+      <div class="hero-editorial-overlay">
+        <div class="hero-copy-block" id="heroCopyBlock">
+          <div class="hero-region-pill" id="heroRegionPill">
+            <span class="hero-pill-dot"></span>
+            <span id="heroRegionText">Cultural Triangle • Central Plains</span>
+          </div>
+          <h1 class="hero-dest-headline" id="heroHeadline">SIGIRIYA</h1>
+          <p class="hero-dest-desc" id="heroDesc">
+            Rise above emerald jungle canopies to explore a 5th-century royal citadel carved into sheer volcanic stone.
+          </p>
+          <div class="hero-cta-row">
+            <button class="hero-btn-primary" id="heroExploreBtn" data-exp-slug="cultural-triangle">
+              <span>Explore Destination</span>
+              <i data-lucide="arrow-up-right"></i>
+            </button>
+            <a href="#trip-builder" class="hero-btn-secondary">
+              <span>Build My Route</span>
+            </a>
+          </div>
+        </div>
 
-      <div class="progress-wrapper" id="heroProgress">
-        <div class="progress-item" data-slide="0"><div class="progress-fill"></div></div>
-        <div class="progress-item" data-slide="1"><div class="progress-fill"></div></div>
-        <div class="progress-item" data-slide="2"><div class="progress-fill"></div></div>
-        <div class="progress-item" data-slide="3"><div class="progress-fill"></div></div>
+        <div class="hero-thumb-dock" id="heroThumbDock" role="tablist" aria-label="Destination slides"></div>
       </div>
     </section>
   </div>
 
   <!-- Main Scrolling Cream Paper Body -->
   <main class="relative-position">
-    <!-- Section 2: About / Brand Introduction -->
-    <section class="two" id="about">
-      <div class="two-content-top">
-        <p class="two-small-headline">Private chauffeur-guided tours across Sri Lanka</p>
-        <h2 class="two-big-headline split-headline">CEYLON CHAUFFEUR GUIDE</h2>
-      </div>
 
-      <div class="two-content-row">
-        <div class="two-content-row-item-small">
-          <div class="two-feature-block is-start">
-            <i data-lucide="drama" class="two-feature-icon"></i>
-            <div>
-              <h3 class="two-small-headline">Cultural Heritage</h3>
-              <p class="two-description">
-                Step closer to Sri Lanka's living traditions. Meet craftspeople, share meals with local families and explore sacred places with insight from people who know the island.
-              </p>
-            </div>
-          </div>
-
-          <div class="two-feature-block is-end">
-            <i data-lucide="leaf" class="two-feature-icon"></i>
-            <div>
-              <h3 class="two-small-headline">Sustainable Travel</h3>
-              <p class="two-description">
-                Travel thoughtfully through national parks, tea landscapes and coastal communities. Our routes encourage responsible wildlife viewing and support local conservation initiatives.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="two-content-row-item">
-          <div class="two-image-box-big">
-            <img
-              src="images/guide-img1.jpg"
-              alt="Private Sri Lanka chauffeur guide journey"
-              loading="lazy"
-            />
-          </div>
-          <div class="two-image-box-small">
-            <img
-              src="images/guide-img2.jpg"
-              alt="Sri Lanka chauffeur guide scenic journey"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div class="two-content-right">
-          <h3 class="two-small-headline">
-            Welcome to Ceylon Chauffeur Guide, where we design memorable private journeys through Sri Lanka.
-          </h3>
-          <p class="two-description">
-            Travel comfortably in an air-conditioned private vehicle with an experienced local guide. From ancient cities and misty tea estates to wildlife parks and tropical beaches, every route is planned around your interests, pace and comfort.
+    <!-- Section 2: Discover the Many Sides of Sri Lanka (Interactive 3D Card Deck + Stats Pill) -->
+    <section class="sides-section" id="many-sides">
+      <div class="sides-grid">
+        <div class="sides-left">
+          <span class="section-eyebrow">OUR PHILOSOPHY</span>
+          <h2 class="sides-heading split-headline">
+            Discover the <em>many sides</em> of Sri Lanka.
+          </h2>
+          <p class="two-description sides-intro">
+            At Ceylon Chauffeur Guide, travel is about more than iconic landmarks. It is the people, heritage, flavours, and quiet moments in between—woven into one seamless private journey with your dedicated local chauffeur-guide.
           </p>
+
+          <div class="sides-list" id="sidesList" role="tablist" aria-label="Sides of Sri Lanka"></div>
+        </div>
+
+        <div class="sides-right">
+          <div class="sides-deck" id="sidesDeck"></div>
         </div>
       </div>
 
-      <div class="two-content-bottom">
-        <div class="two-feature-block">
-          <i data-lucide="heart" class="two-feature-icon"></i>
-          <div>
-            <h3 class="two-small-headline">Community Impact</h3>
-            <p class="two-description">
-              Travel with purpose. We support family-run restaurants, local artisans and community experiences while sharing the stories, traditions and natural places that make Sri Lanka special.
+      <!-- Floating Dark Espresso/Charcoal Stats Pill Bar -->
+      <div class="stats-pill-bar" id="statsPillBar">
+        <div class="stats-pill-item">
+          <span class="stats-pill-num" data-count="20" data-suffix="+">20+</span>
+          <span class="stats-pill-label">Years Local Experience</span>
+        </div>
+        <div class="stats-pill-sep" aria-hidden="true"></div>
+        <div class="stats-pill-item">
+          <span class="stats-pill-num" data-count="2" data-suffix="k+">2k+</span>
+          <span class="stats-pill-label">Satisfied Travellers</span>
+        </div>
+        <div class="stats-pill-sep" aria-hidden="true"></div>
+        <div class="stats-pill-item">
+          <span class="stats-pill-num" data-count="24" data-suffix="/7">24/7</span>
+          <span class="stats-pill-label">Dedicated Support</span>
+        </div>
+        <div class="stats-pill-sep" aria-hidden="true"></div>
+        <div class="stats-pill-item">
+          <span class="stats-pill-num" data-count="100" data-suffix="%">100%</span>
+          <span class="stats-pill-label">Private Custom Routes</span>
+        </div>
+        <a href="#trip-builder" class="stats-pill-cta">
+          <span>Plan Your Trip</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Sri Lanka Map Explorer -->
+    <section class="map-section" id="map-explorer">
+      <div class="map-section-header">
+        <div>
+          <span class="section-eyebrow">ISLAND EXPLORER</span>
+          <h2 class="two-big-headline split-headline">EXPLORE SRI LANKA</h2>
+        </div>
+        <p class="two-thin-headline map-subcopy">
+          Click any destination pin on the island to preview landscapes, highlights, and ideal travel seasons.
+        </p>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-canvas-panel">
+          <div class="map-compass-badge">
+            <i data-lucide="compass"></i>
+            <span>7° 52' N, 80° 46' E</span>
+          </div>
+
+          <!-- Stylized Sri Lanka SVG Map in Warm Paper / Espresso / Terracotta Palette -->
+          <div class="srilanka-map-wrap">
+            <svg class="srilanka-svg" viewBox="0 0 400 540" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive map of Sri Lanka">
+              <!-- Subtle ocean contour rings -->
+              <ellipse cx="210" cy="275" rx="165" ry="230" stroke="rgba(75,54,33,0.08)" stroke-width="1" stroke-dasharray="4 6" />
+              <ellipse cx="210" cy="275" rx="135" ry="198" stroke="rgba(75,54,33,0.1)" stroke-width="1" />
+
+              <!-- Sri Lanka Island Silhouette -->
+              <path
+                class="sl-island-shape"
+                d="M188 32 C198 28 214 38 220 56 C225 70 238 82 246 98 C258 120 264 148 274 176 C285 208 308 238 318 274 C328 312 325 352 312 388 C298 426 274 456 238 476 C206 494 166 502 138 486 C116 472 108 442 102 412 C96 382 88 352 88 318 C88 286 98 256 102 224 C106 192 104 158 116 128 C126 104 142 86 154 66 C164 50 174 36 188 32 Z"
+                fill="url(#islandGrad)"
+                stroke="#4b3621"
+                stroke-width="2"
+              />
+              <!-- Highland elevation contour -->
+              <path
+                d="M174 265 C196 250 232 262 248 296 C260 324 252 362 224 374 C198 386 168 368 162 336 C156 306 156 278 174 265 Z"
+                fill="rgba(75,54,33,0.08)"
+                stroke="rgba(75,54,33,0.22)"
+                stroke-width="1.2"
+                stroke-dasharray="3 4"
+              />
+              <!-- Animated scenic route path -->
+              <path
+                id="mapRoutePath"
+                class="sl-route-path"
+                d="M205 200 Q192 242 192 282 T206 332 T242 350 T222 404 T288 418 Q224 458 158 468"
+                stroke="#a76449"
+                stroke-width="2.2"
+                stroke-dasharray="6 6"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <defs>
+                <linearGradient id="islandGrad" x1="100" y1="30" x2="310" y2="500" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e3d8c1" />
+                  <stop offset="55%" stop-color="#d7ccb2" />
+                  <stop offset="100%" stop-color="#c9ba9b" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Interactive HTML Pins Layer -->
+            <div class="map-pins-layer" id="mapPinsLayer"></div>
+          </div>
+
+          <!-- Quick Select Destination Pills -->
+          <div class="map-pill-bar" id="mapPillBar"></div>
+        </div>
+
+        <!-- Live Updating Destination Showcase Card -->
+        <div class="map-detail-card" id="mapDetailCard">
+          <div class="map-detail-media">
+            <img id="mapDetailImg" src="images/home-img1-graded.jpg" alt="Sigiriya" />
+            <div class="map-detail-media-overlay"></div>
+            <span class="map-detail-season" id="mapDetailSeason">
+              <i data-lucide="sun"></i>
+              <span>Best: Jan – Sep</span>
+            </span>
+          </div>
+          <div class="map-detail-body">
+            <span class="map-detail-region" id="mapDetailRegion">Cultural Triangle</span>
+            <h3 class="map-detail-title" id="mapDetailTitle">Sigiriya</h3>
+            <p class="map-detail-tagline" id="mapDetailTagline">UNESCO Lion Rock Fortress</p>
+            <p class="map-detail-desc" id="mapDetailDesc">
+              Climb the dramatic 200-meter monolith surrounded by royal water gardens, mirror walls, and ancient frescoes.
             </p>
+            <div class="map-detail-highlights" id="mapDetailHighlights"></div>
+            <div class="map-detail-actions">
+              <button class="hero-btn-primary" id="mapExploreBtn" data-exp-slug="cultural-triangle">
+                <span>Explore Destination</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+              <a href="#trip-builder" class="map-add-route-btn" id="mapAddRouteBtn">
+                <i data-lucide="plus"></i>
+                <span>Add to Route</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3 (.six): Key Stats Strip -->
-    <section class="six" aria-label="Company Statistics">
-      <div class="six-item">
-        <span class="six-number">3+</span>
-        <span class="six-dot" aria-hidden="true"></span>
-        <span class="six-headline">National Parks</span>
+    <!-- Section 4: Featured Tour Packages Bento Grid -->
+    <section class="packages-section" id="packages">
+      <div class="packages-header">
+        <div>
+          <span class="section-eyebrow">CURATED ITINERARIES</span>
+          <h2 class="two-big-headline split-headline">FEATURED TOUR PACKAGES</h2>
+        </div>
+        <p class="two-thin-headline">
+          Every route is 100% private and adaptable to your pace, dates, and travel style.
+        </p>
       </div>
-      <div class="six-mobile-divider"></div>
-      <div class="six-item">
-        <span class="six-number">2k+</span>
-        <span class="six-dot" aria-hidden="true"></span>
-        <span class="six-headline">Satisfied Clients</span>
-      </div>
-      <div class="six-mobile-divider"></div>
-      <div class="six-item">
-        <span class="six-number">20+</span>
-        <span class="six-dot" aria-hidden="true"></span>
-        <span class="six-headline">Years of Experience</span>
-      </div>
+
+      <div class="packages-bento" id="packagesBento"></div>
     </section>
 
-    <!-- Section 4 (.three): Get Inspired Excursions Carousel -->
-    <section class="three" id="explore">
-      <div class="three-slider" id="experiencesSlider">
-        <div class="three-slider-item-textbox">
-          <h2 class="two-big-headline split-headline">DISCOVER SRI LANKA</h2>
-          <p class="two-thin-headline">
-            Choose a route for heritage, wildlife, beaches or the hills, then let us shape it into a private journey made for you.
-          </p>
+    <!-- Section 5: Why Travel With Us — Dark Editorial Bento Grid -->
+    <section class="why-bento-section" id="why-us">
+      <div class="why-bento-inner">
+        <div class="why-bento-header">
+          <span class="section-eyebrow is-light">THE CEYLON DIFFERENCE</span>
+          <h2 class="why-bento-title split-headline">WHY TRAVEL WITH US</h2>
+        </div>
+
+        <div class="why-bento-grid">
+          <article class="why-card why-card-hero spotlight-card">
+            <img src="images/guide-img1.jpg" alt="Private chauffeur journey across Sri Lanka" loading="lazy" />
+            <div class="why-card-scrim"></div>
+            <div class="why-card-content">
+              <span class="why-card-tag">01 • BESPOKE</span>
+              <h3>Journeys Designed Around You</h3>
+              <p>Itineraries sculpted around your timeframe, pace, interests, and spontaneous roadside discoveries.</p>
+            </div>
+          </article>
+
+          <article class="why-card why-card-terracotta spotlight-card">
+            <i data-lucide="compass" class="why-card-icon"></i>
+            <span class="why-card-tag">02 • INSIDER</span>
+            <h3>Local Knowledge & Personal Care</h3>
+            <p>Over 20 years of navigating Sri Lanka's hidden viewpoints, family kitchens, and quieter heritage hours.</p>
+          </article>
+
+          <article class="why-card spotlight-card">
+            <i data-lucide="user-check" class="why-card-icon"></i>
+            <span class="why-card-tag">03 • DEDICATED</span>
+            <h3>One Dedicated Chauffeur-Guide</h3>
+            <p>Travel smoothly in an air-conditioned private vehicle with one trusted companion from airport welcome to farewell.</p>
+          </article>
+
+          <article class="why-card spotlight-card">
+            <i data-lucide="shield-check" class="why-card-icon"></i>
+            <span class="why-card-tag">04 • SEAMLESS</span>
+            <h3>Continuous 24/7 Support</h3>
+            <p>Live route adjustments, safari jeep coordination, and train ticket logistics handled quietly behind the scenes.</p>
+          </article>
+
+          <article class="why-card why-card-wide spotlight-card">
+            <img src="images/guide-img2.jpg" alt="Authentic local Sri Lankan encounters" loading="lazy" />
+            <div class="why-card-scrim"></div>
+            <div class="why-card-content">
+              <span class="why-card-tag">05 • RESPONSIBLE</span>
+              <h3>Authentic Encounters & Community Impact</h3>
+              <p>We partner with family-run estates, independent artisans, and ethical wildlife trackers across the island.</p>
+            </div>
+          </article>
         </div>
       </div>
-      <button class="three-next-btn" id="experiencesNextBtn" aria-label="Next excursion">
-        <i data-lucide="arrow-right"></i>
-      </button>
     </section>
 
-    <!-- Section 5 (.five): Sticky Paw-Print Mask Reveal -->
+    <!-- Section 6: Experience Sri Lanka With Every Sense (7-Panel Horizontal Expanding Accordion) -->
+    <section class="sensory-section" id="sensory">
+      <div class="sensory-header">
+        <div>
+          <span class="section-eyebrow">CURATED MOMENTS</span>
+          <h2 class="sensory-title split-headline">Experience <em>Sri Lanka</em> with every sense.</h2>
+        </div>
+        <div class="sensory-counter-wrap">
+          <span class="sensory-counter-num" id="sensoryCounter">01</span>
+          <span class="sensory-counter-total">/ 07</span>
+        </div>
+      </div>
+
+      <div class="sensory-accordion" id="sensoryAccordion"></div>
+
+      <!-- Angled Infinite Kinetic Marquee Ribbon -->
+      <div class="kinetic-ribbon" aria-hidden="true">
+        <div class="kinetic-ribbon-track">
+          <span>WILDLIFE SAFARIS</span><span class="kr-dot">✦</span>
+          <span>SCENIC TRAIN RIDES</span><span class="kr-dot">✦</span>
+          <span>ANCIENT KINGDOMS</span><span class="kr-dot">✦</span>
+          <span>CEYLON TEA ESTATES</span><span class="kr-dot">✦</span>
+          <span>WHALE WATCHING</span><span class="kr-dot">✦</span>
+          <span>PRIVATE CHAUFFEURS</span><span class="kr-dot">✦</span>
+          <span>WILDLIFE SAFARIS</span><span class="kr-dot">✦</span>
+          <span>SCENIC TRAIN RIDES</span><span class="kr-dot">✦</span>
+          <span>ANCIENT KINGDOMS</span><span class="kr-dot">✦</span>
+          <span>CEYLON TEA ESTATES</span><span class="kr-dot">✦</span>
+          <span>WHALE WATCHING</span><span class="kr-dot">✦</span>
+          <span>PRIVATE CHAUFFEURS</span><span class="kr-dot">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7 (.five): Signature Sticky Paw-Print Mask Reveal -->
     <section class="five">
       <div class="five-sticky-wrap">
         <div class="five-mask-layer" id="pawMaskLayer"></div>
@@ -258,54 +461,34 @@
           <p class="two-description">
             Travel from ancient ruins to ocean sunsets with one dedicated chauffeur-guide. Our locally planned routes combine meaningful sights, spontaneous stops and comfortable stays without rushed group schedules.
           </p>
-          <a href="#contact" class="five-button">Learn More</a>
+          <a href="#trip-builder" class="five-button">Start Planning</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 6 (.ten): Reasons To Travel With Us -->
-    <section class="ten">
-      <div class="ten-content-top">
-        <p class="two-thin-headline">Why us</p>
-        <h2 class="two-big-headline split-headline">WHY TRAVEL WITH US</h2>
+    <!-- Section 8: Explore the Island, One Postcard at a Time (3D-Tilt Horizontal Deck) -->
+    <section class="postcards-section" id="explore">
+      <div class="postcards-header">
+        <div>
+          <span class="section-eyebrow">DESTINATIONS GALLERY</span>
+          <h2 class="sides-heading split-headline">Explore the island, <em>one postcard at a time.</em></h2>
+        </div>
+        <div class="postcards-nav-controls">
+          <button class="pc-nav-btn" id="pcPrevBtn" aria-label="Scroll postcards left">
+            <i data-lucide="arrow-left"></i>
+          </button>
+          <button class="pc-nav-btn" id="pcNextBtn" aria-label="Scroll postcards right">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
       </div>
 
-      <div class="ten-grid">
-        <div class="ten-card">
-          <i data-lucide="calendar-days" class="ten-icon"></i>
-          <h3 class="two-small-headline">Tailored Packages</h3>
-          <p class="two-description">
-            Every itinerary is built around your interests, time and travel style, with easy combinations of culture, wildlife, nature and beach time.
-          </p>
-        </div>
-        <div class="ten-divider" aria-hidden="true"></div>
-        <div class="ten-card">
-          <i data-lucide="piggy-bank" class="ten-icon"></i>
-          <h3 class="two-small-headline">Value For Money</h3>
-          <p class="two-description">
-            Clear, practical pricing and honest local recommendations help you enjoy the right experiences at the right level for your budget.
-          </p>
-        </div>
-        <div class="ten-divider" aria-hidden="true"></div>
-        <div class="ten-card">
-          <i data-lucide="map-pinned" class="ten-icon"></i>
-          <h3 class="two-small-headline">Exclusive Access</h3>
-          <p class="two-description">
-            Discover trusted local guides, family-run restaurants, heritage sites and quieter viewpoints beyond the usual crowded stops.
-          </p>
-        </div>
-        <div class="ten-divider" aria-hidden="true"></div>
-        <div class="ten-card">
-          <i data-lucide="users" class="ten-icon"></i>
-          <h3 class="two-small-headline">Experienced Team</h3>
-          <p class="two-description">
-            Our professional chauffeurs know the roads, routes and local customs, providing calm, safe and informative island travel.
-          </p>
-        </div>
+      <div class="postcards-track-wrap">
+        <div class="postcards-track" id="postcardsTrack"></div>
       </div>
     </section>
 
-    <!-- Section 7 (.twelve): Our Favorite Accommodations -->
+    <!-- Section 9 (.twelve): Favorite Stays -->
     <section class="twelve" id="accommodations">
       <div class="ten-content-top">
         <p class="two-thin-headline">Choose the stay that matches your journey</p>
@@ -348,7 +531,183 @@
       </div>
     </section>
 
-    <!-- Section 8 (.four): Reviews & Ratings -->
+    <!-- Section 10: Smiles Across the Island — Dual-Row Counter-Scrolling Polaroid Marquee -->
+    <section class="polaroid-section" aria-label="Guest Moments Gallery">
+      <div class="polaroid-header">
+        <div>
+          <span class="section-eyebrow is-light">GUEST MOMENTS</span>
+          <h2 class="why-bento-title split-headline">SMILES ACROSS THE ISLAND</h2>
+        </div>
+        <p class="polaroid-subcopy">
+          Real landscapes and timeless memories captured along private journeys with Ceylon Chauffeur Guide.
+        </p>
+      </div>
+
+      <div class="polaroid-marquee-wrap">
+        <div class="polaroid-row polaroid-row-left" id="polaroidRow1"></div>
+        <div class="polaroid-row polaroid-row-right" id="polaroidRow2"></div>
+      </div>
+    </section>
+
+    <!-- Section 11: Interactive 4-Step Route Builder with Live Boarding Pass -->
+    <section class="builder-section" id="trip-builder">
+      <div class="builder-header">
+        <span class="section-eyebrow">BESPOKE ROUTE PLANNER</span>
+        <h2 class="sides-heading split-headline">Build your <em>dream route</em> in four quick steps.</h2>
+      </div>
+
+      <div class="builder-layout">
+        <div class="builder-left">
+          <!-- Step Tabs -->
+          <div class="builder-steps-bar" id="builderStepsBar">
+            <button class="builder-step-tab is-active" data-step="1"><span>01</span> Destinations</button>
+            <button class="builder-step-tab" data-step="2"><span>02</span> Duration & Pace</button>
+            <button class="builder-step-tab" data-step="3"><span>03</span> Stay Style</button>
+            <button class="builder-step-tab" data-step="4"><span>04</span> Send Enquiry</button>
+          </div>
+
+          <!-- Step Panels -->
+          <div class="builder-panel is-active" data-panel="1">
+            <h3 class="builder-panel-title">Where would you love to go?</h3>
+            <p class="builder-panel-hint">Select as many highlights as you like — we will connect them into an effortless loop.</p>
+            <div class="builder-dest-grid" id="builderDestGrid"></div>
+          </div>
+
+          <div class="builder-panel" data-panel="2">
+            <h3 class="builder-panel-title">How long & what pace suits you?</h3>
+            <p class="builder-panel-hint">Choose your ideal timeframe and travel rhythm.</p>
+            <div class="builder-option-group">
+              <span class="builder-group-label">Trip Duration</span>
+              <div class="builder-chips" data-group="duration">
+                <button class="builder-chip" data-value="5–7 Days">5–7 Days</button>
+                <button class="builder-chip is-selected" data-value="8–12 Days">8–12 Days</button>
+                <button class="builder-chip" data-value="14+ Days">14+ Days</button>
+              </div>
+            </div>
+            <div class="builder-option-group">
+              <span class="builder-group-label">Travel Pace</span>
+              <div class="builder-chips" data-group="pace">
+                <button class="builder-chip" data-value="Relaxed">Relaxed & Unhurried</button>
+                <button class="builder-chip is-selected" data-value="Balanced">Balanced Discovery</button>
+                <button class="builder-chip" data-value="Active">Active & Adventurous</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-panel" data-panel="3">
+            <h3 class="builder-panel-title">Choose your accommodation style</h3>
+            <p class="builder-panel-hint">We handpick boutique hotels, tea bungalows, and coastal villas across every tier.</p>
+            <div class="builder-tier-grid" data-group="stay">
+              <button class="builder-tier-card" data-value="Classic">
+                <strong>Classic</strong>
+                <span>Warm boutique hotels & charming local stays</span>
+              </button>
+              <button class="builder-tier-card is-selected" data-value="Deluxe">
+                <strong>Deluxe</strong>
+                <span>Stylish villas, heritage estates & refined resorts</span>
+              </button>
+              <button class="builder-tier-card" data-value="Luxury">
+                <strong>Luxury</strong>
+                <span>Landmark sanctuaries & private pool retreats</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="builder-panel" data-panel="4">
+            <h3 class="builder-panel-title">Almost ready — how should we reach you?</h3>
+            <p class="builder-panel-hint">We always reply within 24 hours with a tailored day-by-day route and transparent pricing.</p>
+            <div class="builder-form-grid">
+              <label class="builder-field">
+                <span>Your Name</span>
+                <input type="text" id="builderName" placeholder="e.g. Lucy Bennett" />
+              </label>
+              <label class="builder-field">
+                <span>Approx. Travel Month</span>
+                <input type="text" id="builderMonth" placeholder="e.g. February 2027" />
+              </label>
+              <label class="builder-field builder-field-full">
+                <span>Special Notes (optional)</span>
+                <textarea id="builderNotes" rows="3" placeholder="Honeymoon, family with kids, leopard safari priority, scenic train..."></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="builder-footer-nav">
+            <button class="builder-nav-prev" id="builderPrevBtn" disabled>
+              <i data-lucide="arrow-left"></i>
+              <span>Previous</span>
+            </button>
+            <button class="hero-btn-primary" id="builderNextBtn">
+              <span>Next Step</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Updating Boarding Pass Card -->
+        <aside class="builder-boarding-card" aria-label="Your Custom Route Summary">
+          <div class="bbc-header">
+            <span class="bbc-airline">CEYLON CHAUFFEUR GUIDE</span>
+            <span class="bbc-class">PRIVATE TOUR PASS</span>
+          </div>
+
+          <div class="bbc-route-hero">
+            <div>
+              <span class="bbc-label">FROM</span>
+              <strong class="bbc-code">YOU</strong>
+            </div>
+            <div class="bbc-flight-line">
+              <span></span>
+              <i data-lucide="plane"></i>
+              <span></span>
+            </div>
+            <div style="text-align:right;">
+              <span class="bbc-label">TO</span>
+              <strong class="bbc-code bbc-code-accent">CMB</strong>
+            </div>
+          </div>
+
+          <div class="bbc-divider"></div>
+
+          <div class="bbc-meta-grid">
+            <div>
+              <span class="bbc-label">DURATION</span>
+              <strong id="bpDuration">8–12 Days</strong>
+            </div>
+            <div>
+              <span class="bbc-label">PACE</span>
+              <strong id="bpPace">Balanced</strong>
+            </div>
+            <div>
+              <span class="bbc-label">STAY STYLE</span>
+              <strong id="bpStay">Deluxe</strong>
+            </div>
+            <div>
+              <span class="bbc-label">STOPS</span>
+              <strong id="bpStopCount">3 Selected</strong>
+            </div>
+          </div>
+
+          <div class="bbc-stops-box">
+            <span class="bbc-label">SELECTED ROUTE</span>
+            <div class="bbc-stops-pills" id="bpStopsPills"></div>
+          </div>
+
+          <div class="bbc-actions">
+            <a href="#" id="bpWhatsappBtn" class="bbc-wa-btn" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="message-circle"></i>
+              <span>Send Route on WhatsApp</span>
+            </a>
+            <a href="#" id="bpEmailBtn" class="bbc-email-btn">
+              <i data-lucide="mail"></i>
+              <span>Email This Route</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 12 (.four): Reviews & Ratings -->
     <section class="four" id="reviews">
       <div class="four-header">
         <h2 class="two-big-headline split-headline">REVIEWS</h2>
@@ -420,7 +779,7 @@
         <article class="review-row">
           <div class="review-top">
             <div class="review-author">
-              <img class="review-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="Tom" loading="lazy" />
+              <img class="review-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="Daniel" loading="lazy" />
               <span class="review-name">Daniel</span>
             </div>
             <div class="review-stars" aria-label="5 stars">
@@ -435,7 +794,7 @@
         <article class="review-row">
           <div class="review-top">
             <div class="review-author">
-              <img class="review-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Emma" loading="lazy" />
+              <img class="review-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Hannah" loading="lazy" />
               <span class="review-name">Hannah</span>
             </div>
             <div class="review-stars" aria-label="5 stars">
@@ -473,77 +832,86 @@
       </a>
     </section>
 
-    <!-- Section 9 (.seven): Full-Viewport Safari Visual -->
-    <section class="seven" aria-label="Sri Lanka travel showcase">
-      <div class="seven-video-content">
-        <img
-          src="images/seperate_img.jpg"
-          alt="Nine Arch Bridge crossing the misty highlands near Ella, Sri Lanka"
-          loading="lazy"
-        />
+    <!-- Section 13: Ready to Feel Sri Lanka? Cinematic CTA Banner -->
+    <section class="ready-cta-section" id="contact">
+      <div class="ready-cta-bg">
+        <img src="images/seperate_img.jpg" alt="Nine Arch Bridge in Sri Lanka highlands" loading="lazy" />
+        <div class="ready-cta-scrim"></div>
+      </div>
+
+      <div class="ready-cta-inner">
+        <div class="ready-cta-left">
+          <span class="section-eyebrow is-light">START YOUR JOURNEY</span>
+          <h2 class="ready-cta-title split-headline">Ready to feel <em>Sri Lanka?</em></h2>
+          <p class="ready-cta-copy">
+            We always aim to reply within 24 hours with honest local guidance and a route shaped purely around you.
+          </p>
+        </div>
+
+        <div class="ready-cta-cards">
+          <a href="https://wa.me/94770000000" class="ready-action-card" target="_blank" rel="noopener noreferrer">
+            <div class="rac-icon"><i data-lucide="message-circle"></i></div>
+            <div>
+              <strong>Chat on WhatsApp</strong>
+              <span>Instant replies from our local team</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="rac-arrow"></i>
+          </a>
+          <a href="mailto:hello@ceylonchauffeurguide.com" class="ready-action-card">
+            <div class="rac-icon"><i data-lucide="mail"></i></div>
+            <div>
+              <strong>Send an Enquiry</strong>
+              <span>hello@ceylonchauffeurguide.com</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="rac-arrow"></i>
+          </a>
+          <a href="tel:+94770000000" class="ready-action-card">
+            <div class="rac-icon"><i data-lucide="phone"></i></div>
+            <div>
+              <strong>Call Directly</strong>
+              <span>+94 77 000 0000</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="rac-arrow"></i>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Section 10 (.eight): Contact -->
-    <section class="eight" id="contact">
-      <div class="eight-left">
-        <p class="eight-subtitle">We always aim to reply within 24 hours.</p>
-        <h2 class="two-big-headline split-headline">PLAN YOUR PRIVATE JOURNEY</h2>
+    <!-- Section 14: Monumental Editorial Footer with Live Sri Lanka Clock -->
+    <footer class="footer-content footer-enhanced">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <span class="section-eyebrow is-light">PRIVATE SRI LANKA TOURS</span>
+          <h3 class="footer-tagline">Let's plan something <em>unforgettable.</em></h3>
+          <div class="footer-live-clock">
+            <span class="clock-pulse-dot" aria-hidden="true"></span>
+            <strong id="sriLankaClock">--:--</strong>
+            <span>Colombo, Sri Lanka (IST)</span>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <span class="footer-col-title">Explore</span>
+          <a href="#many-sides">Many Sides</a>
+          <a href="#map-explorer">Island Map</a>
+          <a href="#packages">Tour Packages</a>
+          <a href="#sensory">Experiences</a>
+        </div>
+
+        <div class="footer-links-col">
+          <span class="footer-col-title">Plan</span>
+          <a href="#trip-builder">4-Step Route Builder</a>
+          <a href="#accommodations">Favorite Stays</a>
+          <a href="#reviews">Guest Reviews</a>
+          <a href="#contact">Contact Us</a>
+        </div>
       </div>
 
-      <div class="eight-right">
-        <a href="https://wa.me/94770000000" class="eight-circle-btn" target="_blank" rel="noopener noreferrer">
-          <i data-lucide="message-circle"></i>
-          <span class="eight-circle-label">Whatsapp</span>
-        </a>
-        <a href="mailto:hello@ceylonchauffeurguide.com" class="eight-circle-btn">
-          <i data-lucide="mail"></i>
-          <span class="eight-circle-label">Send us an enquiry</span>
-        </a>
-        <a href="tel:+94770000000" class="eight-circle-btn">
-          <i data-lucide="phone"></i>
-          <span class="eight-circle-label">Number</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Section 11 (.nine): Sri Lanka Trivia Cards -->
-    <section class="nine" aria-label="Sri Lanka travel facts">
-      <div class="nine-card">
-        <img
-          src="images/down1.jpg"
-          alt="Ceylon Chauffeur Guide local Sri Lanka expertise"
-          loading="lazy"
-        />
-        <p class="nine-caption">
-          With over 20 years of local expertise, Ceylon Chauffeur Guide turns every Sri Lanka itinerary into a comfortable, personal journey designed around your own pace.
-        </p>
-      </div>
-
-      <div class="nine-card">
-        <img
-          src="images/down2.jpg"
-          alt="Private Sri Lanka journey at your own pace"
-          loading="lazy"
-        />
-        <p class="nine-caption">
-          Discover Sri Lanka at your own pace with Ceylon Chauffeur Guide private vehicles, insider local knowledge, and bespoke routes across the island.
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 12: Footer -->
-    <footer class="footer-content">
       <div class="footer-cover-headline split-headline">CEYLON</div>
+
       <div class="footer-content-bottom">
         <a href="mailto:hello@ceylonchauffeurguide.com">hello@ceylonchauffeurguide.com</a>
-        <a
-          href="https://www.tripadvisor.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Tripadvisor
-        </a>
+        <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer">Tripadvisor</a>
         <a href="tel:+94770000000">+94 77 000 0000</a>
       </div>
     </footer>

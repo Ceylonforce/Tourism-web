@@ -1,25 +1,346 @@
 window.CEYLON_DATA = {
   heroSlides: [
     {
+      num: "01",
+      name: "SIGIRIYA",
+      region: "Cultural Triangle • Central Plains",
+      tagline: "Ancient Sky Fortress",
+      description:
+        "Rise above emerald jungle canopies to explore a 5th-century royal citadel carved into sheer volcanic stone.",
+      slug: "cultural-triangle",
       image: "images/home-img1-graded.jpg",
       mobileImage: "images/home-img1-graded-mobile.jpg",
       alt: "The ancient rock fortress of Sigiriya"
     },
     {
+      num: "02",
+      name: "YALA",
+      region: "Southern Wilderness • National Park",
+      tagline: "Untamed Leopard Country",
+      description:
+        "Track elusive Sri Lankan leopards, wild elephants, and vibrant birdlife across sun-drenched scrub and lagoons.",
+      slug: "wildlife-safari",
       image: "images/leopard-graded.jpg",
       mobileImage: "images/leopard-graded-mobile.jpg",
       alt: "A Sri Lankan leopard resting on a tree branch"
     },
     {
+      num: "03",
+      name: "ELLA",
+      region: "Central Highlands • Hill Country",
+      tagline: "Misty Tea & Mountain Rails",
+      description:
+        "Journey through velvet tea valleys, iconic stone railway arches, and cloud-kissed ridges in cool highland air.",
+      slug: "hill-country",
       image: "images/home-img3-graded.jpg",
       mobileImage: "images/home-img3-graded-mobile.jpg",
       alt: "A train crossing the Nine Arch Bridge near Ella, Sri Lanka"
     },
     {
+      num: "04",
+      name: "DOWN SOUTH",
+      region: "Indian Ocean • Southern Coast",
+      tagline: "Golden Bays & Colonial Forts",
+      description:
+        "Unwind along palm-fringed turquoise coves, surf breaks, and the cobbled ramparts of historic Galle Fort.",
+      slug: "south-coast",
       image: "images/home-img4-graded.jpg",
       mobileImage: "images/home-img4-graded-mobile.jpg",
       alt: "Surfers at a palm-lined Sri Lankan beach"
+    },
+    {
+      num: "05",
+      name: "KANDY",
+      region: "Sacred Hill Capital • Heritage",
+      tagline: "Living Royal Traditions",
+      description:
+        "Experience timeless temple rituals, lakeside serenity, royal botanical gardens, and authentic Kandyan hospitality.",
+      slug: "kandy-temple",
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/1920px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
+      mobileImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/960px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
+      alt: "Temple of the Sacred Tooth Relic in Kandy, Sri Lanka"
     }
+  ],
+
+  manySides: [
+    {
+      num: "01",
+      title: "Ancient",
+      cardTitle: "Ancient Sri Lanka",
+      subtitle: "2,500 years of royal citadels, stupas & painted caves",
+      image: "images/home-img1-graded.jpg",
+      slug: "cultural-triangle"
+    },
+    {
+      num: "02",
+      title: "Wild",
+      cardTitle: "Wild Sri Lanka",
+      subtitle: "Leopards, elephant herds & untouched biodiversity",
+      image: "images/leopard-graded.jpg",
+      slug: "wildlife-safari"
+    },
+    {
+      num: "03",
+      title: "Coastal",
+      cardTitle: "Coastal Sri Lanka",
+      subtitle: "Palm-lined bays, surf breaks & Dutch fort sunsets",
+      image: "images/home-img4-graded.jpg",
+      slug: "south-coast"
+    },
+    {
+      num: "04",
+      title: "Misty",
+      cardTitle: "Misty Sri Lanka",
+      subtitle: "Highland tea estates, waterfalls & scenic trains",
+      image: "images/home-img3-graded.jpg",
+      slug: "hill-country"
+    },
+    {
+      num: "05",
+      title: "Spirited",
+      cardTitle: "Spirited Sri Lanka",
+      subtitle: "Sacred temples, spice kitchens & warm village life",
+      image: "images/discover1.jpg",
+      slug: "kandy-temple"
+    }
+  ],
+
+  mapDestinations: [
+    {
+      id: "sigiriya",
+      name: "Sigiriya",
+      region: "Cultural Triangle",
+      coords: { x: 205, y: 200 },
+      tagline: "UNESCO Lion Rock Fortress",
+      description:
+        "Climb the dramatic 200-meter monolith surrounded by royal water gardens, mirror walls, and ancient frescoes.",
+      highlights: ["Lion Rock Summit", "Pidurangala Sunrise", "Dambulla Caves"],
+      bestTime: "Jan – Sep",
+      image: "images/home-img1-graded.jpg",
+      slug: "cultural-triangle"
+    },
+    {
+      id: "kandy",
+      name: "Kandy",
+      region: "Central Highlands",
+      coords: { x: 192, y: 282 },
+      tagline: "The Last Royal Capital",
+      description:
+        "Nestled beside a tranquil lake and mist-draped hills, Kandy is the spiritual heart of Ceylon's living heritage.",
+      highlights: ["Sacred Tooth Temple", "Peradeniya Gardens", "Kandyan Dance"],
+      bestTime: "Dec – Apr",
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/1280px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
+      slug: "kandy-temple"
+    },
+    {
+      id: "nuwara-eliya",
+      name: "Nuwara Eliya",
+      region: "Tea Country",
+      coords: { x: 206, y: 332 },
+      tagline: "Little England in the Clouds",
+      description:
+        "Cool mountain air, colonial tea bungalows, and endless manicured emerald estates producing world-famous Ceylon tea.",
+      highlights: ["Tea Estate Tastings", "Horton Plains", "Ramboda Falls"],
+      bestTime: "Feb – May",
+      image: "images/discover7.jpg",
+      slug: "waterfalls"
+    },
+    {
+      id: "ella",
+      name: "Ella",
+      region: "Uva Highlands",
+      coords: { x: 242, y: 350 },
+      tagline: "Iconic Mountain Railway & Peaks",
+      description:
+        "Watch the blue highland train curve across the Nine Arch Bridge and hike Little Adam's Peak at golden hour.",
+      highlights: ["Nine Arch Bridge", "Little Adam's Peak", "Ravana Falls"],
+      bestTime: "Jan – May",
+      image: "images/home-img3-graded.jpg",
+      slug: "hill-country"
+    },
+    {
+      id: "udawalawe",
+      name: "Udawalawe",
+      region: "Southern Plains",
+      coords: { x: 222, y: 404 },
+      tagline: "Sanctuary of Wild Elephants",
+      description:
+        "Open grasslands and shimmering reservoirs offering the island's most reliable sightings of wild elephant herds.",
+      highlights: ["Elephant Herds", "Transit Home", "Private Jeep Safari"],
+      bestTime: "Year-Round",
+      image: "images/discover3.jpg",
+      slug: "wildlife-safari"
+    },
+    {
+      id: "yala",
+      name: "Yala National Park",
+      region: "Southeast Wilderness",
+      coords: { x: 288, y: 418 },
+      tagline: "Highest Leopard Density on Earth",
+      description:
+        "Where coastal dunes meet thorny scrub jungle—home to Sri Lankan leopards, sloth bears, and painted storks.",
+      highlights: ["Leopard Tracking", "Sloth Bears", "Coastal Lagoons"],
+      bestTime: "Feb – Jul",
+      image: "images/leopard-graded.jpg",
+      slug: "wildlife-safari"
+    },
+    {
+      id: "galle",
+      name: "Galle Fort",
+      region: "Southern Coast",
+      coords: { x: 158, y: 468 },
+      tagline: "17th-Century Oceanfront Citadel",
+      description:
+        "Stroll cobbled streets lined with spice boutiques, heritage villas, and sunset views from the Dutch ramparts.",
+      highlights: ["Fort Ramparts", "Boutique Cafes", "Mirissa Whales"],
+      bestTime: "Nov – Apr",
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/SL_Galle_Fort_asv2020-01_img24.jpg/1280px-SL_Galle_Fort_asv2020-01_img24.jpg",
+      slug: "south-coast"
+    }
+  ],
+
+  packages: [
+    {
+      featured: true,
+      duration: "10 Days / 9 Nights",
+      badge: "Signature Route",
+      title: "Classic Sri Lanka Discovery",
+      description:
+        "The complete private island loop—from Sigiriya's ancient skies and Kandy's temples to Ella's tea hills, Yala safaris, and Galle's golden coast.",
+      stops: ["Sigiriya", "Kandy", "Ella", "Yala", "Galle"],
+      image: "images/home-img1-graded.jpg",
+      slug: "cultural-triangle"
+    },
+    {
+      featured: false,
+      duration: "7 Days / 6 Nights",
+      badge: "Heritage",
+      title: "Culture & Ancient Kingdoms",
+      description:
+        "Walk through 2,500 years of royal history across Sigiriya, Polonnaruwa, Dambulla Cave Temple, and sacred Kandy.",
+      stops: ["Sigiriya", "Polonnaruwa", "Kandy"],
+      image: "images/discover1.jpg",
+      slug: "kandy-temple"
+    },
+    {
+      featured: false,
+      duration: "8 Days / 7 Nights",
+      badge: "Scenic",
+      title: "Hill Country & Scenic Train Escape",
+      description:
+        "Misty tea bungalows, iconic railway journeys, waterfalls, and cool highland hikes designed at a relaxed pace.",
+      stops: ["Kandy", "Nuwara Eliya", "Ella"],
+      image: "images/home-img3-graded.jpg",
+      slug: "hill-country"
+    },
+    {
+      featured: false,
+      duration: "6 Days / 5 Nights",
+      badge: "Wildlife & Sea",
+      title: "Wildlife & Southern Safari",
+      description:
+        "Pair dawn leopard safaris in Yala and Udawalawe with tranquil boutique beach days along Mirissa and Tangalle.",
+      stops: ["Udawalawe", "Yala", "Mirissa"],
+      image: "images/leopard-graded.jpg",
+      slug: "wildlife-safari"
+    }
+  ],
+
+  sensoryExperiences: [
+    {
+      num: "01",
+      title: "Ancient Kingdoms & Monasteries",
+      tag: "Heritage",
+      description:
+        "Walk among 2,500-year-old stone palaces, sacred rock fortresses, and hand-painted cave shrines with insightful local storytelling.",
+      highlights: ["Sigiriya Lion Rock", "Dambulla Golden Caves", "Polonnaruwa Ruins"],
+      image: "images/home-img1-graded.jpg",
+      slug: "cultural-triangle"
+    },
+    {
+      num: "02",
+      title: "Private Wildlife & Leopard Safaris",
+      tag: "Wilderness",
+      description:
+        "Head out at first light in dedicated park jeeps with seasoned trackers to encounter leopards, elephants, and exotic birds responsibly.",
+      highlights: ["Yala Block 1", "Udawalawe Elephants", "Minneriya Gathering"],
+      image: "images/leopard-graded.jpg",
+      slug: "wildlife-safari"
+    },
+    {
+      num: "03",
+      title: "Highland Trains & Mountain Ridges",
+      tag: "Scenic",
+      description:
+        "Glide past emerald tea hills and stone viaducts while your chauffeur handles your luggage and meets you at the station.",
+      highlights: ["Kandy to Ella Train", "Nine Arch Bridge", "Little Adam's Peak"],
+      image: "images/home-img3-graded.jpg",
+      slug: "hill-country"
+    },
+    {
+      num: "04",
+      title: "Ceylon Tea Estates & Colonial Living",
+      tag: "Highlands",
+      description:
+        "Sip single-origin leaf straight from historic hillside factories and unwind in heritage planter bungalows surrounded by mist.",
+      highlights: ["Private Tea Tastings", "Planter Bungalows", "Nuwara Eliya"],
+      image: "images/discover2.jpg",
+      slug: "waterfalls"
+    },
+    {
+      num: "05",
+      title: "Golden Beaches & Whale Cruises",
+      tag: "Coastline",
+      description:
+        "Drift along quiet southern coves, explore Dutch-era Galle Fort, or sail at sunrise to spot migrating blue whales and dolphins.",
+      highlights: ["Galle Fort Walks", "Mirissa Whale Watching", "Hiriketiya Surf"],
+      image: "images/home-img4-graded.jpg",
+      slug: "south-coast"
+    },
+    {
+      num: "06",
+      title: "Waterfalls & Cloud Forests",
+      tag: "Nature",
+      description:
+        "Step off the main road to hidden cascades, mossy cloud-forest trails, and dramatic highland escarpments.",
+      highlights: ["Ravana & Diyaluma Falls", "Horton Plains", "Haputale Views"],
+      image: "images/discover7.jpg",
+      slug: "waterfalls"
+    },
+    {
+      num: "07",
+      title: "Village Kitchens & Island Warmth",
+      tag: "Culinary",
+      description:
+        "Cook clay-pot curries over wood fires with local families, tour spice gardens, and taste Sri Lanka's generous hospitality.",
+      highlights: ["Family Clay-Pot Meals", "Spice Gardens", "Artisan Workshops"],
+      image: "images/discover8.jpg",
+      slug: "family-journey"
+    }
+  ],
+
+  postcards: [
+    { num: "01", name: "Sigiriya", region: "Cultural Triangle", tag: "LionRockFortress", image: "images/home-img1-graded.jpg", slug: "cultural-triangle" },
+    { num: "02", name: "Kandy", region: "Central Highlands", tag: "SacredRoyalCity", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/960px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg", slug: "kandy-temple" },
+    { num: "03", name: "Ella", region: "Uva Highlands", tag: "HighlandParadise", image: "images/home-img3-graded.jpg", slug: "hill-country" },
+    { num: "04", name: "Nuwara Eliya", region: "Tea Country", tag: "LittleEngland", image: "images/discover7.jpg", slug: "waterfalls" },
+    { num: "05", name: "Yala National Park", region: "Southeast Coast", tag: "LeopardCountry", image: "images/leopard-graded.jpg", slug: "wildlife-safari" },
+    { num: "06", name: "Galle Fort", region: "Southern Coast", tag: "ColonialHeritage", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/SL_Galle_Fort_asv2020-01_img24.jpg/960px-SL_Galle_Fort_asv2020-01_img24.jpg", slug: "south-coast" },
+    { num: "07", name: "Mirissa", region: "Indian Ocean", tag: "WhalesAndWaves", image: "images/home-img4-graded.jpg", slug: "south-coast" },
+    { num: "08", name: "Pasikuda", region: "East Coast", tag: "TurquoiseLagoon", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Pasikuda%2C_Kalkudah%2C_Sri_Lanka_-_panoramio.jpg/960px-Pasikuda%2C_Kalkudah%2C_Sri_Lanka_-_panoramio.jpg", slug: "east-coast" }
+  ],
+
+  polaroids: [
+    { image: "images/home-img1-graded-mobile.jpg", caption: "Dawn over Sigiriya" },
+    { image: "images/leopard-graded-mobile.jpg", caption: "Yala leopard sighting" },
+    { image: "images/home-img3-graded-mobile.jpg", caption: "Nine Arch Bridge, Ella" },
+    { image: "images/home-img4-graded-mobile.jpg", caption: "Golden surf, South Coast" },
+    { image: "images/discover1.jpg", caption: "Ancient stone carvings" },
+    { image: "images/discover2.jpg", caption: "Tea trails in the mist" },
+    { image: "images/discover3.jpg", caption: "Wild elephants at dusk" },
+    { image: "images/discover7.jpg", caption: "Highland waterfalls" },
+    { image: "images/discover8.jpg", caption: "Family moments across Ceylon" },
+    { image: "images/discover9.jpg", caption: "Romantic sunset escapes" }
   ],
 
   experiences: [
