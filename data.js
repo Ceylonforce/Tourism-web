@@ -120,6 +120,32 @@ window.CEYLON_DATA = {
       slug: "cultural-triangle"
     },
     {
+      id: "anuradhapura",
+      name: "Anuradhapura",
+      region: "North Central • Ancient Kingdom",
+      coords: { x: 153.0, y: 217.4 },
+      tagline: "Sacred City of Towering Stupas",
+      description:
+        "Walk among monumental white dagobas, 2,200-year-old monastic ruins, and the sacred Jaya Sri Maha Bodhi tree.",
+      highlights: ["Ruwanwelisaya Stupa", "Sri Maha Bodhi", "Mihintale"],
+      bestTime: "Jan – Sep",
+      image: "images/dest-anuradhapura.jpg",
+      slug: "anuradhapura"
+    },
+    {
+      id: "trincomalee",
+      name: "Trincomalee",
+      region: "Northeast Coast",
+      coords: { x: 251.2, y: 183.7 },
+      tagline: "Cliffside Temples & Coral Bays",
+      description:
+        "Discover Sri Lanka's natural deep-water harbour, the cliffside Koneswaram Temple, and coral reefs at Pigeon Island.",
+      highlights: ["Koneswaram Temple", "Pigeon Island", "Nilaveli Beach"],
+      bestTime: "May – Oct",
+      image: "images/dest-trincomalee.jpg",
+      slug: "trincomalee"
+    },
+    {
       id: "kandy",
       name: "Kandy",
       region: "Central Highlands",
@@ -159,19 +185,6 @@ window.CEYLON_DATA = {
       slug: "hill-country"
     },
     {
-      id: "udawalawe",
-      name: "Udawalawe",
-      region: "Southern Plains",
-      coords: { x: 212.9, y: 446.3 },
-      tagline: "Sanctuary of Wild Elephants",
-      description:
-        "Open grasslands and shimmering reservoirs offering the island's most reliable sightings of wild elephant herds.",
-      highlights: ["Elephant Herds", "Transit Home", "Private Jeep Safari"],
-      bestTime: "Year-Round",
-      image: "images/discover3.jpg",
-      slug: "wildlife-safari"
-    },
-    {
       id: "yala",
       name: "Yala National Park",
       region: "Southeast Wilderness",
@@ -185,6 +198,32 @@ window.CEYLON_DATA = {
       slug: "wildlife-safari"
     },
     {
+      id: "udawalawe",
+      name: "Udawalawe",
+      region: "Southern Plains",
+      coords: { x: 212.9, y: 446.3 },
+      tagline: "Sanctuary of Wild Elephants",
+      description:
+        "Open grasslands and shimmering reservoirs offering the island's most reliable sightings of wild elephant herds.",
+      highlights: ["Elephant Herds", "Transit Home", "Private Jeep Safari"],
+      bestTime: "Year-Round",
+      image: "images/discover3.jpg",
+      slug: "wildlife-safari"
+    },
+    {
+      id: "mirissa",
+      name: "Mirissa",
+      region: "Southern Coast",
+      coords: { x: 161.2, y: 506.2 },
+      tagline: "Whales, Palms & Sunset Coves",
+      description:
+        "A crescent-shaped tropical bay famous for Coconut Tree Hill, sunrise whale-watching cruises, and laid-back surf.",
+      highlights: ["Coconut Tree Hill", "Blue Whale Cruises", "Secret Beach"],
+      bestTime: "Nov – Apr",
+      image: "images/dest-mirissa.jpg",
+      slug: "mirissa"
+    },
+    {
       id: "galle",
       name: "Galle Fort",
       region: "Southern Coast",
@@ -192,10 +231,36 @@ window.CEYLON_DATA = {
       tagline: "17th-Century Oceanfront Citadel",
       description:
         "Stroll cobbled streets lined with spice boutiques, heritage villas, and sunset views from the Dutch ramparts.",
-      highlights: ["Fort Ramparts", "Boutique Cafes", "Mirissa Whales"],
+      highlights: ["Fort Ramparts", "Boutique Cafes", "Lighthouse Walk"],
       bestTime: "Nov – Apr",
       image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/SL_Galle_Fort_asv2020-01_img24.jpg/1280px-SL_Galle_Fort_asv2020-01_img24.jpg",
       slug: "south-coast"
+    },
+    {
+      id: "bentota",
+      name: "Bentota",
+      region: "Southwest Coast",
+      coords: { x: 103.6, y: 448.4 },
+      tagline: "Golden Sands & River Lagoons",
+      description:
+        "Unwind along tranquil golden beaches, mangrove river safaris, and Geoffrey Bawa's iconic tropical modernist gardens.",
+      highlights: ["Bentota River Safari", "Brief Garden", "Golden Beach"],
+      bestTime: "Nov – Apr",
+      image: "images/dest-bentota.jpg",
+      slug: "bentota"
+    },
+    {
+      id: "colombo",
+      name: "Colombo",
+      region: "Western Coast • Capital",
+      coords: { x: 87.3, y: 386.6 },
+      tagline: "Vibrant Oceanfront Metropolis",
+      description:
+        "Blend colonial heritage in Fort and Pettah's lively bazaars with modern skyline dining and Galle Face sunsets.",
+      highlights: ["Galle Face Green", "Gangaramaya Temple", "Pettah Bazaars"],
+      bestTime: "Year-Round",
+      image: "images/dest-colombo.jpg",
+      slug: "colombo"
     }
   ],
 
@@ -326,8 +391,12 @@ window.CEYLON_DATA = {
     { num: "04", name: "Nuwara Eliya", region: "Tea Country", tag: "LittleEngland", image: "images/discover7.jpg", slug: "waterfalls" },
     { num: "05", name: "Yala National Park", region: "Southeast Coast", tag: "LeopardCountry", image: "images/leopard-graded.jpg", slug: "wildlife-safari" },
     { num: "06", name: "Galle Fort", region: "Southern Coast", tag: "ColonialHeritage", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/SL_Galle_Fort_asv2020-01_img24.jpg/960px-SL_Galle_Fort_asv2020-01_img24.jpg", slug: "south-coast" },
-    { num: "07", name: "Mirissa", region: "Indian Ocean", tag: "WhalesAndWaves", image: "images/home-img4-graded.jpg", slug: "south-coast" },
-    { num: "08", name: "Pasikuda", region: "East Coast", tag: "TurquoiseLagoon", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Pasikuda%2C_Kalkudah%2C_Sri_Lanka_-_panoramio.jpg/960px-Pasikuda%2C_Kalkudah%2C_Sri_Lanka_-_panoramio.jpg", slug: "east-coast" }
+    { num: "07", name: "Mirissa", region: "Southern Coast", tag: "WhalesAndWaves", image: "images/dest-mirissa.jpg", slug: "mirissa" },
+    { num: "08", name: "Bentota", region: "Southwest Coast", tag: "GoldenLagoon", image: "images/dest-bentota.jpg", slug: "bentota" },
+    { num: "09", name: "Colombo", region: "Western Capital", tag: "IslandMetropolis", image: "images/dest-colombo.jpg", slug: "colombo" },
+    { num: "10", name: "Anuradhapura", region: "Ancient Kingdom", tag: "SacredStupas", image: "images/dest-anuradhapura.jpg", slug: "anuradhapura" },
+    { num: "11", name: "Trincomalee", region: "Northeast Coast", tag: "CoralBays", image: "images/dest-trincomalee.jpg", slug: "trincomalee" },
+    { num: "12", name: "Udawalawe", region: "Southern Plains", tag: "WildElephants", image: "images/discover3.jpg", slug: "wildlife-safari" }
   ],
 
   polaroids: [
@@ -442,6 +511,61 @@ window.CEYLON_DATA = {
         "Celebrate together with boutique stays, private dining and scenic journeys from the mountains to the sea.",
       extendedDescription:
         "This romantic route pairs tea-country views with quiet coastal retreats. Add a sunset cruise, couple's spa, scenic train ride or candlelit dinner as we arrange a seamless private experience."
+    },
+    {
+      slug: "anuradhapura",
+      title: "Anuradhapura Sacred City",
+      category: "Ancient Heritage",
+      destination: "Anuradhapura",
+      image: "images/dest-anuradhapura.jpg",
+      shortDescription:
+        "Explore Sri Lanka's first royal capital, home to colossal brick stupas, tranquil reservoirs and the sacred Bodhi tree.",
+      extendedDescription:
+        "Cycle or drive quietly between Ruwanwelisaya, Jetavanaramaya, and Mihintale with a knowledgeable local guide who unpacks over two millennia of Sri Lankan history."
+    },
+    {
+      slug: "trincomalee",
+      title: "Trincomalee & Pigeon Island",
+      category: "East Coast",
+      destination: "Trincomalee",
+      image: "images/dest-trincomalee.jpg",
+      shortDescription:
+        "Snorkel coral gardens at Pigeon Island, visit cliffside Koneswaram Temple and relax on Nilaveli's white sands.",
+      extendedDescription:
+        "Ideal from May to October, Trincomalee offers calm turquoise waters, historic harbour forts, and marine excursions paired with seamless private island transfers."
+    },
+    {
+      slug: "mirissa",
+      title: "Mirissa & Whale Watching",
+      category: "Beach & Marine",
+      destination: "Mirissa",
+      image: "images/dest-mirissa.jpg",
+      shortDescription:
+        "Watch blue whales offshore at dawn, stroll Coconut Tree Hill and unwind along palm-fringed southern bays.",
+      extendedDescription:
+        "Enjoy ethical early-morning whale-watching cruises, quiet hidden coves, fresh seaside dining, and easy day trips to nearby Weligama and Galle Fort."
+    },
+    {
+      slug: "bentota",
+      title: "Bentota Beach & River",
+      category: "Coastal Retreat",
+      destination: "Bentota",
+      image: "images/dest-bentota.jpg",
+      shortDescription:
+        "Relax on golden southwest sands, glide through mangrove lagoons and explore Geoffrey Bawa's lush estate gardens.",
+      extendedDescription:
+        "Bentota blends serene beachfront resorts with Madu River boat safaris, turtle conservation visits, and effortless proximity to Colombo's international airport."
+    },
+    {
+      slug: "colombo",
+      title: "Colombo City Discovery",
+      category: "Urban & Culture",
+      destination: "Colombo",
+      image: "images/dest-colombo.jpg",
+      shortDescription:
+        "Experience colonial Fort landmarks, vibrant Pettah markets, temple architecture and oceanfront sunsets at Galle Face.",
+      extendedDescription:
+        "Start or conclude your Sri Lanka journey with a curated private city tour covering Gangaramaya Temple, artisan cafes, heritage architecture, and street-food stops."
     },
     {
       slug: "airport-transfer",

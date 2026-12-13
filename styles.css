@@ -2928,13 +2928,26 @@ button {
 .map-pin-label {
   padding: 0.22rem 0.58rem;
   border-radius: 999px;
-  background: rgba(24, 25, 25, 0.82);
+  background: rgba(24, 25, 25, 0.88);
   color: var(--cream);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   white-space: nowrap;
-  transition: background 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition: opacity 0.22s ease, background 0.3s ease, transform 0.25s ease;
+}
+
+.map-pin:hover .map-pin-label,
+.map-pin.is-active .map-pin-label {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.map-pin:hover {
+  z-index: 6;
 }
 
 .map-pin:hover .map-pin-dot,
