@@ -57,7 +57,7 @@ window.CEYLON_DATA = {
         "Experience timeless temple rituals, lakeside serenity, royal botanical gardens, and authentic Kandyan hospitality.",
       slug: "kandy-temple",
       image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/1920px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
-      mobileImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/960px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
+      mobileImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/1280px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg",
       alt: "Temple of the Sacred Tooth Relic in Kandy, Sri Lanka"
     }
   ],
@@ -321,7 +321,7 @@ window.CEYLON_DATA = {
 
   postcards: [
     { num: "01", name: "Sigiriya", region: "Cultural Triangle", tag: "LionRockFortress", image: "images/home-img1-graded.jpg", slug: "cultural-triangle" },
-    { num: "02", name: "Kandy", region: "Central Highlands", tag: "SacredRoyalCity", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/960px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg", slug: "kandy-temple" },
+    { num: "02", name: "Kandy", region: "Central Highlands", tag: "SacredRoyalCity", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/1280px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg", slug: "kandy-temple" },
     { num: "03", name: "Ella", region: "Uva Highlands", tag: "HighlandParadise", image: "images/home-img3-graded.jpg", slug: "hill-country" },
     { num: "04", name: "Nuwara Eliya", region: "Tea Country", tag: "LittleEngland", image: "images/discover7.jpg", slug: "waterfalls" },
     { num: "05", name: "Yala National Park", region: "Southeast Coast", tag: "LeopardCountry", image: "images/leopard-graded.jpg", slug: "wildlife-safari" },
@@ -448,7 +448,7 @@ window.CEYLON_DATA = {
       title: "Airport Transfer",
       category: "Private Transfer",
       destination: "Colombo & the Island",
-      image: "images/discover10.png",
+      image: "images/discover10-web.jpg",
       shortDescription:
         "Start and finish your Sri Lanka trip with a punctual, private airport transfer and professional local driver.",
       extendedDescription:
