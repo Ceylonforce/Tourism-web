@@ -332,9 +332,9 @@ button {
   width: fit-content;
   overflow: hidden;
   font-family: 'Cormorant', serif;
-  font-size: 7vw;
+  font-size: clamp(2.1rem, 4.4vw, 4.4rem);
   font-weight: 600;
-  line-height: 90%;
+  line-height: 98%;
   text-transform: uppercase;
   color: var(--espresso);
 }
@@ -1747,7 +1747,7 @@ button {
   }
 
   .menu-button {
-    font-size: 13vw;
+    font-size: clamp(1.85rem, 8.5vw, 2.8rem);
   }
 
   .one,
