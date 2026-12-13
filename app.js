@@ -9,10 +9,9 @@
   refreshIcons();
 
   // =========================================================================
-  // 1. RENDER INTERACTIVE DESTINATION HERO + THUMBNAIL DOCK
+  // 1. RENDER INTERACTIVE DESTINATION HERO
   // =========================================================================
   const heroSliderEl = document.getElementById("heroSlider");
-  const heroThumbDock = document.getElementById("heroThumbDock");
   const heroHeadline = document.getElementById("heroHeadline");
   const heroRegionText = document.getElementById("heroRegionText");
   const heroDesc = document.getElementById("heroDesc");
@@ -21,26 +20,12 @@
 
   DATA.heroSlides.forEach((slide, idx) => {
     const div = document.createElement("div");
-    div.className = "hero-slide";
+    div.className = `hero-slide${idx === 0 ? " is-selected" : ""}`;
     div.setAttribute("role", "img");
     div.setAttribute("aria-label", slide.alt);
     div.style.backgroundImage = `url('${isMobile() ? slide.mobileImage : slide.image}')`;
+    if (idx === 0) div.style.opacity = "1";
     heroSliderEl.appendChild(div);
-
-    const thumb = document.createElement("button");
-    thumb.className = `hero-thumb-item${idx === 0 ? " is-active" : ""}`;
-    thumb.setAttribute("role", "tab");
-    thumb.setAttribute("aria-selected", String(idx === 0));
-    thumb.dataset.slide = String(idx);
-    thumb.innerHTML = `
-      <img class="hero-thumb-img" src="${slide.mobileImage}" alt="${slide.name}" loading="lazy" />
-      <div class="hero-thumb-meta">
-        <span class="hero-thumb-num">${slide.num}</span>
-        <span class="hero-thumb-name">${slide.name}</span>
-      </div>
-      <div class="hero-thumb-progress"><div class="hero-thumb-fill"></div></div>
-    `;
-    heroThumbDock.appendChild(thumb);
   });
 
   function updateHeroCopy(idx, animate = true) {
@@ -82,10 +67,8 @@
       );
     }
 
-    document.querySelectorAll(".hero-thumb-item").forEach((btn, i) => {
-      const active = i === idx;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
+    document.querySelectorAll("#heroProgress .progress-item").forEach((item, i) => {
+      item.setAttribute("aria-selected", String(i === idx));
     });
   }
 
@@ -139,10 +122,10 @@
   }, 48);
 
   // =========================================================================
-  // 3. HERO FLICKITY FADE SLIDER + SYNCHRONIZED THUMBNAIL PROGRESS
+  // 3. HERO FLICKITY FADE SLIDER + SYNCHRONIZED 5-BAR PROGRESS
   // =========================================================================
-  const thumbFills = document.querySelectorAll(".hero-thumb-fill");
-  const thumbItems = document.querySelectorAll(".hero-thumb-item");
+  const progressFills = document.querySelectorAll("#heroProgress .progress-fill");
+  const progressItems = document.querySelectorAll("#heroProgress .progress-item");
   const SLIDE_DURATION = 5500;
   let heroFlkty = null;
   let slideStartTime = performance.now();
@@ -167,8 +150,14 @@
       const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
       const activeIdx = heroFlkty.selectedIndex;
 
-      thumbFills.forEach((fill, idx) => {
-        fill.style.width = idx === activeIdx ? `${pct}%` : "0%";
+      progressFills.forEach((fill, idx) => {
+        if (idx < activeIdx) {
+          fill.style.width = "100%";
+        } else if (idx === activeIdx) {
+          fill.style.width = `${pct}%`;
+        } else {
+          fill.style.width = "0%";
+        }
       });
 
       if (elapsed >= SLIDE_DURATION) {
@@ -180,7 +169,7 @@
 
     requestAnimationFrame(runProgressLoop);
 
-    thumbItems.forEach((item) => {
+    progressItems.forEach((item) => {
       item.addEventListener("click", () => {
         const idx = Number(item.dataset.slide);
         slideStartTime = performance.now();

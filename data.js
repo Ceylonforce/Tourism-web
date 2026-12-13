@@ -110,7 +110,7 @@ window.CEYLON_DATA = {
       id: "sigiriya",
       name: "Sigiriya",
       region: "Cultural Triangle",
-      coords: { x: 205, y: 200 },
+      coords: { x: 196.2, y: 260.7 },
       tagline: "UNESCO Lion Rock Fortress",
       description:
         "Climb the dramatic 200-meter monolith surrounded by royal water gardens, mirror walls, and ancient frescoes.",
@@ -123,7 +123,7 @@ window.CEYLON_DATA = {
       id: "kandy",
       name: "Kandy",
       region: "Central Highlands",
-      coords: { x: 192, y: 282 },
+      coords: { x: 180.8, y: 342.2 },
       tagline: "The Last Royal Capital",
       description:
         "Nestled beside a tranquil lake and mist-draped hills, Kandy is the spiritual heart of Ceylon's living heritage.",
@@ -136,7 +136,7 @@ window.CEYLON_DATA = {
       id: "nuwara-eliya",
       name: "Nuwara Eliya",
       region: "Tea Country",
-      coords: { x: 206, y: 332 },
+      coords: { x: 199.6, y: 383.8 },
       tagline: "Little England in the Clouds",
       description:
         "Cool mountain air, colonial tea bungalows, and endless manicured emerald estates producing world-famous Ceylon tea.",
@@ -149,7 +149,7 @@ window.CEYLON_DATA = {
       id: "ella",
       name: "Ella",
       region: "Uva Highlands",
-      coords: { x: 242, y: 350 },
+      coords: { x: 230.8, y: 394.0 },
       tagline: "Iconic Mountain Railway & Peaks",
       description:
         "Watch the blue highland train curve across the Nine Arch Bridge and hike Little Adam's Peak at golden hour.",
@@ -162,7 +162,7 @@ window.CEYLON_DATA = {
       id: "udawalawe",
       name: "Udawalawe",
       region: "Southern Plains",
-      coords: { x: 222, y: 404 },
+      coords: { x: 212.9, y: 446.3 },
       tagline: "Sanctuary of Wild Elephants",
       description:
         "Open grasslands and shimmering reservoirs offering the island's most reliable sightings of wild elephant herds.",
@@ -175,7 +175,7 @@ window.CEYLON_DATA = {
       id: "yala",
       name: "Yala National Park",
       region: "Southeast Wilderness",
-      coords: { x: 288, y: 418 },
+      coords: { x: 287.7, y: 454.3 },
       tagline: "Highest Leopard Density on Earth",
       description:
         "Where coastal dunes meet thorny scrub jungle—home to Sri Lankan leopards, sloth bears, and painted storks.",
@@ -188,7 +188,7 @@ window.CEYLON_DATA = {
       id: "galle",
       name: "Galle Fort",
       region: "Southern Coast",
-      coords: { x: 158, y: 468 },
+      coords: { x: 130.4, y: 496.6 },
       tagline: "17th-Century Oceanfront Citadel",
       description:
         "Stroll cobbled streets lined with spice boutiques, heritage villas, and sunset views from the Dutch ramparts.",

@@ -21,6 +21,10 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   />
 
+  <!-- Preload First Hero Image -->
+  <link rel="preload" as="image" href="images/home-img1-graded-mobile.jpg" media="(max-width: 768px)" />
+  <link rel="preload" as="image" href="images/home-img1-graded.jpg" media="(min-width: 769px)" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -182,7 +186,13 @@
           </div>
         </div>
 
-        <div class="hero-thumb-dock" id="heroThumbDock" role="tablist" aria-label="Destination slides"></div>
+        <div class="progress-wrapper" id="heroProgress" role="tablist" aria-label="Destination slides">
+          <div class="progress-item" data-slide="0" role="tab" aria-label="Slide 1: Sigiriya"><div class="progress-fill"></div></div>
+          <div class="progress-item" data-slide="1" role="tab" aria-label="Slide 2: Yala"><div class="progress-fill"></div></div>
+          <div class="progress-item" data-slide="2" role="tab" aria-label="Slide 3: Ella"><div class="progress-fill"></div></div>
+          <div class="progress-item" data-slide="3" role="tab" aria-label="Slide 4: Down South"><div class="progress-fill"></div></div>
+          <div class="progress-item" data-slide="4" role="tab" aria-label="Slide 5: Kandy"><div class="progress-fill"></div></div>
+        </div>
       </div>
     </section>
   </div>
@@ -264,28 +274,32 @@
               <ellipse cx="210" cy="275" rx="165" ry="230" stroke="rgba(75,54,33,0.08)" stroke-width="1" stroke-dasharray="4 6" />
               <ellipse cx="210" cy="275" rx="135" ry="198" stroke="rgba(75,54,33,0.1)" stroke-width="1" />
 
-              <!-- Sri Lanka Island Silhouette -->
+              <!-- Real Sri Lanka Island Coastline (Natural Earth 50m) -->
               <path
                 class="sl-island-shape"
-                d="M188 32 C198 28 214 38 220 56 C225 70 238 82 246 98 C258 120 264 148 274 176 C285 208 308 238 318 274 C328 312 325 352 312 388 C298 426 274 456 238 476 C206 494 166 502 138 486 C116 472 108 442 102 412 C96 382 88 352 88 318 C88 286 98 256 102 224 C106 192 104 158 116 128 C126 104 142 86 154 66 C164 50 174 36 188 32 Z"
+                d="M100.4 56.3 L93.0 57.5 L86.9 49.5 L85.6 45.9 L86.9 43.5 L88.7 42.3 L90.8 42.7 L93.5 50.3 L100.4 56.3 Z M89.1 127.1 L92.6 136.2 L82.6 130.1 L76.0 124.8 L73.4 120.6 L87.4 125.2 L89.1 127.1 Z M102.2 34.0 L113.5 34.6 L126.1 34.2 L134.9 35.9 L149.7 54.8 L190.2 88.5 L212.4 122.9 L214.2 130.3 L217.2 136.7 L222.4 138.6 L227.2 141.6 L249.0 174.6 L251.6 181.2 L251.2 188.4 L252.5 193.7 L258.6 196.5 L265.6 197.8 L270.4 202.9 L276.5 229.2 L276.5 237.4 L277.8 241.0 L305.7 282.0 L307.4 287.1 L307.0 290.9 L307.9 294.1 L313.1 301.3 L321.8 320.8 L325.7 325.3 L330.9 342.4 L331.4 375.1 L329.6 389.8 L324.4 407.6 L318.3 424.8 L311.3 437.3 L302.2 447.9 L271.2 470.4 L262.1 475.0 L221.6 489.0 L191.9 502.4 L164.0 506.0 L136.6 498.8 L115.7 481.2 L105.2 455.3 L97.8 428.4 L86.9 398.4 L79.1 306.2 L75.2 280.3 L68.6 247.4 L69.5 233.2 L73.8 219.6 L73.8 249.5 L77.8 253.1 L80.8 249.3 L83.9 218.3 L86.0 205.2 L96.9 171.0 L97.4 164.9 L95.2 151.9 L95.6 145.6 L112.2 121.6 L116.1 107.6 L118.3 93.4 L117.4 77.9 L114.4 62.6 L127.9 67.5 L135.3 72.8 L142.7 76.4 L148.8 74.5 L155.8 74.5 L151.0 66.2 L135.3 58.6 L109.6 53.9 L101.7 47.8 L98.7 42.5 L100.0 36.3 L102.2 34.0 Z"
                 fill="url(#islandGrad)"
                 stroke="#4b3621"
                 stroke-width="2"
+                stroke-linejoin="round"
               />
-              <!-- Highland elevation contour -->
-              <path
-                d="M174 265 C196 250 232 262 248 296 C260 324 252 362 224 374 C198 386 168 368 162 336 C156 306 156 278 174 265 Z"
+              <!-- Central Highlands elevation contour -->
+              <ellipse
+                cx="206"
+                cy="370"
+                rx="52"
+                ry="56"
                 fill="rgba(75,54,33,0.08)"
                 stroke="rgba(75,54,33,0.22)"
                 stroke-width="1.2"
                 stroke-dasharray="3 4"
               />
-              <!-- Animated scenic route path -->
+              <!-- Animated scenic route path passing through all 7 destinations -->
               <path
                 id="mapRoutePath"
                 class="sl-route-path"
-                d="M205 200 Q192 242 192 282 T206 332 T242 350 T222 404 T288 418 Q224 458 158 468"
-                stroke="#a76449"
+                d="M196.2 260.7 Q182 302 180.8 342.2 T199.6 383.8 T230.8 394.0 Q218 420 212.9 446.3 Q250 456 287.7 454.3 Q215 492 130.4 496.6"
+                stroke="#4b3621"
                 stroke-width="2.2"
                 stroke-dasharray="6 6"
                 stroke-linecap="round"
