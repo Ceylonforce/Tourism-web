@@ -862,7 +862,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-image: url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1920&q=85");
+  background-image: url("images/leopard-journey-landscape.jpg");
   background-size: cover;
   background-position: center;
   -webkit-mask-image: url("images/paw.svg");
