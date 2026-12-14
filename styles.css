@@ -4656,3 +4656,371 @@ button {
     min-height: 410px;
   }
 }
+
+
+/* ==========================================================================
+   3D FLYING BIRD, VOLUMETRIC CLOUDS & BOTANICAL PARALLAX HERO SCENE
+   ========================================================================== */
+.hero-nature-scene {
+  perspective: 1200px;
+}
+
+.hero-3d-stage {
+  position: absolute;
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-sunbeam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 76% 18%, rgba(246, 224, 172, 0.24) 0%, rgba(212, 168, 92, 0.08) 45%, transparent 72%),
+    linear-gradient(125deg, transparent 30%, rgba(246, 232, 198, 0.08) 48%, transparent 64%);
+  mix-blend-mode: screen;
+}
+
+.hero-cloud-layer {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  will-change: transform;
+}
+
+.hero-cloud-back {
+  top: -4%;
+  height: 54%;
+  z-index: 2;
+  opacity: 0.72;
+  background-image: url('images/hero-clouds-back.png');
+  animation: cloudDriftSlow 58s linear infinite;
+}
+
+.hero-cloud-front {
+  top: 14%;
+  height: 48%;
+  z-index: 4;
+  opacity: 0.52;
+  background-image: url('images/hero-clouds-front.png');
+  animation: cloudDriftFast 38s linear infinite reverse;
+}
+
+@keyframes cloudDriftSlow {
+  0% { background-position-x: 0; }
+  100% { background-position-x: 1600px; }
+}
+
+@keyframes cloudDriftFast {
+  0% { background-position-x: 0; }
+  100% { background-position-x: 1600px; }
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-floral-layer {
+  position: absolute;
+  bottom: -4%;
+  width: clamp(220px, 31vw, 480px);
+  height: clamp(190px, 26vw, 410px);
+  z-index: 5;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.92;
+  will-change: transform;
+  transform-origin: bottom center;
+}
+
+.hero-floral-left {
+  left: -2.5%;
+  background-position: left bottom;
+  background-image: url('images/hero-flowers-left.png');
+  animation: botanicalSwayLeft 7.5s ease-in-out infinite;
+}
+
+.hero-floral-right {
+  right: -2.5%;
+  background-position: right bottom;
+  background-image: url('images/hero-flowers-right.png');
+  animation: botanicalSwayRight 8.4s ease-in-out infinite;
+}
+
+@keyframes botanicalSwayLeft {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(1.8deg) translate3d(4px, -3px, 0); }
+}
+
+@keyframes botanicalSwayRight {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(-1.8deg) translate3d(-4px, -3px, 0); }
+}
+
+@media (max-width: 768px) {
+  .hero-floral-layer {
+    width: 44vw;
+    height: 36vw;
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cloud-back,
+  .hero-cloud-front,
+  .hero-floral-left,
+  .hero-floral-right {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   LAYERED MOUNTAIN PANORAMA & TUCKED "CEYLON" HERO SCENE
+   ========================================================================== */
+.one.hero-mountain-scene {
+  background-image: none;
+  background-color: #111511;
+  perspective: 1200px;
+}
+
+/* Layer 1: Golden-Hour Tropical Sky & Sun */
+.hero-sky-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    #253533 0%,
+    #3d4f46 24%,
+    #7f7e69 48%,
+    #c6a377 72%,
+    #e5c99b 88%,
+    #d4b483 100%
+  );
+}
+
+.hero-sun-orb {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(140px, 18vw, 280px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 224, 0.92) 0%,
+    rgba(245, 214, 154, 0.52) 38%,
+    rgba(224, 174, 102, 0.16) 68%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Mountain Range Layers */
+.mtn-layer {
+  position: absolute;
+  left: -6%;
+  width: 112%;
+  bottom: -4%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mtn-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mtn-far {
+  height: 70%;
+  z-index: 2;
+}
+
+.hero-mountain-scene .hero-cloud-back {
+  z-index: 3;
+  top: 6%;
+  height: 48%;
+  opacity: 0.72;
+}
+
+.mtn-mid {
+  height: 62%;
+  z-index: 4;
+}
+
+/* Layer 5: Monumental "CEYLON" Title Tucked Behind the Front Mountain */
+.hero-tucked-title-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 10vh;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-tucked-title {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(4.8rem, 18.5vw, 18rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: #f6efe2;
+  text-shadow:
+    0 12px 44px rgba(18, 24, 18, 0.45),
+    0 0 60px rgba(245, 214, 154, 0.28);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hero-tucked-title .split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Layer 6: Front Mountain Peak Overlapping Lower Half of "CEYLON" */
+.mtn-front {
+  height: 60%;
+  z-index: 6;
+}
+
+.mtn-waterfall,
+.mtn-waterfall-thin {
+  stroke-dasharray: 18 10;
+  animation: waterfallFlow 2.6s linear infinite;
+}
+
+@keyframes waterfallFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -56; }
+}
+
+/* Layer 7: Three.js 3D Soaring Birds & Petals */
+.hero-mountain-scene .hero-3d-canvas {
+  z-index: 7;
+}
+
+/* Layer 8: Valley Mist */
+.hero-mountain-scene .hero-cloud-front {
+  z-index: 8;
+  top: 44%;
+  height: 44%;
+  opacity: 0.56;
+}
+
+/* Layer 9: Foreground Valley Silhouette + Swaying Botanicals */
+.mtn-foreground {
+  height: 28%;
+  z-index: 9;
+}
+
+.hero-mountain-scene .hero-floral-layer {
+  z-index: 9;
+}
+
+/* Layer 10: Minimalist Scroll Cue */
+.hero-minimal-scroll {
+  position: absolute;
+  bottom: 3.2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(246, 239, 226, 0.78);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  transition: color 0.3s ease;
+}
+
+.hero-minimal-scroll:hover {
+  color: #f6efe2;
+}
+
+.hms-line {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, transparent, rgba(246, 239, 226, 0.85));
+  animation: scrollPulseLine 2.1s ease-in-out infinite;
+}
+
+@keyframes scrollPulseLine {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.45; transform-origin: top; }
+  50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+}
+
+@media (max-width: 768px) {
+  .hero-tucked-title-wrap {
+    padding-bottom: 14vh;
+  }
+
+  .mtn-front {
+    height: 54%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mtn-waterfall,
+  .mtn-waterfall-thin,
+  .hms-line {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   REAL 3D WEBGL HERO CANVAS & ACCESSIBLE OVERLAY POLISH
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-mountain-scene .hero-3d-stage {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-3d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 48%, transparent 55%, rgba(14, 18, 14, 0.42) 100%),
+    linear-gradient(to bottom, rgba(16, 22, 18, 0.25) 0%, transparent 18%, transparent 80%, rgba(14, 18, 14, 0.55) 100%);
+}

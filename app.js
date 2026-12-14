@@ -9,35 +9,15 @@
   refreshIcons();
 
   // =========================================================================
-  // 1. RENDER INTERACTIVE DESTINATION HERO
+  // 1. TUCKED "CEYLON" HERO TITLE REVEAL (EMERGES FROM BEHIND FRONT MOUNTAIN)
   // =========================================================================
   const heroSliderEl = document.getElementById("heroSlider");
   const heroHeadline = document.getElementById("heroHeadline");
-  const heroRegionText = document.getElementById("heroRegionText");
-  const heroDesc = document.getElementById("heroDesc");
-  const heroExploreBtn = document.getElementById("heroExploreBtn");
   const heroCopyBlock = document.getElementById("heroCopyBlock");
 
-  DATA.heroSlides.forEach((slide, idx) => {
-    const div = document.createElement("div");
-    div.className = `hero-slide${idx === 0 ? " is-selected" : ""}`;
-    div.setAttribute("role", "img");
-    div.setAttribute("aria-label", slide.alt);
-    div.style.backgroundImage = `url('${isMobile() ? slide.mobileImage : slide.image}')`;
-    if (idx === 0) div.style.opacity = "1";
-    heroSliderEl.appendChild(div);
-  });
-
-  function updateHeroCopy(idx, animate = true) {
-    const slide = DATA.heroSlides[idx];
-    if (!slide) return;
-
-    heroRegionText.textContent = slide.region;
-    heroDesc.textContent = slide.description;
-    heroExploreBtn.setAttribute("data-exp-slug", slide.slug);
-
-    // Split characters for 3D kinetic reveal
-    heroHeadline.innerHTML = slide.name
+  if (heroHeadline) {
+    const titleText = heroHeadline.textContent.trim();
+    heroHeadline.innerHTML = titleText
       .split("")
       .map((ch) =>
         ch === " "
@@ -45,34 +25,30 @@
           : `<span class="split-char">${ch}</span>`
       )
       .join("");
+  }
 
+  function updateHeroCopy(_idx, animate = true) {
+    if (!heroHeadline) return;
     if (animate && window.gsap && !prefersReducedMotion) {
       gsap.fromTo(
         "#heroHeadline .split-char",
-        { yPercent: 100, opacity: 0, rotateX: -45 },
+        { yPercent: 68, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          rotateX: 0,
-          duration: 0.72,
-          stagger: 0.03,
+          duration: 1.15,
+          stagger: 0.055,
           ease: "expo.out",
           clearProps: "transform"
         }
       );
       gsap.fromTo(
-        [heroRegionText.parentElement, heroDesc],
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
+        "#heroSunOrb",
+        { scale: 0.72, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.4, ease: "power2.out" }
       );
     }
-
-    document.querySelectorAll("#heroProgress .progress-item").forEach((item, i) => {
-      item.setAttribute("aria-selected", String(i === idx));
-    });
   }
-
-  updateHeroCopy(0, false);
 
   // =========================================================================
   // 2. CINEMATIC BOARDING-PASS PRELOADER

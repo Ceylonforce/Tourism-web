@@ -26,6 +26,16 @@
   <link rel="preload" as="image" href="images/home-img1-graded.jpg" media="(min-width: 769px)" />
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Three.js ES Module Import Map (for PBR + Post-Processing Bloom) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- Scroll Progress Hairline -->
@@ -160,40 +170,21 @@
     </div>
   </nav>
 
-  <!-- Section 1: Fixed Interactive Destination Hero -->
+  <!-- Section 1: Real-Time 3D Atmospheric Ceylon Highlands & Coast Hero -->
   <div class="fixed-position" id="home">
-    <section class="one" aria-label="Hero Showcase">
-      <div class="hero-slider" id="heroSlider"></div>
+    <section class="one hero-mountain-scene" aria-label="Ceylon 3D Highland Panorama">
+      <h1 class="sr-only" id="heroHeadline">CEYLON</h1>
 
-      <div class="hero-editorial-overlay">
-        <div class="hero-copy-block" id="heroCopyBlock">
-          <div class="hero-region-pill" id="heroRegionPill">
-            <span class="hero-pill-dot"></span>
-            <span id="heroRegionText">Cultural Triangle • Central Plains</span>
-          </div>
-          <h1 class="hero-dest-headline" id="heroHeadline">SIGIRIYA</h1>
-          <p class="hero-dest-desc" id="heroDesc">
-            Rise above emerald jungle canopies to explore a 5th-century royal citadel carved into sheer volcanic stone.
-          </p>
-          <div class="hero-cta-row">
-            <button class="hero-btn-primary" id="heroExploreBtn" data-exp-slug="cultural-triangle">
-              <span>Explore Destination</span>
-              <i data-lucide="arrow-up-right"></i>
-            </button>
-            <a href="#trip-builder" class="hero-btn-secondary">
-              <span>Build My Route</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="progress-wrapper" id="heroProgress" role="tablist" aria-label="Destination slides">
-          <div class="progress-item" data-slide="0" role="tab" aria-label="Slide 1: Sigiriya"><div class="progress-fill"></div></div>
-          <div class="progress-item" data-slide="1" role="tab" aria-label="Slide 2: Yala"><div class="progress-fill"></div></div>
-          <div class="progress-item" data-slide="2" role="tab" aria-label="Slide 3: Ella"><div class="progress-fill"></div></div>
-          <div class="progress-item" data-slide="3" role="tab" aria-label="Slide 4: Down South"><div class="progress-fill"></div></div>
-          <div class="progress-item" data-slide="4" role="tab" aria-label="Slide 5: Kandy"><div class="progress-fill"></div></div>
-        </div>
+      <div class="hero-3d-stage" id="hero3dStage">
+        <canvas class="hero-3d-canvas" id="hero3dCanvas"></canvas>
+        <div class="hero-3d-vignette" aria-hidden="true"></div>
       </div>
+
+      <!-- Minimalist Scroll Cue -->
+      <a href="#many-sides" class="hero-minimal-scroll" aria-label="Scroll to explore">
+        <span class="hms-line"></span>
+        <span>SCROLL</span>
+      </a>
     </section>
   </div>
 
@@ -945,5 +936,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="hero3d.js"></script>
 </body>
 </html>
