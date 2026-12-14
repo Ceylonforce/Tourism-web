@@ -103,7 +103,7 @@ button {
 }
 
 .loading-brand {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 2.2vw;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -522,7 +522,7 @@ button {
 }
 
 .two-thin-headline {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(0.95rem, 1.12vw, 1.18rem);
   font-weight: 400;
   line-height: 1.55;
@@ -530,7 +530,7 @@ button {
 }
 
 .two-description {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(0.94rem, 1vw, 1.05rem);
   font-weight: 400;
   line-height: 1.65;
@@ -650,7 +650,7 @@ button {
 .six-number {
   grid-column: 1 / -1;
   grid-row: 1;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 7vw;
   font-weight: 900;
   line-height: 85%;
@@ -675,7 +675,7 @@ button {
 .six-headline {
   grid-column: 2;
   grid-row: 2;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.25vw;
   font-weight: 900;
   text-transform: uppercase;
@@ -895,11 +895,11 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 2vh;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .five-sticky .two-big-headline {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 600;
   color: var(--cream);
 }
@@ -2155,7 +2155,7 @@ button {
 }
 
 .loading-hero-mask {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(3.4rem, 11.5vw, 10.5rem);
   line-height: 0.92;
   letter-spacing: -0.02em;
@@ -2214,7 +2214,7 @@ button {
 }
 
 .bp-code {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.55rem;
   letter-spacing: 0.04em;
   color: var(--espresso);
@@ -2301,7 +2301,7 @@ button {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(236, 229, 213, 0.18);
   color: var(--cream);
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   transition: background 0.3s ease, transform 0.3s ease;
@@ -2426,7 +2426,7 @@ button {
 }
 
 .hero-dest-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(0.95rem, 1.18vw, 1.15rem);
   line-height: 1.6;
   color: rgba(236, 229, 213, 0.88);
@@ -3081,7 +3081,7 @@ button {
 }
 
 .map-detail-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.94rem;
   line-height: 1.65;
   color: rgba(236, 229, 213, 0.86);
@@ -3241,7 +3241,7 @@ button {
 }
 
 .pkg-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.84rem;
   line-height: 1.5;
   color: rgba(236, 229, 213, 0.82);
@@ -3409,7 +3409,7 @@ button {
 }
 
 .why-card p {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.88rem;
   line-height: 1.55;
   color: rgba(236, 229, 213, 0.82);
@@ -3448,7 +3448,7 @@ button {
   display: flex;
   align-items: baseline;
   gap: 0.35rem;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .sensory-counter-num {
@@ -3522,7 +3522,7 @@ button {
 }
 
 .sensory-strip-num {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
   color: var(--terracotta);
 }
@@ -3576,7 +3576,7 @@ button {
 }
 
 .sensory-exp-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
   line-height: 1.55;
   max-width: 460px;
@@ -3608,7 +3608,7 @@ button {
   align-items: center;
   gap: 2.2rem;
   width: max-content;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.88rem;
   letter-spacing: 0.18em;
   animation: ribbonMarquee 26s linear infinite;
@@ -3716,7 +3716,7 @@ button {
   position: absolute;
   top: 1.2rem;
   left: 1.25rem;
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.6rem;
   color: rgba(236, 229, 213, 0.85);
 }
@@ -3775,7 +3775,7 @@ button {
 
 .polaroid-subcopy {
   max-width: 380px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.92rem;
   line-height: 1.6;
   color: rgba(236, 229, 213, 0.72);
@@ -3901,7 +3901,7 @@ button {
 }
 
 .builder-step-tab span {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   color: var(--terracotta);
 }
 
@@ -4111,7 +4111,7 @@ button {
   border: 1.5px solid rgba(75, 54, 33, 0.22);
   background: var(--cream);
   color: var(--espresso);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
 }
 
@@ -4202,7 +4202,7 @@ button {
 }
 
 .bbc-code {
-  font-family: 'Archivo Black', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 2rem;
 }
 
@@ -4367,7 +4367,7 @@ button {
 }
 
 .ready-cta-copy {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1rem;
   line-height: 1.65;
   color: rgba(236, 229, 213, 0.85);
