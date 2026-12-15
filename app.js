@@ -1,22 +1,39 @@
-(function () {
+/* ==========================================================================
+   CEYLON CHAUFFEUR GUIDE — PORTFOLIO APP & GSAP CHOREOGRAPHY
+   ========================================================================== */
+(() => {
+  "use strict";
+
   const DATA = window.CEYLON_DATA;
-  const isMobile = () => window.innerWidth <= 768;
+  if (!DATA) return;
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+  const hasGSAP = typeof window.gsap !== "undefined";
+  const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
+
+  if (hasGSAP && hasScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
 
   const refreshIcons = () => {
-    if (window.lucide) window.lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
   };
-  refreshIcons();
 
-  // =========================================================================
-  // 1. RENDER INTERACTIVE DESTINATION HERO
-  // =========================================================================
-  const heroSliderEl = document.getElementById("heroSlider");
-  const heroHeadline = document.getElementById("heroHeadline");
-  const heroRegionText = document.getElementById("heroRegionText");
-  const heroDesc = document.getElementById("heroDesc");
-  const heroExploreBtn = document.getElementById("heroExploreBtn");
-  const heroCopyBlock = document.getElementById("heroCopyBlock");
+  /* ------------------------------------------------------------------------
+     1. PRELOADER & HERO ENTRANCE
+     ------------------------------------------------------------------------ */
+  function initPreloader(onComplete) {
+    const preloader = document.getElementById("preloader");
+    const fill = document.getElementById("preloaderFill");
+    const inner = document.getElementById("preloaderInner");
+
+    if (!preloader) {
+      if (onComplete) onComplete();
+      return;
+    }
 
   DATA.heroSlides.forEach((slide, idx) => {
     const div = document.createElement("div");
@@ -71,1134 +88,1030 @@
       }
     }
 
-    document.querySelectorAll("#heroProgress .progress-item").forEach((item, i) => {
-      item.setAttribute("aria-selected", String(i === idx));
-    });
-  }
-
-  updateHeroCopy(0, false);
-
-  // =========================================================================
-  // 2. CINEMATIC BOARDING-PASS PRELOADER
-  // =========================================================================
-  const loadingScreen = document.getElementById("loadingScreen");
-  const loadingFill = document.getElementById("loadingFill");
-  const loadingPercent = document.getElementById("loadingPercent");
-  const loadingLinebox = document.getElementById("loadingLinebox");
-  const navBar = document.getElementById("navBar");
-
-  let progress = 0;
-  const loadInterval = setInterval(() => {
-    progress += Math.floor(Math.random() * 14) + 10;
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(loadInterval);
-      if (loadingFill) loadingFill.style.width = "100%";
-      if (loadingPercent) loadingPercent.textContent = "100%";
-
-      setTimeout(() => {
-        if (loadingLinebox) {
-          loadingLinebox.style.opacity = "0";
-          loadingLinebox.style.transform = "scale(0.94)";
-        }
-        if (window.gsap && !prefersReducedMotion) {
-          gsap.to(".loading-bar", {
-            scaleY: 0,
-            duration: 0.72,
-            stagger: 0.04,
-            ease: "power4.inOut",
-            onComplete: () => {
-              loadingScreen.classList.add("is-done");
-              loadingScreen.style.display = "none";
-              navBar.classList.add("is-visible");
-              updateHeroCopy(0, true);
-            }
-          });
-        } else {
-          loadingScreen.style.display = "none";
-          navBar.classList.add("is-visible");
-        }
-      }, 240);
-    } else {
-      if (loadingFill) loadingFill.style.width = `${progress}%`;
-      if (loadingPercent) loadingPercent.textContent = `${progress}%`;
+    if (prefersReducedMotion || !hasGSAP) {
+      preloader.style.display = "none";
+      if (onComplete) onComplete();
+      return;
     }
-  }, 48);
 
-  // =========================================================================
-  // 3. HERO FLICKITY FADE SLIDER + SYNCHRONIZED 5-BAR PROGRESS
-  // =========================================================================
-  const progressFills = document.querySelectorAll("#heroProgress .progress-fill");
-  const progressItems = document.querySelectorAll("#heroProgress .progress-item");
-  const SLIDE_DURATION = 5500;
-  let heroFlkty = null;
-  let slideStartTime = performance.now();
-
-  if (window.Flickity && heroSliderEl) {
-    heroFlkty = new Flickity(heroSliderEl, {
-      fade: true,
-      wrapAround: true,
-      prevNextButtons: false,
-      pageDots: false,
-      draggable: false,
-      pauseAutoPlayOnHover: false
-    });
-
-    heroFlkty.on("change", (index) => {
-      slideStartTime = performance.now();
-      updateHeroCopy(index, true);
-    });
-
-    function runProgressLoop(now) {
-      const elapsed = now - slideStartTime;
-      const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
-      const activeIdx = heroFlkty.selectedIndex;
-
-      progressFills.forEach((fill, idx) => {
-        if (idx < activeIdx) {
-          fill.style.width = "100%";
-        } else if (idx === activeIdx) {
-          fill.style.width = `${pct}%`;
-        } else {
-          fill.style.width = "0%";
-        }
-      });
-
-      if (elapsed >= SLIDE_DURATION) {
-        slideStartTime = performance.now();
-        heroFlkty.next();
+    const tl = window.gsap.timeline({
+      onComplete: () => {
+        preloader.style.display = "none";
+        if (onComplete) onComplete();
       }
-      requestAnimationFrame(runProgressLoop);
-    }
-
-    requestAnimationFrame(runProgressLoop);
-
-    progressItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        const idx = Number(item.dataset.slide);
-        slideStartTime = performance.now();
-        heroFlkty.select(idx);
-      });
     });
+
+    tl.to(fill, { width: "100%", duration: 0.55, ease: "power2.inOut" })
+      .to(inner, { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" })
+      .to(preloader, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, "-=0.08");
   }
 
-  // =========================================================================
-  // 4. DISCOVER THE MANY SIDES OF SRI LANKA — 3D FANNED CARD DECK
-  // =========================================================================
-  const sidesListEl = document.getElementById("sidesList");
-  const sidesDeckEl = document.getElementById("sidesDeck");
-  let activeSideIndex = 0;
+  function playHeroEntrance() {
+    if (prefersReducedMotion || !hasGSAP) return;
+    const copyItems = document.querySelectorAll("#heroCopy > *");
+    const footerBar = document.querySelector(".hero-footer-bar");
 
-  if (sidesListEl && sidesDeckEl && DATA.manySides) {
-    DATA.manySides.forEach((side, idx) => {
-      const btn = document.createElement("button");
-      btn.className = `sides-item${idx === 0 ? " is-active" : ""}`;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(idx === 0));
-      btn.innerHTML = `
-        <div class="sides-item-left">
-          <span class="sides-item-num">${side.num}</span>
-          <span class="sides-item-title">${side.title}</span>
-        </div>
-        <span class="sides-item-sub">${side.subtitle}</span>
-      `;
-      btn.addEventListener("mouseenter", () => setActiveSide(idx));
-      btn.addEventListener("click", () => setActiveSide(idx));
-      sidesListEl.appendChild(btn);
+    window.gsap.fromTo(
+      copyItems,
+      { y: 26, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform"
+      }
+    );
 
-      const card = document.createElement("div");
-      card.className = "sides-card";
-      card.innerHTML = `
-        <img src="${side.image}" alt="${side.cardTitle}" loading="lazy" />
-        <div class="sides-card-overlay">
-          <span class="sides-card-num">${side.num} / 0${DATA.manySides.length}</span>
-          <h3 class="sides-card-title">${side.cardTitle}</h3>
-          <p class="sides-card-sub">${side.subtitle}</p>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        if (idx === activeSideIndex) {
-          openExperience(side.slug);
-        } else {
-          setActiveSide(idx);
+    if (footerBar) {
+      window.gsap.fromTo(
+        footerBar,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, delay: 0.28, ease: "power3.out", clearProps: "transform" }
+      );
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     2. HEADER AUTO-HIDE & FULLSCREEN NAVIGATION OVERLAY
+     ------------------------------------------------------------------------ */
+  function initNavigation() {
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const navOverlay = document.getElementById("navOverlay");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    let isOpen = false;
+    let lastScrollY = window.scrollY;
+
+    const setMenuState = (open) => {
+      isOpen = open;
+      menuToggle?.classList.toggle("is-open", open);
+      menuToggle?.setAttribute("aria-expanded", String(open));
+      navOverlay?.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+
+      if (open && hasGSAP && !prefersReducedMotion) {
+        window.gsap.fromTo(
+          navLinks,
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.055, ease: "power3.out", clearProps: "transform" }
+        );
+      }
+    };
+
+    menuToggle?.addEventListener("click", () => setMenuState(!isOpen));
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetSelector = link.getAttribute("data-nav") || link.getAttribute("href");
+        if (targetSelector && targetSelector.startsWith("#")) {
+          const targetEl = document.querySelector(targetSelector);
+          if (targetEl) {
+            e.preventDefault();
+            setMenuState(false);
+            targetEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+          }
         }
       });
-      sidesDeckEl.appendChild(card);
     });
 
-    function setActiveSide(index) {
-      activeSideIndex = index;
-      const items = sidesListEl.querySelectorAll(".sides-item");
-      const cards = sidesDeckEl.querySelectorAll(".sides-card");
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) setMenuState(false);
+    });
 
-      items.forEach((el, i) => {
-        el.classList.toggle("is-active", i === index);
-        el.setAttribute("aria-selected", String(i === index));
-      });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!header || isOpen) return;
+        const currentY = window.scrollY;
+        if (currentY > 140 && currentY > lastScrollY + 6) {
+          header.classList.add("is-hidden");
+        } else if (currentY < lastScrollY - 6 || currentY <= 80) {
+          header.classList.remove("is-hidden");
+        }
+        lastScrollY = currentY;
+      },
+      { passive: true }
+    );
+  }
 
-      const total = cards.length;
-      cards.forEach((card, i) => {
-        const offset = (i - index + total) % total;
-        const isFront = offset === 0;
-        const z = total - offset;
-        const rotate = isFront ? 0 : offset % 2 === 1 ? 4 + offset * 2.2 : -(3 + offset * 2);
-        const x = isFront ? 0 : offset * 14;
-        const y = isFront ? 0 : offset * -8;
-        const scale = Math.max(0.84, 1 - offset * 0.045);
-        const opacity = isFront ? 1 : Math.max(0.45, 1 - offset * 0.16);
+  /* ------------------------------------------------------------------------
+     3. HERO PHOTO SLIDER, 4-BAR PROGRESS & PARALLAX
+     ------------------------------------------------------------------------ */
+  function initHero() {
+    const slidesContainer = document.getElementById("heroSlides");
+    const slideNameEl = document.getElementById("heroSlideName");
+    const slideSubEl = document.getElementById("heroSlideSub");
+    const progressBtns = Array.from(document.querySelectorAll("#heroProgress .hp-item"));
+    const backdropWrap = document.getElementById("heroBackdropWrap");
 
-        card.style.zIndex = String(z);
-        if (window.gsap && !prefersReducedMotion) {
-          gsap.to(card, {
-            x,
-            y,
-            rotation: rotate,
-            scale,
-            opacity,
-            duration: 0.65,
-            ease: "power3.out"
+    if (!slidesContainer || !DATA.heroSlides.length) return;
+
+    const getSlideImage = (slide) =>
+      window.innerWidth <= 768 && slide.mobileImage ? slide.mobileImage : slide.image;
+
+    const slideEls = DATA.heroSlides.map((slide, idx) => {
+      const el = document.createElement("div");
+      el.className = `hero-slide${idx === 0 ? " is-active" : ""}`;
+      el.style.backgroundImage = `url("${getSlideImage(slide)}")`;
+      el.setAttribute("role", "img");
+      el.setAttribute("aria-label", slide.alt || slide.name);
+      slidesContainer.appendChild(el);
+      return el;
+    });
+
+    let lastMobile = window.innerWidth <= 768;
+    window.addEventListener(
+      "resize",
+      () => {
+        const nowMobile = window.innerWidth <= 768;
+        if (nowMobile !== lastMobile) {
+          lastMobile = nowMobile;
+          DATA.heroSlides.forEach((slide, idx) => {
+            slideEls[idx].style.backgroundImage = `url("${getSlideImage(slide)}")`;
           });
-        } else {
-          card.style.transform = `translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${scale})`;
-          card.style.opacity = String(opacity);
+        }
+      },
+      { passive: true }
+    );
+
+    const SLIDE_DURATION = 5800;
+    let activeIdx = 0;
+    let startTime = performance.now();
+
+    const updateSlideCaption = (idx) => {
+      const slide = DATA.heroSlides[idx];
+      if (!slide) return;
+      if (slideNameEl) slideNameEl.textContent = slide.name;
+      if (slideSubEl) slideSubEl.textContent = slide.caption;
+    };
+
+    const setActiveSlide = (idx) => {
+      activeIdx = (idx + DATA.heroSlides.length) % DATA.heroSlides.length;
+      slideEls.forEach((el, i) => el.classList.toggle("is-active", i === activeIdx));
+      progressBtns.forEach((btn, i) => {
+        btn.setAttribute("aria-selected", String(i === activeIdx));
+        const fill = btn.querySelector(".hp-fill");
+        if (fill) {
+          fill.style.width = i < activeIdx ? "100%" : "0%";
         }
       });
-    }
+      updateSlideCaption(activeIdx);
+      startTime = performance.now();
+    };
 
-    setActiveSide(0);
-  }
-
-  // =========================================================================
-  // 5. INTERACTIVE SRI LANKA MAP EXPLORER
-  // =========================================================================
-  const mapPinsLayer = document.getElementById("mapPinsLayer");
-  const mapPillBar = document.getElementById("mapPillBar");
-  const mapDetailImg = document.getElementById("mapDetailImg");
-  const mapDetailSeason = document.getElementById("mapDetailSeason");
-  const mapDetailRegion = document.getElementById("mapDetailRegion");
-  const mapDetailTitle = document.getElementById("mapDetailTitle");
-  const mapDetailTagline = document.getElementById("mapDetailTagline");
-  const mapDetailDesc = document.getElementById("mapDetailDesc");
-  const mapDetailHighlights = document.getElementById("mapDetailHighlights");
-  const mapExploreBtn = document.getElementById("mapExploreBtn");
-  const mapAddRouteBtn = document.getElementById("mapAddRouteBtn");
-  const mapDetailCard = document.getElementById("mapDetailCard");
-
-  let activeMapDest = DATA.mapDestinations[0];
-
-  if (mapPinsLayer && mapPillBar && DATA.mapDestinations) {
-    DATA.mapDestinations.forEach((dest, idx) => {
-      const pin = document.createElement("button");
-      pin.className = `map-pin${idx === 0 ? " is-active" : ""}`;
-      pin.style.left = `${(dest.coords.x / 400) * 100}%`;
-      pin.style.top = `${(dest.coords.y / 540) * 100}%`;
-      pin.dataset.destId = dest.id;
-      pin.setAttribute("aria-label", `Select ${dest.name}`);
-      pin.innerHTML = `
-        <span class="map-pin-dot"></span>
-        <span class="map-pin-label">${dest.name}</span>
-      `;
-      pin.addEventListener("click", () => selectMapDestination(dest.id));
-      mapPinsLayer.appendChild(pin);
-
-      const pill = document.createElement("button");
-      pill.className = `map-pill-btn${idx === 0 ? " is-active" : ""}`;
-      pill.dataset.destId = dest.id;
-      pill.textContent = dest.name;
-      pill.addEventListener("click", () => selectMapDestination(dest.id));
-      mapPillBar.appendChild(pill);
+    progressBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => setActiveSlide(idx));
     });
 
-    function selectMapDestination(destId, animate = true) {
-      const dest = DATA.mapDestinations.find((d) => d.id === destId);
-      if (!dest) return;
-      activeMapDest = dest;
+    setActiveSlide(0);
 
-      mapPinsLayer.querySelectorAll(".map-pin").forEach((p) => {
-        p.classList.toggle("is-active", p.dataset.destId === destId);
-      });
-      mapPillBar.querySelectorAll(".map-pill-btn").forEach((p) => {
-        p.classList.toggle("is-active", p.dataset.destId === destId);
-      });
+    if (!prefersReducedMotion) {
+      const tick = (now) => {
+        const elapsed = now - startTime;
+        const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+        const activeFill = progressBtns[activeIdx]?.querySelector(".hp-fill");
+        if (activeFill) activeFill.style.width = `${pct}%`;
 
-      const applyContent = () => {
-        mapDetailImg.src = dest.image;
-        mapDetailImg.alt = dest.name;
-        mapDetailSeason.innerHTML = `<i data-lucide="sun"></i><span>Best: ${dest.bestTime}</span>`;
-        mapDetailRegion.textContent = dest.region;
-        mapDetailTitle.textContent = dest.name;
-        mapDetailTagline.textContent = dest.tagline;
-        mapDetailDesc.textContent = dest.description;
-        mapDetailHighlights.innerHTML = dest.highlights
-          .map((h) => `<span class="map-hl-chip">${h}</span>`)
-          .join("");
-        mapExploreBtn.setAttribute("data-exp-slug", dest.slug);
-        refreshIcons();
+        if (elapsed >= SLIDE_DURATION) {
+          setActiveSlide(activeIdx + 1);
+        }
+        requestAnimationFrame(tick);
       };
+      requestAnimationFrame(tick);
+    } else {
+      const activeFill = progressBtns[0]?.querySelector(".hp-fill");
+      if (activeFill) activeFill.style.width = "100%";
+    }
 
-      if (animate && window.gsap && !prefersReducedMotion) {
-        gsap.to(mapDetailCard, {
-          opacity: 0.45,
-          y: 8,
-          duration: 0.18,
-          ease: "power2.in",
-          onComplete: () => {
-            applyContent();
-            gsap.to(mapDetailCard, {
-              opacity: 1,
-              y: 0,
-              duration: 0.42,
-              ease: "power3.out"
-            });
+    // GSAP Scroll & Subtle Mouse Parallax on Hero Backdrop
+    if (backdropWrap && hasGSAP && !prefersReducedMotion) {
+      if (hasScrollTrigger) {
+        window.gsap.to(backdropWrap, {
+          yPercent: 14,
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#home",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
           }
         });
-      } else {
-        applyContent();
+      }
+
+      if (!isTouchDevice) {
+        const xTo = window.gsap.quickTo(backdropWrap, "x", { duration: 0.8, ease: "power3.out" });
+        const yTo = window.gsap.quickTo(backdropWrap, "y", { duration: 0.8, ease: "power3.out" });
+        const heroSection = document.getElementById("home");
+
+        heroSection?.addEventListener("mousemove", (e) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          xTo(-nx * 24);
+          yTo(-ny * 16);
+        });
+
+        heroSection?.addEventListener("mouseleave", () => {
+          xTo(0);
+          yTo(0);
+        });
       }
     }
+  }
 
-    selectMapDestination(DATA.mapDestinations[0].id, false);
+  /* ------------------------------------------------------------------------
+     4. MEET YOUR GUIDE — INTERACTIVE PRIVATE VEHICLE SWITCHER
+     ------------------------------------------------------------------------ */
+  function initVehicleSwitcher() {
+    const tabsWrap = document.getElementById("vehicleTabs");
+    const bodyWrap = document.getElementById("vehicleBody");
+    if (!tabsWrap || !bodyWrap || !DATA.vehicles.length) return;
 
-    if (mapAddRouteBtn) {
-      mapAddRouteBtn.addEventListener("click", () => {
-        if (activeMapDest) {
-          addDestinationToBuilder(activeMapDest.name);
+    const renderVehicle = (vehicle, animate = true) => {
+      bodyWrap.innerHTML = `
+        <div class="v-model">${vehicle.model}</div>
+        <div class="v-specs">
+          <span>${vehicle.guests}</span>
+          <span>•</span>
+          <span>${vehicle.luggage}</span>
+        </div>
+        <p class="v-desc">${vehicle.idealFor}</p>
+        <div class="v-features">
+          ${vehicle.features.map((f) => `<span class="v-feat-chip">${f}</span>`).join("")}
+        </div>
+      `;
+
+      if (animate && hasGSAP && !prefersReducedMotion) {
+        window.gsap.fromTo(
+          bodyWrap.children,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.35, stagger: 0.04, ease: "power2.out" }
+        );
+      }
+    };
+
+    DATA.vehicles.forEach((v, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `v-tab${idx === 0 ? " is-active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === 0));
+      btn.textContent = v.label;
+
+      btn.addEventListener("click", () => {
+        tabsWrap.querySelectorAll(".v-tab").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        renderVehicle(v, true);
+      });
+
+      tabsWrap.appendChild(btn);
+    });
+
+    renderVehicle(DATA.vehicles[0], false);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. INTERACTIVE SRI LANKA ROUTE MAP (ALL 12 DESTINATIONS)
+     ------------------------------------------------------------------------ */
+  let addStopToBuilder = () => {};
+
+  function initMapExplorer() {
+    const pinsLayer = document.getElementById("mapPinsLayer");
+    const pillsWrap = document.getElementById("mapPills");
+    const imgEl = document.getElementById("mapDetailImg");
+    const driveEl = document.getElementById("mapDetailDrive");
+    const seasonEl = document.getElementById("mapDetailSeason");
+    const regionEl = document.getElementById("mapDetailRegion");
+    const titleEl = document.getElementById("mapDetailTitle");
+    const descEl = document.getElementById("mapDetailDesc");
+    const highlightsEl = document.getElementById("mapDetailHighlights");
+    const addBtn = document.getElementById("mapAddRouteBtn");
+    const detailBody = document.querySelector(".map-detail-body");
+
+    if (!pinsLayer || !pillsWrap || !DATA.mapDestinations.length) return;
+
+    let currentDest = DATA.mapDestinations[0];
+
+    const selectDestination = (dest, animate = true) => {
+      currentDest = dest;
+
+      pinsLayer.querySelectorAll(".map-pin").forEach((pin) => {
+        pin.classList.toggle("is-active", pin.dataset.id === dest.id);
+      });
+      pillsWrap.querySelectorAll(".map-pill-btn").forEach((pill) => {
+        pill.classList.toggle("is-active", pill.dataset.id === dest.id);
+      });
+
+      if (imgEl) {
+        imgEl.src = dest.image;
+        imgEl.alt = dest.name;
+      }
+      if (driveEl) driveEl.innerHTML = `<i data-lucide="car"></i> ${dest.drive}`;
+      if (seasonEl) seasonEl.innerHTML = `<i data-lucide="sun"></i> Best: ${dest.bestTime}`;
+      if (regionEl) regionEl.textContent = dest.region;
+      if (titleEl) titleEl.textContent = dest.name;
+      if (descEl) descEl.textContent = dest.description;
+      if (highlightsEl) {
+        highlightsEl.innerHTML = dest.highlights
+          .map((h) => `<span class="hl-chip">${h}</span>`)
+          .join("");
+      }
+
+      refreshIcons();
+
+      if (animate && detailBody && hasGSAP && !prefersReducedMotion) {
+        window.gsap.fromTo(
+          detailBody,
+          { y: 12, opacity: 0.45 },
+          { y: 0, opacity: 1, duration: 0.38, ease: "power2.out" }
+        );
+      }
+    };
+
+    DATA.mapDestinations.forEach((dest) => {
+      // Pin on SVG map
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "map-pin";
+      pin.dataset.id = dest.id;
+      pin.style.left = `${(dest.coords.x / 400) * 100}%`;
+      pin.style.top = `${(dest.coords.y / 540) * 100}%`;
+      pin.setAttribute("aria-label", `Inspect ${dest.name}`);
+      pin.innerHTML = `<span class="map-pin-dot"></span><span class="map-pin-label">${dest.name}</span>`;
+      pin.addEventListener("click", () => selectDestination(dest, true));
+      pinsLayer.appendChild(pin);
+
+      // Pill selector below map
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "map-pill-btn";
+      pill.dataset.id = dest.id;
+      pill.textContent = dest.name;
+      pill.addEventListener("click", () => selectDestination(dest, true));
+      pillsWrap.appendChild(pill);
+    });
+
+    addBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      addStopToBuilder(currentDest.name);
+      const builderEl = document.getElementById("trip-builder");
+      builderEl?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+
+    selectDestination(DATA.mapDestinations[0], false);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. SIGNATURE ITINERARIES (3D TILT CARDS + DAY-BY-DAY DRAWER MODAL)
+     ------------------------------------------------------------------------ */
+  let loadStopsIntoBuilder = () => {};
+
+  function initItineraries() {
+    const grid = document.getElementById("itinerariesGrid");
+    const modal = document.getElementById("itineraryModal");
+    const backdrop = document.getElementById("itineraryBackdrop");
+    const closeBtn = document.getElementById("closeItineraryBtn");
+    const modalBody = document.getElementById("itineraryModalBody");
+
+    if (!grid || !DATA.itineraries.length) return;
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+
+    const openModal = (itin) => {
+      if (!modal || !modalBody) return;
+      modalBody.innerHTML = `
+        <img class="im-cover" src="${itin.image}" alt="${itin.title}" />
+        <span class="eyebrow">${itin.duration} • ${itin.tag}</span>
+        <h3 class="section-title" style="font-size: clamp(1.9rem, 3vw, 2.5rem); margin-bottom: 0.7rem;">${itin.title}</h3>
+        <p class="body-copy">${itin.summary}</p>
+        <div class="im-day-list">
+          ${itin.days
+            .map(
+              (d) => `
+            <div class="im-day">
+              <span>${d.day}</span>
+              <h4>${d.title}</h4>
+              <p>${d.detail}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        <button type="button" class="btn-primary" id="imCustomizeBtn">
+          <span>Customize This Route in Builder</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      `;
+
+      refreshIcons();
+
+      const customizeBtn = document.getElementById("imCustomizeBtn");
+      customizeBtn?.addEventListener("click", () => {
+        const mappedStops = itin.stops.map((s) => (s === "Yala" ? "Yala National Park" : s));
+        loadStopsIntoBuilder(mappedStops);
+        closeModal();
+        document
+          .getElementById("trip-builder")
+          ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+
+    closeBtn?.addEventListener("click", closeModal);
+    backdrop?.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal?.classList.contains("is-open")) closeModal();
+    });
+
+    DATA.itineraries.forEach((itin) => {
+      const card = document.createElement("article");
+      card.className = "itin-card reveal-up";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `View day-by-day plan for ${itin.title}`);
+
+      card.innerHTML = `
+        <div class="itin-media mask-reveal">
+          <img src="${itin.image}" alt="${itin.title}" loading="lazy" />
+          <div class="itin-badges">
+            <span>${itin.duration}</span>
+            <span class="is-gold">${itin.tag}</span>
+          </div>
+        </div>
+        <div class="itin-body">
+          <h3 class="itin-title">${itin.title}</h3>
+          <p class="itin-summary">${itin.summary}</p>
+          <div class="itin-stops">
+            ${itin.stops.map((s) => `<span class="itin-stop">${s}</span>`).join("")}
+          </div>
+          <span class="itin-link">
+            <span>View Day-by-Day Plan</span>
+            <i data-lucide="arrow-up-right"></i>
+          </span>
+        </div>
+      `;
+
+      card.addEventListener("click", () => openModal(itin));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(itin);
         }
       });
-    }
-  }
 
-  // =========================================================================
-  // 6. FEATURED TOUR PACKAGES BENTO GRID
-  // =========================================================================
-  const packagesBento = document.getElementById("packagesBento");
-  if (packagesBento && DATA.packages) {
-    DATA.packages.forEach((pkg, idx) => {
-      const card = document.createElement("article");
-      const extraClass = pkg.featured ? " is-featured" : idx === 3 ? " is-wide" : "";
-      card.className = `pkg-card${extraClass}`;
-      card.setAttribute("data-exp-slug", pkg.slug);
-      card.setAttribute("role", "button");
-      card.setAttribute("tabindex", "0");
-      card.innerHTML = `
-        <img src="${pkg.image}" alt="${pkg.title}" loading="lazy" />
-        <div class="pkg-card-scrim"></div>
-        <div class="pkg-card-top">
-          <span class="pkg-duration">${pkg.duration}</span>
-          <span class="pkg-badge">${pkg.badge}</span>
-        </div>
-        <div class="pkg-card-body">
-          <h3 class="pkg-title">${pkg.title}</h3>
-          <p class="pkg-desc">${pkg.description}</p>
-          <div class="pkg-stops">
-            ${pkg.stops.map((s) => `<span class="pkg-stop-chip">${s}</span>`).join("")}
-          </div>
-        </div>
-      `;
-      packagesBento.appendChild(card);
-    });
-  }
+      // Subtle 3D tilt on desktop via gsap.quickTo
+      if (hasGSAP && !prefersReducedMotion && !isTouchDevice) {
+        const rotX = window.gsap.quickTo(card, "rotationX", { duration: 0.45, ease: "power2.out" });
+        const rotY = window.gsap.quickTo(card, "rotationY", { duration: 0.45, ease: "power2.out" });
+        window.gsap.set(card, { transformPerspective: 900 });
 
-  // =========================================================================
-  // 7. WHY TRAVEL WITH US — SPOTLIGHT RADIAL GLOW
-  // =========================================================================
-  document.querySelectorAll(".spotlight-card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
-  });
-
-  // =========================================================================
-  // 8. EXPERIENCE SRI LANKA WITH EVERY SENSE — 7-PANEL EXPANDING ACCORDION
-  // =========================================================================
-  const sensoryAccordion = document.getElementById("sensoryAccordion");
-  const sensoryCounter = document.getElementById("sensoryCounter");
-
-  if (sensoryAccordion && DATA.sensoryExperiences) {
-    DATA.sensoryExperiences.forEach((item, idx) => {
-      const panel = document.createElement("article");
-      panel.className = `sensory-panel${idx === 0 ? " is-active" : ""}`;
-      panel.innerHTML = `
-        <img src="${item.image}" alt="${item.title}" loading="lazy" />
-        <div class="sensory-panel-scrim"></div>
-        <div class="sensory-strip-label">
-          <span class="sensory-strip-num">${item.num}</span>
-          <span class="sensory-strip-text">${item.title}</span>
-        </div>
-        <div class="sensory-expanded-body">
-          <span class="sensory-exp-tag">${item.num} • ${item.tag}</span>
-          <h3 class="sensory-exp-title">${item.title}</h3>
-          <p class="sensory-exp-desc">${item.description}</p>
-          <div class="sensory-exp-highlights">
-            ${item.highlights.map((h) => `<span class="map-hl-chip">${h}</span>`).join("")}
-          </div>
-          <div>
-            <button class="hero-btn-primary" data-exp-slug="${item.slug}">
-              <span>Explore Experience</span>
-              <i data-lucide="arrow-up-right"></i>
-            </button>
-          </div>
-        </div>
-      `;
-
-      const activate = () => {
-        sensoryAccordion.querySelectorAll(".sensory-panel").forEach((p, i) => {
-          p.classList.toggle("is-active", i === idx);
-        });
-        if (sensoryCounter) sensoryCounter.textContent = item.num;
-      };
-
-      panel.addEventListener("click", (e) => {
-        if (!e.target.closest("[data-exp-slug]")) activate();
-      });
-      panel.addEventListener("mouseenter", () => {
-        if (!isMobile()) activate();
-      });
-
-      sensoryAccordion.appendChild(panel);
-    });
-    refreshIcons();
-  }
-
-  // =========================================================================
-  // 9. ONE POSTCARD AT A TIME — 3D TILT HORIZONTAL DECK
-  // =========================================================================
-  const postcardsTrack = document.getElementById("postcardsTrack");
-  const pcPrevBtn = document.getElementById("pcPrevBtn");
-  const pcNextBtn = document.getElementById("pcNextBtn");
-
-  if (postcardsTrack && DATA.postcards) {
-    DATA.postcards.forEach((pc) => {
-      const card = document.createElement("article");
-      card.className = "postcard-item";
-      card.setAttribute("data-exp-slug", pc.slug);
-      card.innerHTML = `
-        <img src="${pc.image}" alt="${pc.name}" loading="lazy" />
-        <div class="postcard-scrim"></div>
-        <span class="postcard-num">${pc.num}</span>
-        <div class="postcard-body">
-          <span class="postcard-region">${pc.region}</span>
-          <h3 class="postcard-name">${pc.name}</h3>
-          <span class="postcard-tag">#${pc.tag}</span>
-        </div>
-      `;
-
-      // 3D pointer tilt
-      if (window.gsap && !prefersReducedMotion && window.matchMedia("(hover: hover)").matches) {
-        const rotX = gsap.quickTo(card, "rotationX", { duration: 0.4, ease: "power2.out" });
-        const rotY = gsap.quickTo(card, "rotationY", { duration: 0.4, ease: "power2.out" });
         card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width - 0.5;
-          const py = (e.clientY - r.top) / r.height - 0.5;
-          rotY(px * 12);
-          rotX(-py * 12);
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          rotX(-y * 7);
+          rotY(x * 7);
         });
+
         card.addEventListener("mouseleave", () => {
           rotX(0);
           rotY(0);
         });
       }
 
-      postcardsTrack.appendChild(card);
+      grid.appendChild(card);
     });
 
-    const wrap = postcardsTrack.parentElement;
-    if (pcPrevBtn) pcPrevBtn.addEventListener("click", () => wrap.scrollBy({ left: -340, behavior: "smooth" }));
-    if (pcNextBtn) pcNextBtn.addEventListener("click", () => wrap.scrollBy({ left: 340, behavior: "smooth" }));
+    refreshIcons();
   }
 
-  // =========================================================================
-  // 10. SMILES ACROSS THE ISLAND — DUAL-ROW POLAROID MARQUEE
-  // =========================================================================
-  const polaroidRow1 = document.getElementById("polaroidRow1");
-  const polaroidRow2 = document.getElementById("polaroidRow2");
+  /* ------------------------------------------------------------------------
+     7. EXPERIENCE SRI LANKA — 5-PANEL EXPANDING ACCORDION
+     ------------------------------------------------------------------------ */
+  function initExperiencesAccordion() {
+    const container = document.getElementById("expAccordion");
+    if (!container || !DATA.experiences.length) return;
 
-  if (polaroidRow1 && polaroidRow2 && DATA.polaroids) {
-    const half = Math.ceil(DATA.polaroids.length / 2);
-    const setA = DATA.polaroids.slice(0, half);
-    const setB = DATA.polaroids.slice(half);
+    const panels = DATA.experiences.map((exp, idx) => {
+      const panel = document.createElement("article");
+      panel.className = `exp-panel${idx === 0 ? " is-active" : ""}`;
+      panel.tabIndex = 0;
 
-    const buildPolaroids = (items) =>
-      [...items, ...items, ...items]
-        .map(
-          (item) => `
-        <figure class="polaroid-card">
-          <img src="${item.image}" alt="${item.caption}" loading="lazy" />
-          <figcaption class="polaroid-caption">${item.caption}</figcaption>
-        </figure>
-      `
-        )
-        .join("");
+      panel.innerHTML = `
+        <img src="${exp.image}" alt="${exp.title}" loading="lazy" />
+        <div class="exp-scrim" aria-hidden="true"></div>
+        <div class="exp-strip">
+          <span>${exp.num}</span>
+          <span>${exp.title}</span>
+        </div>
+        <div class="exp-body">
+          <span class="exp-tag">${exp.num} — ${exp.tag}</span>
+          <h3>${exp.title}</h3>
+          <p>${exp.description}</p>
+        </div>
+      `;
 
-    polaroidRow1.innerHTML = buildPolaroids(setA);
-    polaroidRow2.innerHTML = buildPolaroids(setB);
+      const activate = () => {
+        panels.forEach((p) => p.classList.remove("is-active"));
+        panel.classList.add("is-active");
+      };
+
+      panel.addEventListener("click", activate);
+      panel.addEventListener("mouseenter", () => {
+        if (!isTouchDevice) activate();
+      });
+      panel.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+
+      container.appendChild(panel);
+      return panel;
+    });
   }
 
-  // =========================================================================
-  // 11. INTERACTIVE 4-STEP ROUTE BUILDER + LIVE BOARDING PASS
-  // =========================================================================
-  const builderState = {
-    step: 1,
-    destinations: ["Sigiriya", "Ella", "Galle Fort"],
-    duration: "8–12 Days",
-    pace: "Balanced",
-    stay: "Deluxe"
-  };
+  /* ------------------------------------------------------------------------
+     8. 4-STEP CUSTOM ROUTE BUILDER & LIVE BOARDING PASS
+     ------------------------------------------------------------------------ */
+  function initTripBuilder() {
+    const tabs = Array.from(document.querySelectorAll("#builderTabs .b-tab"));
+    const panels = Array.from(document.querySelectorAll(".b-panel"));
+    const destGrid = document.getElementById("builderDestGrid");
+    const prevBtn = document.getElementById("builderPrevBtn");
+    const nextBtn = document.getElementById("builderNextBtn");
 
-  const builderDestGrid = document.getElementById("builderDestGrid");
-  const builderStepsBar = document.getElementById("builderStepsBar");
-  const builderPrevBtn = document.getElementById("builderPrevBtn");
-  const builderNextBtn = document.getElementById("builderNextBtn");
-  const bpDuration = document.getElementById("bpDuration");
-  const bpPace = document.getElementById("bpPace");
-  const bpStay = document.getElementById("bpStay");
-  const bpStopCount = document.getElementById("bpStopCount");
-  const bpStopsPills = document.getElementById("bpStopsPills");
-  const bpWhatsappBtn = document.getElementById("bpWhatsappBtn");
-  const bpEmailBtn = document.getElementById("bpEmailBtn");
-  const builderName = document.getElementById("builderName");
-  const builderMonth = document.getElementById("builderMonth");
-  const builderNotes = document.getElementById("builderNotes");
+    const nameInput = document.getElementById("builderName");
+    const monthInput = document.getElementById("builderMonth");
+    const notesInput = document.getElementById("builderNotes");
 
-  function renderBuilderDestinations() {
-    if (!builderDestGrid) return;
-    builderDestGrid.innerHTML = "";
-    DATA.postcards.forEach((pc) => {
-      const selected = builderState.destinations.includes(pc.name);
+    const bpDuration = document.getElementById("bpDuration");
+    const bpPace = document.getElementById("bpPace");
+    const bpStay = document.getElementById("bpStay");
+    const bpStopCount = document.getElementById("bpStopCount");
+    const bpStopsPills = document.getElementById("bpStopsPills");
+    const bpWaBtn = document.getElementById("bpWhatsappBtn");
+    const bpEmailBtn = document.getElementById("bpEmailBtn");
+
+    if (!destGrid) return;
+
+    const state = {
+      step: 1,
+      stops: ["Sigiriya", "Ella", "Galle Fort"],
+      duration: "8–12 Days",
+      pace: "Balanced",
+      stay: "Deluxe",
+      name: "",
+      month: "",
+      notes: ""
+    };
+
+    const buildInquiryMessage = () => {
+      const stopsList = state.stops.length ? state.stops.join(" → ") : "Open to recommendations";
+      const lines = [
+        "Hello Ceylon Chauffeur Guide!",
+        "I would love to plan a private Sri Lanka journey:",
+        `• Route Stops: ${stopsList}`,
+        `• Duration: ${state.duration}`,
+        `• Travel Pace: ${state.pace}`,
+        `• Stay Style: ${state.stay}`
+      ];
+      if (state.name.trim()) lines.push(`• Name: ${state.name.trim()}`);
+      if (state.month.trim()) lines.push(`• Travel Month: ${state.month.trim()}`);
+      if (state.notes.trim()) lines.push(`• Notes: ${state.notes.trim()}`);
+      return lines.join("\n");
+    };
+
+    const updateBoardingPass = () => {
+      if (bpDuration) bpDuration.textContent = state.duration;
+      if (bpPace) bpPace.textContent = state.pace;
+      if (bpStay) bpStay.textContent = state.stay;
+      if (bpStopCount) {
+        bpStopCount.textContent =
+          state.stops.length === 1 ? "1 Selected" : `${state.stops.length} Selected`;
+      }
+      if (bpStopsPills) {
+        bpStopsPills.innerHTML = state.stops.length
+          ? state.stops.map((s) => `<span class="bp-pill">${s}</span>`).join("")
+          : `<span class="bp-pill">Flexible Island Route</span>`;
+      }
+
+      const msg = buildInquiryMessage();
+      if (bpWaBtn) {
+        bpWaBtn.href = `https://wa.me/94770000000?text=${encodeURIComponent(msg)}`;
+      }
+      if (bpEmailBtn) {
+        const subject = `Private Sri Lanka Route Inquiry (${state.duration})`;
+        bpEmailBtn.href = `mailto:hello@ceylonchauffeurguide.com?subject=${encodeURIComponent(
+          subject
+        )}&body=${encodeURIComponent(msg)}`;
+      }
+    };
+
+    const syncDestTiles = () => {
+      destGrid.querySelectorAll(".b-dest-tile").forEach((tile) => {
+        const selected = state.stops.includes(tile.dataset.name);
+        tile.classList.toggle("is-selected", selected);
+        const check = tile.querySelector(".b-dest-check");
+        if (check) check.textContent = selected ? "✓" : "+";
+      });
+    };
+
+    const goToStep = (stepNum) => {
+      state.step = Math.max(1, Math.min(4, stepNum));
+      tabs.forEach((t) => t.classList.toggle("is-active", Number(t.dataset.step) === state.step));
+      panels.forEach((p) => p.classList.toggle("is-active", Number(p.dataset.panel) === state.step));
+
+      if (prevBtn) prevBtn.disabled = state.step === 1;
+      if (nextBtn) {
+        const label = nextBtn.querySelector("span");
+        if (label) label.textContent = state.step === 4 ? "Send on WhatsApp" : "Next Step";
+      }
+    };
+
+    // Render all 12 destinations as selectable tiles
+    DATA.mapDestinations.forEach((dest) => {
       const tile = document.createElement("button");
       tile.type = "button";
-      tile.className = `builder-dest-tile${selected ? " is-selected" : ""}`;
+      tile.className = "b-dest-tile";
+      tile.dataset.name = dest.name;
       tile.innerHTML = `
-        <img src="${pc.image}" alt="${pc.name}" loading="lazy" />
-        <span class="builder-dest-check">${selected ? "✓" : "+"}</span>
-        <span class="builder-dest-name">${pc.name}</span>
+        <img src="${dest.image}" alt="${dest.name}" loading="lazy" />
+        <span class="b-dest-check">+</span>
+        <span class="b-dest-name">${dest.name}</span>
       `;
+
       tile.addEventListener("click", () => {
-        if (builderState.destinations.includes(pc.name)) {
-          builderState.destinations = builderState.destinations.filter((d) => d !== pc.name);
+        const idx = state.stops.indexOf(dest.name);
+        if (idx >= 0) {
+          state.stops.splice(idx, 1);
         } else {
-          builderState.destinations.push(pc.name);
+          state.stops.push(dest.name);
         }
-        renderBuilderDestinations();
+        syncDestTiles();
         updateBoardingPass();
       });
-      builderDestGrid.appendChild(tile);
-    });
-  }
 
-  function addDestinationToBuilder(name) {
-    if (!builderState.destinations.includes(name)) {
-      builderState.destinations.push(name);
-      renderBuilderDestinations();
+      destGrid.appendChild(tile);
+    });
+
+    // Expose hooks for Map Explorer & Itinerary Modal
+    addStopToBuilder = (stopName) => {
+      if (!state.stops.includes(stopName)) {
+        state.stops.push(stopName);
+      }
+      goToStep(1);
+      syncDestTiles();
       updateBoardingPass();
-    }
-  }
+    };
 
-  function updateBoardingPass() {
-    if (bpDuration) bpDuration.textContent = builderState.duration;
-    if (bpPace) bpPace.textContent = builderState.pace;
-    if (bpStay) bpStay.textContent = builderState.stay;
-    if (bpStopCount) {
-      const count = builderState.destinations.length;
-      bpStopCount.textContent = count === 0 ? "Flexible" : `${count} Selected`;
-    }
-    if (bpStopsPills) {
-      bpStopsPills.innerHTML =
-        builderState.destinations.length > 0
-          ? builderState.destinations.map((d) => `<span class="bbc-stop-pill">${d}</span>`).join("")
-          : `<span class="bbc-stop-pill">Open to local suggestions</span>`;
-    }
+    loadStopsIntoBuilder = (stopsArray) => {
+      const validNames = new Set(DATA.mapDestinations.map((d) => d.name));
+      const filtered = stopsArray.filter((s) => validNames.has(s));
+      if (filtered.length) {
+        state.stops = [...filtered];
+      }
+      goToStep(1);
+      syncDestTiles();
+      updateBoardingPass();
+    };
 
-    const name = builderName ? builderName.value.trim() : "";
-    const month = builderMonth ? builderMonth.value.trim() : "";
-    const notes = builderNotes ? builderNotes.value.trim() : "";
-    const stops = builderState.destinations.length ? builderState.destinations.join(", ") : "Flexible Island Loop";
-
-    const msg =
-      `Hello Ceylon Chauffeur Guide! I would love to plan a private Sri Lanka trip.\n` +
-      `• Destinations: ${stops}\n` +
-      `• Duration: ${builderState.duration}\n` +
-      `• Pace: ${builderState.pace}\n` +
-      `• Stay Style: ${builderState.stay}` +
-      (month ? `\n• Travel Month: ${month}` : "") +
-      (name ? `\n• Name: ${name}` : "") +
-      (notes ? `\n• Notes: ${notes}` : "");
-
-    if (bpWhatsappBtn) {
-      bpWhatsappBtn.href = `https://wa.me/94770000000?text=${encodeURIComponent(msg)}`;
-    }
-    if (bpEmailBtn) {
-      bpEmailBtn.href = `mailto:hello@ceylonchauffeurguide.com?subject=${encodeURIComponent(
-        "Custom Sri Lanka Private Tour Enquiry"
-      )}&body=${encodeURIComponent(msg)}`;
-    }
-  }
-
-  function setBuilderStep(stepNum) {
-    builderState.step = Math.max(1, Math.min(4, stepNum));
-    document.querySelectorAll(".builder-step-tab").forEach((tab) => {
-      tab.classList.toggle("is-active", Number(tab.dataset.step) === builderState.step);
+    // Step tab & prev/next buttons
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => goToStep(Number(tab.dataset.step)));
     });
-    document.querySelectorAll(".builder-panel").forEach((panel) => {
-      panel.classList.toggle("is-active", Number(panel.dataset.panel) === builderState.step);
-    });
-    if (builderPrevBtn) builderPrevBtn.disabled = builderState.step === 1;
-    if (builderNextBtn) {
-      builderNextBtn.innerHTML =
-        builderState.step === 4
-          ? `<span>Send on WhatsApp</span><i data-lucide="message-circle"></i>`
-          : `<span>Next Step</span><i data-lucide="arrow-right"></i>`;
-      refreshIcons();
-    }
-  }
 
-  if (builderStepsBar) {
-    builderStepsBar.querySelectorAll(".builder-step-tab").forEach((tab) => {
-      tab.addEventListener("click", () => setBuilderStep(Number(tab.dataset.step)));
-    });
-  }
-
-  if (builderPrevBtn) builderPrevBtn.addEventListener("click", () => setBuilderStep(builderState.step - 1));
-  if (builderNextBtn) {
-    builderNextBtn.addEventListener("click", () => {
-      if (builderState.step < 4) {
-        setBuilderStep(builderState.step + 1);
-      } else if (bpWhatsappBtn) {
-        window.open(bpWhatsappBtn.href, "_blank", "noopener,noreferrer");
+    prevBtn?.addEventListener("click", () => goToStep(state.step - 1));
+    nextBtn?.addEventListener("click", () => {
+      if (state.step < 4) {
+        goToStep(state.step + 1);
+      } else if (bpWaBtn?.href) {
+        window.open(bpWaBtn.href, "_blank", "noopener,noreferrer");
       }
     });
-  }
 
-  document.querySelectorAll("[data-group]").forEach((groupEl) => {
-    const groupKey = groupEl.dataset.group;
-    groupEl.querySelectorAll("[data-value]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        groupEl.querySelectorAll("[data-value]").forEach((b) => b.classList.remove("is-selected"));
-        btn.classList.add("is-selected");
-        builderState[groupKey] = btn.dataset.value;
-        updateBoardingPass();
+    // Option groups (duration, pace, stay)
+    document.querySelectorAll("[data-group]").forEach((groupEl) => {
+      const groupKey = groupEl.getAttribute("data-group");
+      const items = groupEl.querySelectorAll("button[data-value]");
+      items.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          items.forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          if (groupKey && Object.prototype.hasOwnProperty.call(state, groupKey)) {
+            state[groupKey] = btn.getAttribute("data-value") || state[groupKey];
+            updateBoardingPass();
+          }
+        });
       });
     });
-  });
 
-  [builderName, builderMonth, builderNotes].forEach((input) => {
-    if (input) input.addEventListener("input", updateBoardingPass);
-  });
+    // Step 4 text inputs
+    nameInput?.addEventListener("input", () => {
+      state.name = nameInput.value;
+      updateBoardingPass();
+    });
+    monthInput?.addEventListener("input", () => {
+      state.month = monthInput.value;
+      updateBoardingPass();
+    });
+    notesInput?.addEventListener("input", () => {
+      state.notes = notesInput.value;
+      updateBoardingPass();
+    });
 
-  renderBuilderDestinations();
-  updateBoardingPass();
+    syncDestTiles();
+    updateBoardingPass();
+    goToStep(1);
+  }
 
-  // =========================================================================
-  // 12. LIVE SRI LANKA CLOCK (COLOMBO IST)
-  // =========================================================================
-  const clockEl = document.getElementById("sriLankaClock");
-  if (clockEl) {
-    const updateClock = () => {
-      try {
-        const now = new Date();
-        clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Colombo",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        }).format(now);
-      } catch {
-        clockEl.textContent = "IST";
-      }
+  /* ------------------------------------------------------------------------
+     9. LIVE COLOMBO CLOCK (ASIA/COLOMBO)
+     ------------------------------------------------------------------------ */
+  function initSriLankaClock() {
+    const clockEl = document.getElementById("sriLankaClock");
+    if (!clockEl) return;
+
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Colombo",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+    const update = () => {
+      clockEl.textContent = fmt.format(new Date());
     };
-    updateClock();
-    setInterval(updateClock, 15000);
+    update();
+    setInterval(update, 15000);
   }
 
-  // =========================================================================
-  // 13. HAMBURGER MENU OVERLAY & AMBIENT SOUND
-  // =========================================================================
-  const menuToggle = document.getElementById("menuToggle");
-  const navMenu = document.getElementById("navMenu");
-  const menuBars = document.querySelectorAll(".navigation-menu-bar");
+  /* ------------------------------------------------------------------------
+     10. DESKTOP CURSOR RING & MAGNETIC BUTTONS
+     ------------------------------------------------------------------------ */
+  function initCursorAndMagnetics() {
+    if (prefersReducedMotion || isTouchDevice) return;
 
-  function setMenuOpen(open) {
-    menuToggle.classList.toggle("menu-open", open);
-    menuToggle.setAttribute("aria-expanded", String(open));
-    navMenu.classList.toggle("is-open", open);
+    const ring = document.getElementById("cursorRing");
+    if (ring) {
+      let mx = -100;
+      let my = -100;
+      let rx = -100;
+      let ry = -100;
 
-    menuBars.forEach((bar, i) => {
-      bar.style.transitionDelay = open ? `${i * 0.03}s` : `${(menuBars.length - i) * 0.02}s`;
-    });
-  }
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+        },
+        { passive: true }
+      );
 
-  menuToggle.addEventListener("click", () => {
-    setMenuOpen(!navMenu.classList.contains("is-open"));
-  });
+      const renderRing = () => {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        ring.style.transform = `translate3d(${rx - 17}px, ${ry - 17}px, 0)`;
+        requestAnimationFrame(renderRing);
+      };
+      requestAnimationFrame(renderRing);
 
-  document.querySelectorAll(".menu-button").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = link.getAttribute("data-nav-target");
-      setMenuOpen(false);
-      setTimeout(() => {
-        if (targetId === "#home") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          const target = document.querySelector(targetId);
-          if (target) target.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 320);
-    });
-  });
-
-  // Ambient Sound Toggle (Gentle Island Breeze via Web Audio API)
-  const soundToggle = document.getElementById("soundToggle");
-  let audioCtx = null;
-  let gainNode = null;
-  let isPlaying = false;
-
-  if (soundToggle) {
-    soundToggle.addEventListener("click", () => {
-      if (!audioCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          audioCtx = new AudioCtx();
-          const bufferSize = audioCtx.sampleRate * 2;
-          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          const output = buffer.getChannelData(0);
-          let lastOut = 0.0;
-          for (let i = 0; i < bufferSize; i++) {
-            const white = Math.random() * 2 - 1;
-            output[i] = (lastOut + 0.02 * white) / 1.02;
-            lastOut = output[i];
-            output[i] *= 0.25;
-          }
-          const noiseNode = audioCtx.createBufferSource();
-          noiseNode.buffer = buffer;
-          noiseNode.loop = true;
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.value = 340;
-
-          gainNode = audioCtx.createGain();
-          gainNode.gain.value = 0;
-
-          noiseNode.connect(filter);
-          filter.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
-          noiseNode.start(0);
-        }
-      }
-
-      isPlaying = !isPlaying;
-      if (audioCtx && gainNode) {
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        gainNode.gain.setTargetAtTime(isPlaying ? 0.18 : 0, audioCtx.currentTime, 0.2);
-      }
-
-      soundToggle.innerHTML = `<i data-lucide="${isPlaying ? "volume-2" : "volume-x"}"></i>`;
-      refreshIcons();
-    });
-  }
-
-  // =========================================================================
-  // 14. EXPERIENCE DETAIL & ACCOMMODATION OVERLAYS
-  // =========================================================================
-  const experienceOverlay = document.getElementById("experienceOverlay");
-  const experienceDetailBody = document.getElementById("experienceDetailBody");
-  const closeExperienceBtn = document.getElementById("closeExperienceBtn");
-
-  function openExperience(slug) {
-    const exp = DATA.experiences.find((item) => item.slug === slug);
-    if (!exp) return;
-
-    let gridCells = "";
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        const delay = (r * 3 + c) * 0.045;
-        gridCells += `<div class="experience-mask-cell" style="background-image:url('${exp.image}');background-position:${c * 50}% ${r * 50}%;transition-delay:${delay}s;"></div>`;
-      }
+      document.addEventListener("mouseover", (e) => {
+        const interactive = e.target.closest("a, button, .itin-card, .exp-panel");
+        ring.classList.toggle("is-active", Boolean(interactive));
+      });
     }
 
-    experienceDetailBody.innerHTML = `
-      <div class="experience-media">
-        <div class="experience-mask-grid">${gridCells}</div>
-      </div>
-      <div class="experience-info">
-        <span class="experience-tag">${exp.category} • ${exp.destination}</span>
-        <h2 class="two-big-headline">${exp.title}</h2>
-        <p class="two-thin-headline">${exp.shortDescription}</p>
-        <p class="two-description">${exp.extendedDescription}</p>
-        <button class="experience-full-cta" id="experienceGetInTouch">Plan This Route</button>
-      </div>
-    `;
+    if (hasGSAP) {
+      document.querySelectorAll(".magnetic").forEach((btn) => {
+        const xTo = window.gsap.quickTo(btn, "x", { duration: 0.45, ease: "power3.out" });
+        const yTo = window.gsap.quickTo(btn, "y", { duration: 0.45, ease: "power3.out" });
 
-    experienceOverlay.classList.add("is-open");
-    experienceOverlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          xTo(dx * 0.22);
+          yTo(dy * 0.22);
+        });
 
-    document.getElementById("experienceGetInTouch").addEventListener("click", () => {
-      closeExperience();
-      setTimeout(() => {
-        const builder = document.getElementById("trip-builder");
-        if (builder) builder.scrollIntoView({ behavior: "smooth" });
-      }, 280);
-    });
-  }
-
-  function closeExperience() {
-    experienceOverlay.classList.remove("is-open");
-    experienceOverlay.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-exp-slug]");
-    if (btn) openExperience(btn.getAttribute("data-exp-slug"));
-  });
-
-  if (closeExperienceBtn) closeExperienceBtn.addEventListener("click", closeExperience);
-
-  // Accommodation Tier Overlay
-  const accommodationOverlay = document.getElementById("accommodationOverlay");
-  const accommodationDetailBody = document.getElementById("accommodationDetailBody");
-  const closeAccommodationBtn = document.getElementById("closeAccommodationBtn");
-
-  function openAccommodationTier(tierKey) {
-    const tier = DATA.accommodations[tierKey];
-    if (!tier) return;
-
-    const rowsHtml = tier.lodges
-      .map(
-        (lodge, idx) => `
-      <div class="accommodation-lodge-row ${idx % 2 === 1 ? "is-right" : ""}">
-        <a href="${lodge.url}" target="_blank" rel="noopener noreferrer" class="accommodation-lodge-card">
-          <div class="accommodation-lodge-img-wrap">
-            <img src="${lodge.image}" alt="${lodge.name}" loading="lazy" />
-          </div>
-          <div class="accommodation-lodge-meta">
-            <span class="accommodation-lodge-num">${lodge.number}</span>
-            <div>
-              <div class="accommodation-lodge-title">${lodge.name}</div>
-              <div class="accommodation-lodge-loc">${lodge.location}</div>
-            </div>
-          </div>
-        </a>
-      </div>
-    `
-      )
-      .join("");
-
-    accommodationDetailBody.innerHTML = `
-      <h2 class="accommodation-headline">${tier.title}</h2>
-      <p class="two-thin-headline" style="text-align:center;">${tier.subtitle}</p>
-      ${rowsHtml}
-    `;
-
-    accommodationOverlay.scrollTop = 0;
-    accommodationOverlay.classList.add("is-open");
-    accommodationOverlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeAccommodationTier() {
-    accommodationOverlay.classList.remove("is-open");
-    accommodationOverlay.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  document.querySelectorAll("[data-tier]").forEach((card) => {
-    card.addEventListener("click", () => openAccommodationTier(card.getAttribute("data-tier")));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openAccommodationTier(card.getAttribute("data-tier"));
-      }
-    });
-  });
-
-  if (closeAccommodationBtn) closeAccommodationBtn.addEventListener("click", closeAccommodationTier);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (experienceOverlay.classList.contains("is-open")) closeExperience();
-      if (accommodationOverlay.classList.contains("is-open")) closeAccommodationTier();
-      if (navMenu.classList.contains("is-open")) setMenuOpen(false);
+        btn.addEventListener("mouseleave", () => {
+          xTo(0);
+          yTo(0);
+        });
+      });
     }
-  });
-
-  // =========================================================================
-  // 15. CUSTOM CURSOR FOLLOWER (DESKTOP ONLY)
-  // =========================================================================
-  const cursorFollower = document.getElementById("cursorFollower");
-  if (cursorFollower && !isMobile()) {
-    let cursorX = window.innerWidth / 2;
-    let cursorY = window.innerHeight / 2;
-    let targetX = cursorX;
-    let targetY = cursorY;
-
-    const followCursor = () => {
-      cursorX += (targetX - cursorX) * 0.16;
-      cursorY += (targetY - cursorY) * 0.16;
-      cursorFollower.style.left = `${cursorX}px`;
-      cursorFollower.style.top = `${cursorY}px`;
-      requestAnimationFrame(followCursor);
-    };
-    requestAnimationFrame(followCursor);
-
-    window.addEventListener("mousemove", (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-    });
-
-    document.addEventListener("mouseover", (e) => {
-      if (e.target.closest("a, button, [data-tier], [data-exp-slug], .sensory-panel, .sides-card")) {
-        cursorFollower.classList.add("is-active");
-      } else {
-        cursorFollower.classList.remove("is-active");
-      }
-    });
   }
 
-  // =========================================================================
-  // 16. ADVANCED GSAP CHOREOGRAPHY (SCROLL REVEALS, COUNTERS, PARALLAX, MAGNETS)
-  // =========================================================================
-  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
-    gsap.registerPlugin(ScrollTrigger);
+  /* ------------------------------------------------------------------------
+     11. GSAP SCROLLTRIGGER CHOREOGRAPHY
+     ------------------------------------------------------------------------ */
+  function initScrollChoreography() {
+    const ratingBars = document.querySelectorAll("#ratingBars .r-bar-fill");
 
-    // Scroll progress hairline
-    const scrollProgress = document.getElementById("scrollProgress");
-    if (scrollProgress) {
-      gsap.to(scrollProgress, {
+    // Always fill rating bars immediately if reduced motion or no GSAP
+    if (prefersReducedMotion || !hasGSAP || !hasScrollTrigger) {
+      ratingBars.forEach((bar) => {
+        bar.style.width = bar.dataset.width || "0%";
+      });
+      return;
+    }
+
+    const gsap = window.gsap;
+
+    // Top scroll progress bar
+    const progressEl = document.getElementById("scrollProgress");
+    if (progressEl) {
+      gsap.to(progressEl, {
         scaleX: 1,
         ease: "none",
-        scrollTrigger: { start: 0, end: "max", scrub: 0.35 }
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.15
+        }
       });
     }
 
-    // Hero copy scroll-out parallax
-    if (heroCopyBlock) {
-      gsap.to(heroCopyBlock, {
-        yPercent: -28,
-        opacity: 0.25,
+    // Guide portrait layered parallax
+    const secondaryPhoto = document.querySelector(".guide-photo-secondary");
+    const badgeCard = document.querySelector(".guide-badge-card");
+    if (secondaryPhoto) {
+      gsap.to(secondaryPhoto, {
+        y: -36,
         ease: "none",
         scrollTrigger: {
-          trigger: ".relative-position",
+          trigger: "#guide",
           start: "top bottom",
-          end: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    }
+    if (badgeCard) {
+      gsap.to(badgeCard, {
+        y: -22,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#guide",
+          start: "top bottom",
+          end: "bottom top",
           scrub: true
         }
       });
     }
 
-    // Headline entrances
-    gsap.utils.toArray("main .split-headline").forEach((headline) => {
-      gsap.from(headline, {
-        y: 38,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: { trigger: headline, start: "top 86%", once: true }
-      });
-    });
-
-    // Stats pill bar animated counters
-    ScrollTrigger.create({
-      trigger: "#statsPillBar",
-      start: "top 88%",
-      once: true,
-      onEnter: () => {
-        gsap.from("#statsPillBar", { y: 40, opacity: 0, duration: 0.85, ease: "power3.out" });
-        document.querySelectorAll(".stats-pill-num[data-count]").forEach((el) => {
-          const target = Number(el.dataset.count);
-          const suffix = el.dataset.suffix || "";
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: target,
-            duration: 1.6,
-            ease: "power2.out",
-            onUpdate: () => {
-              el.textContent = `${Math.round(obj.val)}${suffix}`;
-            }
-          });
-        });
-      }
-    });
-
-    // Map shell entrance
-    gsap.from(".map-shell", {
-      y: 50,
-      opacity: 0,
-      duration: 0.95,
-      ease: "power3.out",
-      scrollTrigger: { trigger: ".map-shell", start: "top 84%", once: true }
-    });
-
-    // Tour packages bento stagger
-    gsap.from(".pkg-card", {
-      y: 55,
-      opacity: 0,
-      scale: 0.96,
-      duration: 0.9,
-      stagger: 0.12,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: { trigger: ".packages-bento", start: "top 84%", once: true }
-    });
-
-    // Why Travel With Us dark bento stagger
-    gsap.from(".why-card", {
-      y: 48,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.1,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: { trigger: ".why-bento-grid", start: "top 82%", once: true }
-    });
-
-    // Sensory accordion entrance
-    gsap.from(".sensory-panel", {
-      y: 45,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.07,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: { trigger: ".sensory-accordion", start: "top 84%", once: true }
-    });
-
-    // Sticky Paw-Print Mask Reveal (.five)
-    const pawSection = document.querySelector(".five");
-    const pawMask = document.querySelector("#pawMaskLayer");
-    if (pawSection && pawMask) {
-      const mobile = window.innerWidth <= 768;
-      const initialMask = mobile ? 1 : 0.4;
-      const maskRange = mobile ? 23 : 10;
-      let easedProgress = 0;
-
-      const updatePawMask = () => {
-        const scrollableDistance = pawSection.getBoundingClientRect().height - window.innerHeight;
-        if (scrollableDistance > 0) {
-          const rawProgress = Math.max(0, Math.min(1, -pawSection.getBoundingClientRect().top / scrollableDistance));
-          easedProgress += (rawProgress - easedProgress) * 0.5;
-          const maskSize = (initialMask + maskRange * easedProgress) * 100;
-          pawMask.style.webkitMaskSize = `${maskSize}%`;
-          pawMask.style.maskSize = `${maskSize}%`;
-        }
-        requestAnimationFrame(updatePawMask);
-      };
-      requestAnimationFrame(updatePawMask);
-
+    // Clip-path wipe reveal for editorial photography
+    gsap.utils.toArray(".mask-reveal").forEach((el) => {
       gsap.fromTo(
-        ".five-sticky",
-        { opacity: 0, scale: 0.78, yPercent: 4 },
+        el,
+        { clipPath: "inset(16% 0% 0% 0%)", opacity: 0.35 },
         {
+          clipPath: "inset(0% 0% 0% 0%)",
           opacity: 1,
-          scale: 1,
-          yPercent: 0,
-          ease: "power1.out",
-          scrollTrigger: { trigger: ".five", start: "65% 70%", end: "bottom bottom", scrub: true }
+          duration: 0.95,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 86%",
+            once: true
+          }
         }
       );
+    });
 
+    // Editorial upward text & card reveals
+    gsap.utils.toArray(".reveal-up").forEach((el) => {
       gsap.fromTo(
-        pawMask,
-        { filter: "brightness(1)" },
+        el,
+        { y: 28, opacity: 0 },
         {
-          filter: "brightness(0.5)",
-          ease: "none",
-          scrollTrigger: { trigger: ".five", start: "top bottom", end: "center center", scrub: true }
+          y: 0,
+          opacity: 1,
+          duration: 0.78,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+    });
+
+    // Experiences accordion depth-scale entrance
+    const expPanels = document.querySelectorAll(".exp-panel");
+    if (expPanels.length) {
+      gsap.fromTo(
+        expPanels,
+        { scale: 0.92, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#expAccordion",
+            start: "top 84%",
+            once: true
+          }
         }
       );
     }
 
-    // Favorite stays stagger
-    gsap.from(".twelve-card", {
-      y: 65,
-      opacity: 0,
-      scale: 0.95,
-      duration: 1.0,
-      stagger: 0.12,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: { trigger: ".twelve-content-bottom", start: "top 85%", once: true }
-    });
+    // Guide stat count-up
+    document.querySelectorAll(".g-stat strong[data-count]").forEach((statEl) => {
+      const target = Number(statEl.dataset.count) || 0;
+      const suffix = statEl.dataset.suffix || "";
+      const counter = { val: 0 };
 
-    // Trip Builder entrance
-    gsap.from(".builder-left, .builder-boarding-card", {
-      y: 45,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.14,
-      ease: "power3.out",
-      scrollTrigger: { trigger: ".builder-layout", start: "top 84%", once: true }
-    });
-
-    // Reviews rating bars & counter
-    ScrollTrigger.create({
-      trigger: "#ratingBars",
-      start: "top 85%",
-      once: true,
-      onEnter: () => {
-        document.querySelectorAll(".four-bar-fill").forEach((bar) => {
-          bar.style.width = bar.dataset.width;
-        });
-      }
-    });
-
-    const ratingNumber = document.querySelector(".four-number-text");
-    if (ratingNumber) {
-      const rating = { value: 0 };
-      gsap.to(rating, {
-        value: 5,
-        duration: 1.6,
+      gsap.to(counter, {
+        val: target,
+        duration: 1.5,
         ease: "power2.out",
-        scrollTrigger: { trigger: ".four", start: "top 78%", once: true },
+        scrollTrigger: {
+          trigger: statEl,
+          start: "top 88%",
+          once: true
+        },
         onUpdate: () => {
-          ratingNumber.textContent = rating.value.toFixed(1);
+          statEl.textContent = `${Math.round(counter.val).toLocaleString()}${suffix}`;
+        }
+      });
+    });
+
+    // Guest reviews 5.0 counter + rating bars
+    const ratingEl = document.getElementById("ratingCounter");
+    if (ratingEl) {
+      const scoreObj = { val: 0 };
+      gsap.to(scoreObj, {
+        val: 5.0,
+        duration: 1.3,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#reviews",
+          start: "top 82%",
+          once: true
+        },
+        onUpdate: () => {
+          ratingEl.textContent = scoreObj.val.toFixed(1);
         }
       });
     }
 
-    gsap.from(".review-row", {
-      y: 34,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.1,
-      ease: "power3.out",
-      scrollTrigger: { trigger: ".four-content-bottom", start: "top 86%", once: true }
-    });
-
-    // Ready CTA background parallax
-    gsap.fromTo(
-      ".ready-cta-bg img",
-      { yPercent: -8, scale: 1.14 },
-      {
-        yPercent: 8,
-        scale: 1.14,
-        ease: "none",
-        scrollTrigger: { trigger: ".ready-cta-section", start: "top bottom", end: "bottom top", scrub: true }
-      }
-    );
-
-    // Magnetic buttons on pointer devices
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      gsap.utils.toArray(".hero-btn-primary, .stats-pill-cta, .five-button, .four-bottom-button").forEach((btn) => {
-        const moveX = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3" });
-        const moveY = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3" });
-        btn.addEventListener("mousemove", (e) => {
-          const rect = btn.getBoundingClientRect();
-          moveX((e.clientX - (rect.left + rect.width / 2)) * 0.14);
-          moveY((e.clientY - (rect.top + rect.height / 2)) * 0.22);
-        });
-        btn.addEventListener("mouseleave", () => {
-          moveX(0);
-          moveY(0);
-        });
+    if (ratingBars.length) {
+      window.ScrollTrigger.create({
+        trigger: "#ratingBars",
+        start: "top 85%",
+        once: true,
+        onEnter: () => {
+          ratingBars.forEach((bar) => {
+            bar.style.width = bar.dataset.width || "0%";
+          });
+        }
       });
     }
 
-    window.addEventListener("load", () => ScrollTrigger.refresh());
+    window.addEventListener("load", () => {
+      window.ScrollTrigger.refresh();
+    });
   }
+
+  /* ------------------------------------------------------------------------
+     BOOT
+     ------------------------------------------------------------------------ */
+  document.addEventListener("DOMContentLoaded", () => {
+    refreshIcons();
+    initNavigation();
+    initHero();
+    initVehicleSwitcher();
+    initTripBuilder();
+    initMapExplorer();
+    initItineraries();
+    initExperiencesAccordion();
+    initSriLankaClock();
+    initCursorAndMagnetics();
+    initScrollChoreography();
+    initPreloader(playHeroEntrance);
+  });
 })();
