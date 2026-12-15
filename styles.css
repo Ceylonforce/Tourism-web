@@ -2155,7 +2155,7 @@ button {
 }
 
 .loading-hero-mask {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Archivo Black', sans-serif;
   font-size: clamp(3.4rem, 11.5vw, 10.5rem);
   line-height: 0.92;
   letter-spacing: -0.02em;
@@ -2214,7 +2214,7 @@ button {
 }
 
 .bp-code {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Archivo Black', sans-serif;
   font-size: 1.55rem;
   letter-spacing: 0.04em;
   color: var(--espresso);

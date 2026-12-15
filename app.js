@@ -32,39 +32,43 @@
     const slide = DATA.heroSlides[idx];
     if (!slide) return;
 
-    heroRegionText.textContent = slide.region;
-    heroDesc.textContent = slide.description;
-    heroExploreBtn.setAttribute("data-exp-slug", slide.slug);
+    if (heroRegionText) heroRegionText.textContent = slide.region;
+    if (heroDesc) heroDesc.textContent = slide.description;
+    if (heroExploreBtn) heroExploreBtn.setAttribute("data-exp-slug", slide.slug);
 
-    // Split characters for 3D kinetic reveal
-    heroHeadline.innerHTML = slide.name
-      .split("")
-      .map((ch) =>
-        ch === " "
-          ? `<span class="split-char">&nbsp;</span>`
-          : `<span class="split-char">${ch}</span>`
-      )
-      .join("");
+    if (heroHeadline) {
+      // Split characters for 3D kinetic reveal
+      heroHeadline.innerHTML = slide.name
+        .split("")
+        .map((ch) =>
+          ch === " "
+            ? `<span class="split-char">&nbsp;</span>`
+            : `<span class="split-char">${ch}</span>`
+        )
+        .join("");
 
-    if (animate && window.gsap && !prefersReducedMotion) {
-      gsap.fromTo(
-        "#heroHeadline .split-char",
-        { yPercent: 100, opacity: 0, rotateX: -45 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          rotateX: 0,
-          duration: 0.72,
-          stagger: 0.03,
-          ease: "expo.out",
-          clearProps: "transform"
+      if (animate && window.gsap && !prefersReducedMotion) {
+        gsap.fromTo(
+          "#heroHeadline .split-char",
+          { yPercent: 100, opacity: 0, rotateX: -45 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 0.72,
+            stagger: 0.03,
+            ease: "expo.out",
+            clearProps: "transform"
+          }
+        );
+        if (heroRegionText && heroDesc) {
+          gsap.fromTo(
+            [heroRegionText.parentElement, heroDesc],
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
+          );
         }
-      );
-      gsap.fromTo(
-        [heroRegionText.parentElement, heroDesc],
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
-      );
+      }
     }
 
     document.querySelectorAll("#heroProgress .progress-item").forEach((item, i) => {
