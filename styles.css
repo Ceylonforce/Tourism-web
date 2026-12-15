@@ -6,7 +6,8 @@
   --espresso-10: rgba(75, 54, 33, 0.1);
   --charcoal: #181919;
   --charcoal-50: rgba(24, 25, 25, 0.5);
-  --terracotta: #4b3621;
+  --terracotta: #b85d3b;
+  --amber: #d4a36a;
   --noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
 }
 
@@ -30,8 +31,29 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(75, 54, 33, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--espresso);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
 }
 
 a {
@@ -3524,7 +3546,7 @@ button {
 .sensory-strip-num {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
-  color: var(--terracotta);
+  color: var(--amber);
 }
 
 .sensory-strip-text {
@@ -3563,7 +3585,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--amber);
   margin-bottom: 0.5rem;
 }
 
@@ -4207,7 +4229,7 @@ button {
 }
 
 .bbc-code-accent {
-  color: var(--terracotta);
+  color: var(--amber);
 }
 
 .bbc-flight-line {
@@ -4215,7 +4237,7 @@ button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--terracotta);
+  color: var(--amber);
 }
 
 .bbc-flight-line span {
@@ -4497,7 +4519,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--amber);
   margin-bottom: 0.35rem;
 }
 
