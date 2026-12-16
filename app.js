@@ -35,59 +35,6 @@
       return;
     }
 
-  DATA.heroSlides.forEach((slide, idx) => {
-    const div = document.createElement("div");
-    div.className = `hero-slide${idx === 0 ? " is-selected" : ""}`;
-    div.setAttribute("role", "img");
-    div.setAttribute("aria-label", slide.alt);
-    div.style.backgroundImage = `url('${isMobile() ? slide.mobileImage : slide.image}')`;
-    if (idx === 0) div.style.opacity = "1";
-    heroSliderEl.appendChild(div);
-  });
-
-  function updateHeroCopy(idx, animate = true) {
-    const slide = DATA.heroSlides[idx];
-    if (!slide) return;
-
-    if (heroRegionText) heroRegionText.textContent = slide.region;
-    if (heroDesc) heroDesc.textContent = slide.description;
-    if (heroExploreBtn) heroExploreBtn.setAttribute("data-exp-slug", slide.slug);
-
-    if (heroHeadline) {
-      // Split characters for 3D kinetic reveal
-      heroHeadline.innerHTML = slide.name
-        .split("")
-        .map((ch) =>
-          ch === " "
-            ? `<span class="split-char">&nbsp;</span>`
-            : `<span class="split-char">${ch}</span>`
-        )
-        .join("");
-
-      if (animate && window.gsap && !prefersReducedMotion) {
-        gsap.fromTo(
-          "#heroHeadline .split-char",
-          { yPercent: 100, opacity: 0, rotateX: -45 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            rotateX: 0,
-            duration: 0.72,
-            stagger: 0.03,
-            ease: "expo.out",
-            clearProps: "transform"
-          }
-        );
-        if (heroRegionText && heroDesc) {
-          gsap.fromTo(
-            [heroRegionText.parentElement, heroDesc],
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
-          );
-        }
-      }
-    }
-
     if (prefersReducedMotion || !hasGSAP) {
       preloader.style.display = "none";
       if (onComplete) onComplete();
