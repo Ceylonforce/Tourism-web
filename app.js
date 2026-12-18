@@ -996,8 +996,8 @@
       <!-- SECTION 1: HERO CINEMA -->
       <section id="hero-cinema" class="relative h-[100svh] min-h-[620px] bg-brand-deep-dark text-white overflow-hidden">
         <div id="heroSlidesLayer" class="absolute inset-0"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-deep-dark via-brand-deep-dark/35 to-brand-deep-dark/45 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-deep-dark/80 via-brand-deep-dark/25 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-deep-dark/95 via-brand-deep-dark/45 to-brand-deep-dark/45 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-deep-dark/85 via-brand-deep-dark/30 to-transparent pointer-events-none"></div>
 
         <!-- Top-Right Slide Index Counter -->
         <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 flex justify-end pointer-events-none">
@@ -1065,7 +1065,7 @@
           </div>
 
           <!-- 5-Thumbnail Bottom Selector Strip -->
-          <div class="pt-2 border-t border-white/15">
+          <div class="pt-2 border-t border-white/15 pr-16 xl:pr-20">
             <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/60 mb-2.5 font-bold">
               <span>Choose a destination</span>
               <span class="hidden sm:inline">01 — 05</span>
@@ -1146,7 +1146,7 @@
             <div class="relative">
               <div class="rounded-[34px] overflow-hidden shadow-2xl border border-brand-sand-200 bg-brand-deep-dark relative aspect-[4/5]">
                 <img id="philosophyPreviewImg" src="${DATA.philosophySides[0].image}" alt="Sri Lanka" class="w-full h-full object-cover transition duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-deep-dark/90 via-transparent to-black/20"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-deep-dark via-brand-deep-dark/45 to-black/25"></div>
                 <div class="absolute top-6 left-6">
                   <span class="px-4 py-1.5 rounded-full bg-brand-sunlight text-brand-deep-dark font-heading font-extrabold text-xs shadow-md">
                     Ayubowan!
@@ -1258,9 +1258,9 @@
           <!-- Map + Spotlight Card -->
           <div class="grid lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] rounded-[36px] overflow-hidden bg-brand-deep-dark shadow-[0_50px_100px_-40px_rgba(23,36,46,0.6)]">
             <!-- Left Illustrated Map Stage -->
-            <div class="relative h-[500px] sm:h-[600px] lg:h-[660px] bg-[#E2ECF0] p-2">
-              <div class="relative w-full h-full">
-                <img src="images/sri-lanka-illustrated-map.jpg" alt="Illustrated map of Sri Lanka" class="w-full h-full object-contain" />
+            <div class="relative py-4 px-3 lg:py-5 lg:px-4 bg-[#E2ECF0] flex items-center justify-center">
+              <div class="relative w-full max-w-[420px] aspect-[682/1024] mx-auto">
+                <img src="images/sri-lanka-illustrated-map.jpg" alt="Illustrated map of Sri Lanka" class="w-full h-full object-cover rounded-2xl" />
                 <svg id="mapArcSvg" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
                 <div id="mapPinsOverlay" class="absolute inset-0 z-20"></div>
               </div>
@@ -2679,9 +2679,9 @@
             .join('')}
         </div>
         <div class="grid lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] rounded-[36px] overflow-hidden bg-brand-deep-dark shadow-2xl">
-          <div class="relative h-[500px] sm:h-[600px] lg:h-[660px] bg-[#E2ECF0] p-2">
-            <div class="relative w-full h-full">
-              <img src="images/sri-lanka-illustrated-map.jpg" alt="Illustrated map of Sri Lanka" class="w-full h-full object-contain" />
+          <div class="relative py-4 px-3 lg:py-5 lg:px-4 bg-[#E2ECF0] flex items-center justify-center">
+            <div class="relative w-full max-w-[420px] aspect-[682/1024] mx-auto">
+              <img src="images/sri-lanka-illustrated-map.jpg" alt="Illustrated map of Sri Lanka" class="w-full h-full object-cover rounded-2xl" />
               <svg id="mapArcSvg" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
               <div id="mapPinsOverlay" class="absolute inset-0 z-20"></div>
             </div>
