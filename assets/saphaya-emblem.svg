@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124" width="100" height="124" role="img" aria-label="Saphaya Sri Lanka emblem">
+  <!-- Teardrop Ceylon Sapphire Silhouette -->
+  <path d="M50 4C46 14 14 52 14 78c0 21.5 16.2 38 36 38s36-16.5 36-38C86 52 54 14 50 4z" fill="#0E2A47"/>
+  <!-- Negative-space Symmetrical Blooming Lotus -->
+  <g fill="#FDFBF7">
+    <!-- Center petal -->
+    <path d="M50 44c6.2 9.5 8.8 19.5 7.4 29.8L50 85.5l-7.4-11.7C41.2 63.5 43.8 53.5 50 44z"/>
+    <!-- Inner left petal -->
+    <path d="M35.5 52.5c6.4 5.2 10.6 13.8 12.2 25.5L46 86c-8.2-4.5-12.5-13.2-10.5-33.5z"/>
+    <!-- Inner right petal -->
+    <path d="M64.5 52.5c2 20.3-2.3 29-10.5 33.5l-1.7-8c1.6-11.7 5.8-20.3 12.2-25.5z"/>
+    <!-- Outer left petal -->
+    <path d="M23.5 67c8.2 1.2 15 6.8 19.2 17.5L40 89c-8.8-2.2-14.6-8.4-16.5-22z"/>
+    <!-- Outer right petal -->
+    <path d="M76.5 67c-1.9 13.6-7.7 19.8-16.5 22l-2.7-4.5C61.5 73.8 68.3 68.2 76.5 67z"/>
+    <!-- Lower left calyx leaf -->
+    <path d="M29.5 87.5c6.8-.4 12.6 1.2 17.5 4.8-6.4 2.4-13.4 1.6-17.5-4.8z"/>
+    <!-- Lower right calyx leaf -->
+    <path d="M70.5 87.5c-4.1 6.4-11.1 7.2-17.5 4.8 4.9-3.6 10.7-5.2 17.5-4.8z"/>
+  </g>
+  <!-- Warm Ceylon Brass vertical stem & curved horizon calyx -->
+  <path d="M50 86v30" stroke="#C29B57" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M27 89.5c7.5 5.6 15.6 6.8 23 1.5 7.4 5.3 15.5 4.1 23-1.5" stroke="#C29B57" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+</svg>
