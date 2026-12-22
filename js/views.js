@@ -9,13 +9,23 @@ import {
   openWriteReviewModal,
   showToast
 } from './booking.js';
+import { renderAtlasMarkup, mountIslandAtlas } from './atlas.js';
 
 let heroTimer = null;
+let atlasCleanup = null;
 
-export function clearViewTimers() {
+function stopHeroTimer() {
   if (heroTimer) {
     clearInterval(heroTimer);
     heroTimer = null;
+  }
+}
+
+export function clearViewTimers() {
+  stopHeroTimer();
+  if (atlasCleanup) {
+    atlasCleanup();
+    atlasCleanup = null;
   }
 }
 
@@ -81,86 +91,60 @@ export function renderHome(root) {
   const data = SaphayaStore.get();
   const s = data.settings;
   const slides = data.heroSlides;
-  const featuredTours = data.tours.slice(0, 3);
-  const chapters = data.islandChapters;
-  const galleryStrip = data.gallery.slice(0, 4);
   const publishedReviews = SaphayaStore.getReviews(true);
   const reviewStats = computeReviewStats(publishedReviews);
   const featuredReviews = publishedReviews.slice(0, 3);
-  const quickTransfers = [
-    data.transfers.find((t) => t.id === 'negombo'),
-    data.transfers.find((t) => t.id === 'colombo'),
-    data.transfers.find((t) => t.id === 'kandy'),
-    data.transfers.find((t) => t.id === 'galle'),
-    data.transfers.find((t) => t.id === 'sigiriya'),
-    data.transfers.find((t) => t.id === 'mirissa'),
-    data.transfers.find((t) => t.id === 'ella'),
-    data.transfers.find((t) => t.id === 'yala')
-  ].filter(Boolean);
 
   root.innerHTML = `
-    <!-- 1. Full-Bleed Sculpted Cinema Hero with Inside Editorial Spotlight -->
-    <section class="hero-cinema-wrap" id="heroWrap" aria-label="Saphaya Sri Lanka showcase">
-      <div class="hero-cinema">
-        <div class="hero-cinema__slides" id="heroSlides">
-          ${slides
-            .map(
-              (sl, idx) =>
-                `<img class="hero-cinema__img ${idx === 0 ? 'is-active' : ''}" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />`
-            )
-            .join('')}
-        </div>
-        <div class="hero-cinema__top-scrim"></div>
-        <div class="hero-cinema__bottom-scrim"></div>
+    <!-- 1. Unified 4-Act Opening: Hero → World Map → Sri Lanka Journeys → Sri Lanka Counter-Scrolling Gallery -->
+    <section class="opening-track" id="homeOpening" aria-label="Saphaya Sri Lanka showcase, interactive route map, and heritage gallery">
+      <div class="opening-stage" id="openingStage">
+        <div class="hero-cinema" id="heroWrap">
+          <div class="hero-cinema__slides" id="heroSlides">
+            ${slides
+              .map(
+                (sl, idx) =>
+                  `<img class="hero-cinema__img ${idx === 0 ? 'is-active' : ''}" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />`
+              )
+              .join('')}
+          </div>
+          <div class="hero-cinema__top-scrim"></div>
+          <div class="hero-cinema__bottom-scrim"></div>
 
-        <div class="hero-cinema__overlay container">
-          <div class="hero-editorial__grid">
-            <div class="hero-editorial__left">
-              <div class="hero-editorial__meta">
-                <span class="eyebrow eyebrow--light" id="heroBadge">${escapeHtml(slides[0].badge || slides[0].region)}</span>
-                <span class="hero-editorial__counter" id="heroCounter">01 / ${String(slides.length).padStart(2, '0')}</span>
+          <div class="hero-cinema__overlay container">
+            <div class="hero-cinema__main">
+              <div class="hero-cinema__heading">
+                <span class="hero-cinema__region" id="heroBadge">${escapeHtml(slides[0].region || slides[0].badge || '')}</span>
+                <h1 class="hero-cinema__title" id="heroTitle">${escapeHtml(slides[0].title)}</h1>
+                <p class="hero-cinema__subtitle" id="heroSubtitle">${escapeHtml(slides[0].highlight || '')}</p>
               </div>
-              <h1 class="hero-editorial__title" id="heroTitle">${escapeHtml(slides[0].title)}</h1>
-            </div>
-
-            <div class="hero-editorial__right">
-              <p class="hero-editorial__desc" id="heroDesc">${escapeHtml(slides[0].description)}</p>
-              <div class="hero-editorial__facts">
-                <div class="hero-editorial__fact">
-                  <span class="hero-editorial__fact-label">Signature</span>
-                  <strong class="hero-editorial__fact-value" id="heroHighlight">${escapeHtml(slides[0].highlight || slides[0].region)}</strong>
-                </div>
-                <div class="hero-editorial__fact">
-                  <span class="hero-editorial__fact-label">Best Season</span>
-                  <strong class="hero-editorial__fact-value" id="heroSeason">${escapeHtml(slides[0].bestSeason || 'Year-Round')}</strong>
-                </div>
-              </div>
-              <div class="hero-editorial__actions">
+              <div class="hero-cinema__cta">
                 <a href="#tour/${escapeHtml(slides[0].tourSlug || '7-day-classic-ceylon')}" class="btn btn--brass" id="heroRouteLink">Explore This Route ${icon('arrow-right', 15)}</a>
-                <button type="button" class="btn btn--outline-light" id="heroBookBtn">Book Online</button>
-                <button type="button" class="btn btn--ghost hero-ghost-light" id="heroQuoteBtn">Custom Quote</button>
+              </div>
+            </div>
+
+            <div class="hero-cinema__bar">
+              <div class="hero-pills" role="tablist" aria-label="Select Sri Lanka location">
+                ${slides
+                  .map(
+                    (sl, idx) => `
+                    <button type="button" class="hero-pill ${idx === 0 ? 'is-active' : ''}" data-hero-thumb="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="Show ${escapeHtml(sl.title)}">
+                      <span>${escapeHtml(sl.shortName || sl.region)}</span>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+              <div class="hero-cinema__controls">
+                <span class="hero-cinema__counter" id="heroCounter">01 / ${String(slides.length).padStart(2, '0')}</span>
+                <button type="button" class="hero-deck__nav" id="heroPrev" aria-label="Previous destination">${icon('chevron-left', 18)}</button>
+                <button type="button" class="hero-deck__nav" id="heroNext" aria-label="Next destination">${icon('chevron-right', 18)}</button>
               </div>
             </div>
           </div>
-
-          <div class="hero-cinema__bar">
-            <div class="hero-pills" role="tablist" aria-label="Select Sri Lanka location">
-              ${slides
-                .map(
-                  (sl, idx) => `
-                  <button type="button" class="hero-pill ${idx === 0 ? 'is-active' : ''}" data-hero-thumb="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="Show ${escapeHtml(sl.title)}">
-                    <span>${escapeHtml(sl.shortName || sl.region)}</span>
-                  </button>
-                `
-                )
-                .join('')}
-            </div>
-            <div class="hero-cinema__controls">
-              <button type="button" class="hero-deck__nav" id="heroPrev" aria-label="Previous destination">${icon('chevron-left', 18)}</button>
-              <button type="button" class="hero-deck__nav" id="heroNext" aria-label="Next destination">${icon('chevron-right', 18)}</button>
-            </div>
-          </div>
         </div>
+
+        ${renderAtlasMarkup(data.tours, data.gallery)}
       </div>
     </section>
 
@@ -183,157 +167,7 @@ export function renderHome(root) {
       </div>
     </section>
 
-    <!-- 4. Signature Journeys -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="eyebrow">Signature Circuits</span>
-            <h2 class="section-heading">Curated private <em>itineraries</em></h2>
-            <p class="section-lead">Every route is private, flexible, and published with honest inclusions and exclusions — upgrade accommodation tiers or adjust pacing freely.</p>
-          </div>
-          <a href="#tours" class="btn btn--outline">View All ${data.tours.length} Tours ${icon('arrow-right', 14)}</a>
-        </div>
-        <div class="tours-grid tours-grid--home" id="homeToursGrid">
-          ${featuredTours.map(renderTourCard).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Interactive 4-Chapter Island Arc -->
-    <section class="section section--ivory">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="eyebrow">Across the Teardrop Island</span>
-            <h2 class="section-heading">Four landscapes, one <em>unhurried</em> arc</h2>
-          </div>
-        </div>
-        <div class="island-arc">
-          <div class="chapter-list" role="tablist" aria-label="Sri Lanka journey chapters">
-            ${chapters
-              .map(
-                (ch, idx) => `
-              <button type="button" class="chapter-item ${idx === 0 ? 'is-active' : ''}" data-chapter-idx="${idx}">
-                <span class="chapter-item__num">${escapeHtml(ch.num)}</span>
-                <span>
-                  <div class="chapter-item__days">${escapeHtml(ch.days)}</div>
-                  <div class="chapter-item__title">${escapeHtml(ch.title)}</div>
-                  <div class="chapter-item__region">${escapeHtml(ch.region)}</div>
-                </span>
-              </button>
-            `
-              )
-              .join('')}
-          </div>
-          <div class="chapter-stage" id="chapterStage">
-            <img src="${escapeHtml(chapters[0].image)}" alt="${escapeHtml(chapters[0].title)}" />
-            <div class="chapter-stage__overlay">
-              <div class="chapter-stage__region">${escapeHtml(chapters[0].region)}</div>
-              <h3 class="chapter-stage__title">${escapeHtml(chapters[0].title)}</h3>
-              <p class="chapter-stage__desc">${escapeHtml(chapters[0].description)}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Private Fleet & Fixed-Rate Airport Transfers Spotlight -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="eyebrow">Chauffeur Fleet & Transfers</span>
-            <h2 class="section-heading">Travel in quiet, air-conditioned <em>comfort</em></h2>
-            <p class="section-lead">Direct door-to-door pickup from Colombo Bandaranaike International Airport (CMB) with flight tracking, bottled water, and fixed USD rates.</p>
-          </div>
-          <a href="#transfers" class="btn btn--outline">All ${data.transfers.length} Airport Rates ${icon('arrow-right', 14)}</a>
-        </div>
-
-        <div class="fleet-grid">
-          ${data.fleet
-            .map(
-              (f) => `
-            <article class="fleet-card">
-              <div class="fleet-card__media">
-                <img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.name)}" loading="lazy" />
-                <span class="fleet-card__cap">${escapeHtml(f.passengers)}</span>
-              </div>
-              <div class="fleet-card__body">
-                <div>
-                  <div class="fleet-card__sub">${escapeHtml(f.subtitle)}</div>
-                  <h3 class="fleet-card__title">${escapeHtml(f.name)}</h3>
-                </div>
-                <div class="fleet-card__specs">
-                  <div class="fleet-card__spec-row">${icon('luggage', 15)} <span>${escapeHtml(f.luggage)}</span></div>
-                  ${f.features.map((feat) => `<div class="fleet-card__spec-row">${icon('check', 14)} <span>${escapeHtml(feat)}</span></div>`).join('')}
-                </div>
-                <button type="button" class="btn btn--outline btn--sm" data-book-vehicle="${escapeHtml(f.id)}">Reserve Transfer</button>
-              </div>
-            </article>
-          `
-            )
-            .join('')}
-        </div>
-
-        <div class="transfer-spotlight">
-          <div>
-            <span class="eyebrow eyebrow--light">Fixed Airport Rates · CMB</span>
-            <h3 class="section-heading section-heading--light" style="font-size:2.35rem;margin:0.75rem 0;">Transparent fares before you land</h3>
-            <p style="color:rgba(247,243,236,0.78);font-size:0.94rem;margin-bottom:1.4rem;">
-              Starting from <strong>$15</strong> for a private Executive Sedan to Negombo. Zero night surcharges, zero hidden highway tolls.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
-              <button type="button" class="btn btn--brass btn--sm" id="spotBookTransfer">Book Airport Pickup</button>
-              <a href="#transfers" class="btn btn--outline-light btn--sm">View All 24 Routes</a>
-            </div>
-          </div>
-          <div class="transfer-mini-grid">
-            ${quickTransfers
-              .map(
-                (tr) => `
-              <div class="transfer-mini-row">
-                <span>${escapeHtml(tr.destination)}</span>
-                <strong>${formatUSD(tr.sedanPrice)}</strong>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Photo & Film Journal Strip -->
-    <section class="section section--ivory">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="eyebrow">Gallery & Film</span>
-            <h2 class="section-heading">Scenes from across the <em>island</em></h2>
-          </div>
-          <a href="#gallery" class="btn btn--outline">Open Full Gallery ${icon('arrow-right', 14)}</a>
-        </div>
-        <div class="gallery-strip">
-          ${galleryStrip
-            .map(
-              (item, idx) => `
-            <button type="button" class="gallery-card" data-home-gal="${idx}">
-              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-              ${item.type === 'video' ? `<span class="gallery-card__play">${icon('play', 20)}</span><span class="gallery-card__dur">${escapeHtml(item.duration || '02:00')}</span>` : ''}
-              <span class="gallery-card__overlay">
-                <span class="gallery-card__cat">${escapeHtml(item.category)}</span>
-                <span class="gallery-card__title">${escapeHtml(item.title)}</span>
-              </span>
-            </button>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Verified Reviews Widget -->
+    <!-- 3. Verified Reviews Widget -->
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -395,9 +229,7 @@ export function renderHome(root) {
   const badgeEl = document.getElementById('heroBadge');
   const counterEl = document.getElementById('heroCounter');
   const titleEl = document.getElementById('heroTitle');
-  const descEl = document.getElementById('heroDesc');
-  const highlightEl = document.getElementById('heroHighlight');
-  const seasonEl = document.getElementById('heroSeason');
+  const subtitleEl = document.getElementById('heroSubtitle');
   const routeLinkEl = document.getElementById('heroRouteLink');
   const heroWrapEl = document.getElementById('heroWrap');
 
@@ -410,17 +242,15 @@ export function renderHome(root) {
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
-    if (badgeEl) badgeEl.textContent = cur.badge || cur.region;
+    if (badgeEl) badgeEl.textContent = cur.region || cur.badge || '';
     if (counterEl) counterEl.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(nSlides).padStart(2, '0')}`;
     if (titleEl) titleEl.textContent = cur.title || cur.region;
-    if (descEl) descEl.textContent = cur.description || '';
-    if (highlightEl) highlightEl.textContent = cur.highlight || cur.region;
-    if (seasonEl) seasonEl.textContent = cur.bestSeason || 'Year-Round';
+    if (subtitleEl) subtitleEl.textContent = cur.highlight || '';
     if (routeLinkEl) routeLinkEl.href = `#tour/${cur.tourSlug || '7-day-classic-ceylon'}`;
   }
 
   function startHeroTimer() {
-    clearViewTimers();
+    stopHeroTimer();
     heroTimer = setInterval(() => setHeroSlide(activeSlide + 1), 7000);
   }
 
@@ -434,43 +264,23 @@ export function renderHome(root) {
   document.getElementById('heroNext')?.addEventListener('click', () => setHeroSlide(activeSlide + 1));
 
   if (heroWrapEl) {
-    heroWrapEl.addEventListener('mouseenter', clearViewTimers);
+    heroWrapEl.addEventListener('mouseenter', stopHeroTimer);
     heroWrapEl.addEventListener('mouseleave', startHeroTimer);
   }
   startHeroTimer();
 
-  // Island Arc chapter switching
-  const chapterBtns = root.querySelectorAll('[data-chapter-idx]');
-  const stage = document.getElementById('chapterStage');
-  chapterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const ch = chapters[Number(btn.dataset.chapterIdx)];
-      chapterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (stage && ch) {
-        stage.innerHTML = `
-          <img src="${escapeHtml(ch.image)}" alt="${escapeHtml(ch.title)}" />
-          <div class="chapter-stage__overlay">
-            <div class="chapter-stage__region">${escapeHtml(ch.region)}</div>
-            <h3 class="chapter-stage__title">${escapeHtml(ch.title)}</h3>
-            <p class="chapter-stage__desc">${escapeHtml(ch.description)}</p>
-          </div>
-        `;
-      }
-    });
-  });
-
-  // Hero action buttons
-  document.getElementById('heroBookBtn').addEventListener('click', () => openBookingModal({ type: 'tour' }));
-  document.getElementById('heroQuoteBtn').addEventListener('click', () => openQuoteModal());
+  // Section CTA buttons
   document.getElementById('ctaQuoteBtn').addEventListener('click', () => openQuoteModal());
-  document.getElementById('spotBookTransfer').addEventListener('click', () => openBookingModal({ type: 'transfer' }));
 
-  bindTourCardButtons(root);
-  root.querySelectorAll('[data-book-vehicle]').forEach((btn) => {
-    btn.addEventListener('click', () => openBookingModal({ type: 'transfer', vehicleId: btn.dataset.bookVehicle }));
-  });
-  root.querySelectorAll('[data-home-gal]').forEach((btn) => {
-    btn.addEventListener('click', () => openGalleryLightbox(data.gallery, Number(btn.dataset.homeGal)));
+  atlasCleanup = mountIslandAtlas(root, data.tours, {
+    gallery: data.gallery,
+    onActChange: (act) => {
+      if (act === 0) {
+        startHeroTimer();
+      } else {
+        stopHeroTimer();
+      }
+    }
   });
 }
 

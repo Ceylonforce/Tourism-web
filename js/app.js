@@ -17,7 +17,6 @@ import {
 import { renderAdminView } from './admin.js';
 
 const NAV_ITEMS = [
-  { route: 'home', label: 'Home' },
   { route: 'tours', label: 'Tours' },
   { route: 'transfers', label: 'Transfers' },
   { route: 'gallery', label: 'Gallery' },
@@ -33,14 +32,18 @@ function getRoute() {
   return { name: name || 'home', param: rest.join('/') || null };
 }
 
+let headerSolidOverride = null;
+
 function renderShell(routeName) {
   const s = SaphayaStore.getSettings();
   const header = document.getElementById('siteHeader');
   const footer = document.getElementById('siteFooter');
   const waFab = document.getElementById('whatsappFab');
-  const isSolidDefault = routeName === 'admin';
+  const shouldSolid =
+    routeName === 'admin' ||
+    (headerSolidOverride !== null ? headerSolidOverride : window.scrollY > 40);
 
-  header.classList.toggle('is-solid', isSolidDefault || window.scrollY > 40);
+  header.classList.toggle('is-solid', shouldSolid);
   const logoVariant = header.classList.contains('is-solid') ? 'dark' : 'light';
 
   header.innerHTML = `
@@ -55,7 +58,7 @@ function renderShell(routeName) {
         }).join('')}
       </nav>
       <div class="header-actions">
-        <button type="button" class="btn ${header.classList.contains('is-solid') ? 'btn--primary' : 'btn--brass'} btn--sm btn--desktop" id="hdrBookBtn">Book Now</button>
+        <button type="button" class="btn ${header.classList.contains('is-solid') ? 'btn--primary' : 'btn--outline-light'} btn--sm btn--desktop" id="hdrBookBtn">Book Now</button>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu">${icon('menu', 20)}</button>
       </div>
     </div>
@@ -114,7 +117,8 @@ function renderShell(routeName) {
       s.whatsappNumber,
       'Hello Saphaya Sri Lanka! I would like help planning my trip.'
     );
-    waFab.innerHTML = `${icon('whatsapp', 18)}<span>WhatsApp</span>`;
+    waFab.title = 'Chat on WhatsApp';
+    waFab.innerHTML = icon('whatsapp', 20);
   }
 }
 
@@ -131,6 +135,7 @@ function openMobileDrawer() {
           <button type="button" class="modal-close" data-close-drawer aria-label="Close menu">${icon('x', 18)}</button>
         </div>
         <nav class="mobile-drawer__links">
+          <a href="#home" class="${routeName === 'home' ? 'is-active' : ''}" data-close-drawer>Home</a>
           ${NAV_ITEMS.map(
             (i) =>
               `<a href="#${i.route}" class="${routeName === i.route ? 'is-active' : ''}" data-close-drawer>${i.label}</a>`
@@ -158,7 +163,9 @@ function syncHeaderScroll() {
   const header = document.getElementById('siteHeader');
   if (!header) return;
   const routeName = getRoute().name;
-  const shouldSolid = routeName === 'admin' || window.scrollY > 40;
+  const shouldSolid =
+    routeName === 'admin' ||
+    (headerSolidOverride !== null ? headerSolidOverride : window.scrollY > 40);
   const wasSolid = header.classList.contains('is-solid');
   if (wasSolid !== shouldSolid) {
     renderShell(routeName);
@@ -168,6 +175,7 @@ function syncHeaderScroll() {
 function navigate() {
   const { name, param } = getRoute();
   const app = document.getElementById('app');
+  headerSolidOverride = null;
   closeModal();
   clearViewTimers();
   renderShell(name);
@@ -206,6 +214,12 @@ function navigate() {
 
 window.addEventListener('hashchange', navigate);
 window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+window.addEventListener('saphaya:header', (e) => {
+  const next = e.detail?.solid ?? null;
+  if (headerSolidOverride === next) return;
+  headerSolidOverride = next;
+  syncHeaderScroll();
+});
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeModal();
