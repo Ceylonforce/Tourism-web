@@ -94,10 +94,11 @@ export function renderHome(root) {
   const publishedReviews = SaphayaStore.getReviews(true);
   const reviewStats = computeReviewStats(publishedReviews);
   const featuredReviews = publishedReviews.slice(0, 3);
+  void featuredReviews;
 
   root.innerHTML = `
-    <!-- 1. Unified 4-Act Opening: Hero → World Map → Sri Lanka Journeys → Sri Lanka Counter-Scrolling Gallery -->
-    <section class="opening-track" id="homeOpening" aria-label="Saphaya Sri Lanka showcase, interactive route map, and heritage gallery">
+    <!-- 1. Unified 6-Act Opening: Hero → World Map → Sri Lanka Journeys → Heritage Gallery → Saphaya Promise → World Guest Voices -->
+    <section class="opening-track" id="homeOpening" aria-label="Saphaya Sri Lanka showcase, interactive route map, heritage gallery, promise standards, and guest voices">
       <div class="opening-stage" id="openingStage">
         <div class="hero-cinema" id="heroWrap">
           <div class="hero-cinema__slides" id="heroSlides">
@@ -144,63 +145,11 @@ export function renderHome(root) {
           </div>
         </div>
 
-        ${renderAtlasMarkup(data.tours, data.gallery)}
+        ${renderAtlasMarkup(data.tours, data.gallery, data.promisePillars, publishedReviews, reviewStats)}
       </div>
     </section>
 
-    <!-- 2. Promise Strip -->
-    <section class="section--compact section--ivory">
-      <div class="container">
-        <div class="pillars-grid">
-          ${data.promisePillars
-            .map(
-              (p) => `
-            <div class="pillar">
-              <div class="pillar__num">${escapeHtml(p.num)}</div>
-              <h2 class="pillar__title">${escapeHtml(p.title)}</h2>
-              <p class="pillar__desc">${escapeHtml(p.description)}</p>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Verified Reviews Widget -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="eyebrow">Guest Voices</span>
-            <h2 class="section-heading">Trusted by travelers from <em>abroad</em></h2>
-            <p class="section-lead">${reviewStats.avg} / 5 average across ${reviewStats.count} published traveler reviews.</p>
-          </div>
-          <a href="#reviews" class="btn btn--outline">Read All Reviews ${icon('arrow-right', 14)}</a>
-        </div>
-        <div class="reviews-grid">
-          ${featuredReviews
-            .map(
-              (r) => `
-            <article class="review-card">
-              <div class="review-card__top">
-                ${renderStars(r.rating, 14)}
-                <span class="review-card__date">${escapeHtml(r.date)}</span>
-              </div>
-              <p class="review-card__text">“${escapeHtml(r.comment)}”</p>
-              <div class="review-card__author">
-                <div class="review-card__name">${escapeHtml(r.name)}</div>
-                <div class="review-card__meta">${escapeHtml(r.country)} · ${escapeHtml(r.tourTitle || '')}</div>
-              </div>
-            </article>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Tailor-Made CTA Band -->
+    <!-- 2. Tailor-Made CTA Band -->
     <section class="cta-band">
       <div class="cta-band__bg" style="background-image:url('images/backgrounds/customize-bg.jpg');"></div>
       <div class="cta-band__inner container">
@@ -274,6 +223,7 @@ export function renderHome(root) {
 
   atlasCleanup = mountIslandAtlas(root, data.tours, {
     gallery: data.gallery,
+    reviews: publishedReviews,
     onActChange: (act) => {
       if (act === 0) {
         startHeroTimer();

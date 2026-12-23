@@ -734,10 +734,10 @@ p {
   flex-shrink: 0;
 }
 
-/* ---------- Unified 4-Act Opening (Hero → World Map → Sri Lanka Journeys → Sri Lanka Gallery) ---------- */
+/* ---------- Unified 6-Act Opening (Hero → World Map → Journeys → Heritage Gallery → Saphaya Promise → World Guest Voices) ---------- */
 .opening-track {
   position: relative;
-  height: 400vh;
+  height: 600vh;
   background: #f5f1e8;
 }
 
@@ -1046,6 +1046,289 @@ p {
   }
 }
 
+/* Layer 1.25: Traditional Sri Lankan Heritage Pattern Backdrop (Act 3 2D White Gallery only) */
+.atlas-pattern-bg {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.35s ease;
+}
+
+.atlas-pattern-bg__elephants {
+  position: absolute;
+  inset: 0;
+  background: url('../images/patterns/bg-elephant-tile.png') repeat center / 320px 320px;
+  opacity: 0.16;
+}
+
+.atlas-pattern-bg__mandala {
+  position: absolute;
+  width: clamp(210px, 20vw, 310px);
+  height: auto;
+  opacity: 0.2;
+  user-select: none;
+  will-change: transform;
+}
+
+.atlas-pattern-bg__mandala--tl {
+  top: -95px;
+  left: 19%;
+  animation: ceylonMandalaSpin 120s linear infinite;
+}
+
+.atlas-pattern-bg__mandala--tr {
+  top: -95px;
+  right: 19%;
+  animation: ceylonMandalaSpinReverse 140s linear infinite;
+}
+
+.atlas-pattern-bg__mandala--bl {
+  bottom: -95px;
+  left: 19%;
+  animation: ceylonMandalaSpinReverse 130s linear infinite;
+}
+
+.atlas-pattern-bg__mandala--br {
+  bottom: -95px;
+  right: 19%;
+  animation: ceylonMandalaSpin 115s linear infinite;
+}
+
+@keyframes ceylonMandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ceylonMandalaSpinReverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.atlas-stage:not(.is-gallery-act) .atlas-pattern-bg__mandala,
+.atlas-stage.is-detail-open .atlas-pattern-bg__mandala,
+.atlas-stage.is-3d-gallery .atlas-pattern-bg__mandala {
+  animation-play-state: paused;
+}
+
+.atlas-stage.is-detail-open .atlas-pattern-bg,
+.atlas-stage.is-3d-gallery .atlas-pattern-bg {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-pattern-bg__mandala {
+    animation: none;
+  }
+}
+
+/* Layer 1.5: Traditional Sri Lankan Diya Rala Art Waves (Act 2 & Act 3 2D White) */
+.atlas-art-waves {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.35s ease;
+}
+
+.atlas-waves-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.atlas-wave-img {
+  opacity: 0.2;
+}
+
+.atlas-waves__layer {
+  will-change: transform;
+}
+
+.atlas-waves__layer--a {
+  animation: ceylonWaveSwayA 7.5s ease-in-out infinite;
+}
+
+.atlas-waves__layer--b {
+  animation: ceylonWaveSwayB 9.2s ease-in-out -3s infinite;
+}
+
+.atlas-waves__layer--c {
+  animation: ceylonWaveSwayC 11s ease-in-out -5.5s infinite;
+}
+
+@keyframes ceylonWaveSwayA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -4px, 0);
+  }
+}
+
+@keyframes ceylonWaveSwayB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 3.5px, 0);
+  }
+}
+
+@keyframes ceylonWaveSwayC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(11px, 4px, 0);
+  }
+}
+
+.atlas-stage:not(.is-interactive) .atlas-waves__layer,
+.atlas-stage.is-gallery-act .atlas-waves__layer,
+.atlas-stage.is-promise-act .atlas-waves__layer,
+.atlas-stage.is-reviews-act .atlas-waves__layer,
+.atlas-stage.is-detail-open .atlas-waves__layer,
+.atlas-stage.is-3d-gallery .atlas-waves__layer {
+  animation-play-state: paused;
+}
+
+.atlas-stage.is-detail-open .atlas-art-waves,
+.atlas-stage.is-3d-gallery .atlas-art-waves {
+  opacity: 0 !important;
+}
+
+.atlas-stage.is-static-mode .atlas-art-waves {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-waves__layer {
+    animation: none;
+  }
+}
+
+/* Layer 1.75: Vibrant Animated Sri Lankan Liyawal (Liya Vela) Corner Scrollwork (Act 4 Promise only) */
+.atlas-liyawal-bg {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.4s ease;
+}
+
+.atlas-liyawal {
+  position: absolute;
+  width: clamp(210px, 22vw, 320px);
+  height: auto;
+  opacity: 0.78;
+  user-select: none;
+  will-change: transform;
+  transform-origin: center center;
+  filter: saturate(1.12);
+}
+
+.atlas-liyawal--tl {
+  top: -12px;
+  left: -12px;
+  animation: liyawalSwayTL 11s ease-in-out infinite;
+}
+
+.atlas-liyawal--tr {
+  top: -12px;
+  right: -12px;
+  animation: liyawalSwayTR 12.5s ease-in-out -2.5s infinite;
+}
+
+.atlas-liyawal--bl {
+  bottom: -12px;
+  left: -12px;
+  animation: liyawalSwayBL 13s ease-in-out -4s infinite;
+}
+
+.atlas-liyawal--br {
+  bottom: -12px;
+  right: -12px;
+  animation: liyawalSwayBR 11.8s ease-in-out -6s infinite;
+}
+
+@keyframes liyawalSwayTL {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.8deg) scale(1.03);
+  }
+}
+
+@keyframes liyawalSwayTR {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: scaleX(-1) rotate(1.8deg) scale(1.03);
+  }
+}
+
+@keyframes liyawalSwayBL {
+  0%,
+  100% {
+    transform: scaleY(-1) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: scaleY(-1) rotate(1.8deg) scale(1.03);
+  }
+}
+
+@keyframes liyawalSwayBR {
+  0%,
+  100% {
+    transform: scale(-1, -1) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: scale(-1, -1) rotate(1.8deg) scale(1.03);
+  }
+}
+
+.atlas-stage:not(.is-promise-act) .atlas-liyawal,
+.atlas-stage.is-detail-open .atlas-liyawal,
+.atlas-stage.is-3d-gallery .atlas-liyawal {
+  animation-play-state: paused;
+}
+
+.atlas-stage.is-detail-open .atlas-liyawal-bg,
+.atlas-stage.is-3d-gallery .atlas-liyawal-bg {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-liyawal {
+    animation: none;
+  }
+}
+
 /* Layer 2: Detailed Sri Lanka Teardrop (driven in mathematical lockstep by rAF) */
 .atlas-layer--island {
   z-index: 4;
@@ -1073,7 +1356,7 @@ p {
 }
 
 .atlas-sl-land {
-  fill: rgba(14, 42, 71, 0.035);
+  fill: #edeae2;
   stroke: var(--sapphire-900);
   stroke-width: 1.15;
   stroke-linejoin: round;
@@ -2411,205 +2694,75 @@ p {
   }
 }
 
-@media (max-width: 900px) {
-  .opening-track {
-    height: auto;
-  }
+/* Reduced-motion static fallback (keeps regular mobile on the full 6-Act interactive stage) */
+.opening-stage.is-static-mode {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
 
-  .opening-stage {
-    position: relative;
-    height: auto;
-    overflow: visible;
-  }
+.opening-stage.is-static-mode .hero-cinema {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 82vh;
+  clip-path: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
 
-  .opening-stage .hero-cinema {
-    position: relative;
-    inset: auto;
-    height: auto;
-    min-height: 82vh;
-    border-radius: 0 0 28px 28px;
-    clip-path: none !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-  }
+.opening-stage.is-static-mode .atlas-stage {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 0;
+  padding: 3.5rem 1.5rem 4rem;
+  flex-direction: column;
+  gap: 2.5rem;
+}
 
-  .opening-stage .atlas-stage {
-    position: relative;
-    inset: auto;
-    height: auto;
-    min-height: 0;
-    padding: 3.75rem 1.25rem 4rem;
-    flex-direction: column;
-    gap: 1.75rem;
-  }
+.opening-stage.is-static-mode .atlas-intro,
+.opening-stage.is-static-mode .atlas-layer--region,
+.opening-stage.is-static-mode .atlas-beacon,
+.opening-stage.is-static-mode .atlas-back-world,
+.opening-stage.is-static-mode .atlas-promise-callout {
+  display: none !important;
+}
 
-  .atlas-intro,
-  .atlas-layer--region,
-  .atlas-beacon,
-  .atlas-back-world {
-    display: none;
-  }
+.opening-stage.is-static-mode .atlas-ui,
+.opening-stage.is-static-mode .atlas-layer--island,
+.opening-stage.is-static-mode .atlas-gal-overlay,
+.opening-stage.is-static-mode .atlas-promise-overlay,
+.opening-stage.is-static-mode .atlas-reviews-overlay {
+  position: relative;
+  inset: auto;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  width: 100%;
+}
 
-  .atlas-ui {
-    position: relative;
-    inset: auto;
-    opacity: 1;
-    padding: 0;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.25rem;
-    order: 1;
-  }
+.atlas-dossier__tabs,
+.atlas-dossier__mobile-meta,
+.atlas-dossier__mobile-price,
+.atlas-map-cue {
+  display: none;
+}
 
-  .atlas-sidebar {
-    width: 100%;
-    max-height: none;
-    overflow: visible;
-    pointer-events: auto;
-  }
-
-  .atlas-stage.is-detail-open .atlas-sidebar {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  .atlas-pkg-list {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .atlas-pkg-card {
-    flex: 0 0 min(78vw, 270px);
-  }
-
-  .atlas-right-col {
-    width: 100%;
-    max-height: none;
-    pointer-events: auto;
-  }
-
-  .atlas-dossier {
-    max-height: none;
-  }
-
-  .atlas-stage.is-detail-open .atlas-dossier {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  .atlas-layer--island {
-    position: relative;
-    inset: auto;
-    opacity: 1;
-    padding-top: 0;
-    pointer-events: auto;
-    order: 2;
-    width: 100%;
-  }
-
-  .atlas-island-wrap {
-    height: auto;
-    width: min(100%, 420px);
-  }
-
-  .atlas-3d-stage {
-    position: fixed;
-    inset: var(--header-h) 0 0 0;
-    z-index: 25;
-    background: rgba(7, 24, 41, 0.88);
-  }
-
-  .atlas-3d-canvas-wrap {
-    inset: 0 0 42vh 0;
-    touch-action: none;
-  }
-
-  .atlas-3d-dock {
-    left: 1rem;
-    bottom: calc(44vh + 0.75rem);
-  }
-
-  .atlas-pins {
-    opacity: 1;
-  }
-
-  .atlas-hud-callout {
-    display: none;
-  }
-
-  .atlas-detail-card.bp-card {
-    position: fixed;
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
-    width: auto;
-    max-height: 44vh;
-    overflow-y: auto;
-    z-index: 95;
-    transform: translate3d(0, 24px, 0);
-  }
-
-  .atlas-stage.is-detail-open .atlas-detail-card.bp-card {
-    transform: translate3d(0, 0, 0);
-  }
-
-  .atlas-stage.is-detail-open .atlas-backdrop {
-    position: fixed;
-    z-index: 90;
-  }
-
-  /* Act 3 Gallery on mobile flows cleanly below the map as a 2-column grid */
-  .atlas-gal-overlay {
-    position: relative;
-    inset: auto;
-    opacity: 1 !important;
-    padding: 0;
-    flex-direction: column;
-    gap: 1rem;
-    order: 3;
-    width: 100%;
-    pointer-events: auto;
-  }
-
-  .atlas-gal-bar {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    align-self: center;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .atlas-gal-col {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .atlas-gal-track {
-    animation: none !important;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-  }
-
-  .atlas-gal-track .atlas-gal-card:nth-child(n + 6) {
-    display: none;
-  }
+.atlas-promise-tabs {
+  display: none;
 }
 
 /* ---------- Layer 4: Act 3 Counter-Scrolling Sri Lankan Heritage Gallery Around Map ---------- */
 .atlas-stage.is-gallery-act .atlas-sidebar,
 .atlas-stage.is-gallery-act .atlas-dossier,
-.atlas-stage.is-gallery-act .atlas-detail-card {
+.atlas-stage.is-gallery-act .atlas-detail-card,
+.atlas-stage.is-promise-act .atlas-sidebar,
+.atlas-stage.is-promise-act .atlas-dossier,
+.atlas-stage.is-promise-act .atlas-detail-card,
+.atlas-stage.is-reviews-act .atlas-sidebar,
+.atlas-stage.is-reviews-act .atlas-dossier,
+.atlas-stage.is-reviews-act .atlas-detail-card {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -2729,8 +2882,8 @@ p {
 .atlas-gal-track {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  padding: 0.6rem 0;
+  gap: 0;
+  padding: 0;
   will-change: transform;
 }
 
@@ -2786,51 +2939,34 @@ p {
   box-shadow: 0 20px 42px -20px rgba(7, 24, 41, 0.44);
 }
 
-/* Crisp, unwashed traditional pattern tapestry band showcasing uploaded motifs cleanly */
-.atlas-gal-card__band {
+/* Engraved horizontal border pattern divider flush between gallery images */
+.atlas-gal-sep {
   position: relative;
-  display: block;
   width: 100%;
-  height: 24px;
-  background-image: var(--pattern-img);
-  background-repeat: repeat;
-  background-position: center;
-  background-size: 215px;
-  border-bottom: 1px solid rgba(159, 123, 60, 0.42);
+  height: 26px;
   flex-shrink: 0;
-}
-
-.atlas-gal-card[data-pattern="borders"] .atlas-gal-card__band {
-  background-size: 165px;
-  filter: sepia(0.22) contrast(1.1);
-}
-
-.atlas-gal-card__band--bot {
-  height: 10px;
+  pointer-events: none;
+  background: rgba(253, 251, 247, 0.78);
+  border-top: 0;
   border-bottom: 0;
-  border-top: 1px solid rgba(159, 123, 60, 0.35);
+  border-left: 1px solid rgba(14, 42, 71, 0.16);
+  border-right: 1px solid rgba(14, 42, 71, 0.16);
 }
 
-/* Genuine Sri Lankan Pala Pethi & Kundirakkan hairline SVG trim */
-.atlas-gal-card__trim {
+.atlas-gal-sep__pattern {
   display: block;
-  width: 100%;
-  height: 10px;
-  background: var(--ivory-50);
-  color: rgba(159, 123, 60, 0.72);
-  border-bottom: 1px solid rgba(14, 42, 71, 0.1);
-  overflow: hidden;
-}
-
-.atlas-pala-pethi {
-  width: 100%;
-  height: 100%;
-  display: block;
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+  opacity: 0.85;
 }
 
 .atlas-gal-card__photo {
   position: relative;
   display: block;
+  width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--sapphire-950);
@@ -2863,6 +2999,7 @@ p {
   align-items: center;
   justify-content: center;
   padding-left: 2px;
+  z-index: 2;
 }
 
 .atlas-gal-card__dur {
@@ -2875,14 +3012,41 @@ p {
   font-weight: 600;
   letter-spacing: 0.1em;
   padding: 0.18rem 0.4rem;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.22s ease;
 }
 
+.atlas-gal-card:hover .atlas-gal-card__dur,
+.atlas-gal-card:focus-visible .atlas-gal-card__dur {
+  opacity: 1;
+}
+
+/* Hover-only caption overlay inside the image frame */
 .atlas-gal-card__meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 0.16rem;
-  padding: 0.65rem 0.82rem 0.72rem;
-  background: var(--ivory-50);
+  padding: 1.6rem 0.85rem 0.72rem;
+  background: linear-gradient(
+    to top,
+    rgba(7, 24, 41, 0.9) 0%,
+    rgba(7, 24, 41, 0.58) 62%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atlas-gal-card:hover .atlas-gal-card__meta,
+.atlas-gal-card:focus-visible .atlas-gal-card__meta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .atlas-gal-card__top {
@@ -2894,12 +3058,12 @@ p {
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--brass-600);
+  color: var(--brass-500);
 }
 
 .atlas-gal-card__motif {
   font-weight: 500;
-  color: var(--ink-muted);
+  color: rgba(253, 251, 247, 0.72);
 }
 
 .atlas-gal-card__title {
@@ -2907,7 +3071,7 @@ p {
   font-size: 1.15rem;
   font-weight: 500;
   line-height: 1.16;
-  color: var(--sapphire-900);
+  color: var(--ivory-50);
 }
 
 /* 3D wireframe elements (hidden in 2D White mode, revealed in 3D Blueprint mode) */
@@ -3047,22 +3211,23 @@ p {
   border-right: 1.5px solid rgba(255, 243, 209, 0.85);
 }
 
-/* White-etched inverted Sri Lankan traditional patterns in 3D blueprint mode */
-.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-card__band {
-  filter: grayscale(1) invert(1) contrast(1.45);
-  opacity: 0.45;
-  mix-blend-mode: screen;
-  border-color: rgba(255, 255, 255, 0.24);
+/* White-etched engraved border dividers in 3D blueprint mode */
+.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-sep {
+  background: rgba(7, 24, 41, 0.5);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
-.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-card__trim {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.56);
-  border-color: rgba(255, 255, 255, 0.14);
+.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-col--left .atlas-gal-sep {
+  transform: rotateY(14deg);
 }
 
-.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-card__meta {
-  background: rgba(7, 24, 41, 0.6);
+.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-col--right .atlas-gal-sep {
+  transform: rotateY(-14deg);
+}
+
+.atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-sep__pattern {
+  filter: brightness(0) invert(1);
+  opacity: 0.65;
 }
 
 .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-card__top {
@@ -3070,11 +3235,1218 @@ p {
 }
 
 .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-card__motif {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-card__title {
   color: #fff;
+}
+
+/* ---------- Layer 5: Act 4 Saphaya Promise Pillars Around Sri Lanka Map ---------- */
+.atlas-stage.is-promise-act .atlas-route-glow,
+.atlas-stage.is-promise-act .atlas-route-path {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.atlas-stage.is-promise-act .atlas-pin {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.atlas-stage.is-promise-act .atlas-sl-land {
+  stroke: var(--sapphire-900);
+  stroke-width: 1.3;
+}
+
+/* Official Saphaya Sapphire Gem Hub & 11-City Tourism Network */
+.atlas-gem-network {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.atlas-gem-mesh {
+  fill: none;
+  stroke: rgba(14, 42, 71, 0.14);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 4;
+}
+
+.atlas-gem-ray {
+  fill: none;
+  stroke: rgba(14, 42, 71, 0.28);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease;
+}
+
+.atlas-gem-network.has-active .atlas-gem-ray:not(.is-active) {
+  opacity: 0.28;
+}
+
+.atlas-gem-ray.is-active {
+  stroke: var(--sapphire-900);
+  stroke-width: 1.9;
+  opacity: 1;
+}
+
+.atlas-gem-ray__flow {
+  fill: none;
+  stroke: var(--brass-600);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 11;
+  stroke-linecap: round;
+  opacity: 0.45;
+  animation: saphayaRayFlow 2.6s linear infinite;
+  transition: opacity 0.28s ease, stroke-width 0.28s ease;
+}
+
+.atlas-gem-network.has-active .atlas-gem-ray__flow:not(.is-active) {
+  opacity: 0.18;
+}
+
+.atlas-gem-ray__flow.is-active {
+  opacity: 1;
+  stroke-width: 2.3;
+}
+
+@keyframes saphayaRayFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.atlas-gem-node__halo {
+  fill: rgba(194, 155, 87, 0.2);
+  stroke: var(--brass-600);
+  stroke-width: 1.1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.atlas-gem-node.is-active .atlas-gem-node__halo {
+  opacity: 1;
+  animation: gemNodePulse 1.8s ease-out infinite;
+}
+
+@keyframes gemNodePulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.atlas-gem-node__diamond {
+  fill: var(--sapphire-900);
+  stroke: var(--ivory-50);
+  stroke-width: 1.4;
+  transition: fill 0.25s ease, transform 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.atlas-gem-node.is-active .atlas-gem-node__diamond {
+  fill: var(--brass-600);
+  transform: scale(1.22);
+}
+
+.atlas-gem-node__label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: rgba(14, 42, 71, 0.72);
+  transition: fill 0.25s ease;
+}
+
+.atlas-gem-node.is-active .atlas-gem-node__label {
+  fill: var(--sapphire-900);
+  font-weight: 700;
+}
+
+.atlas-gem-hub__aura {
+  fill: rgba(194, 155, 87, 0.14);
+  stroke: rgba(14, 42, 71, 0.12);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gemHubAura 3.8s ease-in-out infinite;
+}
+
+@keyframes gemHubAura {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.atlas-gem-hub__ring {
+  fill: none;
+  stroke: var(--brass-600);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gemHubSpin 38s linear infinite;
+}
+
+@keyframes gemHubSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.atlas-gem-hub__disc {
+  fill: #fdfbf7;
+  stroke: rgba(159, 123, 60, 0.75);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 6px 14px rgba(14, 42, 71, 0.2));
+}
+
+.atlas-gem-hub__brand {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  fill: var(--sapphire-900);
+}
+
+.atlas-stage:not(.is-promise-act) .atlas-gem-ray__flow,
+.atlas-stage:not(.is-promise-act) .atlas-gem-hub__ring,
+.atlas-stage:not(.is-promise-act) .atlas-gem-hub__aura,
+.atlas-stage:not(.is-promise-act) .atlas-gem-node__halo {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-gem-ray__flow,
+  .atlas-gem-hub__ring,
+  .atlas-gem-hub__aura,
+  .atlas-gem-node__halo {
+    animation: none;
+  }
+}
+
+.atlas-promise-overlay {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem clamp(1.25rem, 3.4vw, 3.25rem) 1.5rem;
+  will-change: opacity;
+}
+
+.atlas-stage.is-promise-act .atlas-promise-head,
+.atlas-stage.is-promise-act .atlas-promise-card {
+  pointer-events: auto;
+}
+
+.atlas-promise-callout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.atlas-promise-callout__line {
+  fill: none;
+  stroke: var(--brass-600);
+  stroke-width: 1.35;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.88;
+}
+
+.atlas-promise-callout__dot {
+  fill: var(--brass-600);
+  stroke: var(--ivory-50);
+  stroke-width: 1.5;
+}
+
+.atlas-promise-head,
+.atlas-reviews-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.atlas-promise-head__text,
+.atlas-reviews-head__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.atlas-promise-head__title,
+.atlas-reviews-head__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--sapphire-900);
+}
+
+.atlas-promise-head__title em,
+.atlas-reviews-head__title em {
+  font-style: italic;
+  color: var(--brass-600);
+}
+
+.atlas-promise-head__nav,
+.atlas-reviews-head__nav {
+  display: inline-flex;
+  align-items: stretch;
+  background: rgba(253, 251, 247, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(14, 42, 71, 0.16);
+  box-shadow: 0 10px 26px -18px rgba(7, 24, 41, 0.34);
+  flex-shrink: 0;
+}
+
+.atlas-promise-grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.atlas-promise-col {
+  width: min(335px, 28vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.atlas-promise-card {
+  width: 100%;
+  text-align: left;
+  padding: 1.1rem 1.2rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: rgba(253, 251, 247, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(14, 42, 71, 0.14);
+  box-shadow: 0 14px 30px -22px rgba(7, 24, 41, 0.3);
+  cursor: pointer;
+  transition: border-color 0.24s ease, box-shadow 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
+}
+
+.atlas-promise-card:hover,
+.atlas-promise-card:focus-visible,
+.atlas-promise-card.is-active {
+  border-color: var(--brass-600);
+  background: #fdfbf7;
+  box-shadow: 0 18px 36px -20px rgba(7, 24, 41, 0.38);
+  transform: translateY(-2px);
+}
+
+.atlas-promise-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.atlas-promise-card__num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--brass-600);
+  line-height: 1;
+}
+
+.atlas-promise-card__badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sapphire-900);
+  background: rgba(194, 155, 87, 0.14);
+  border: 1px solid rgba(159, 123, 60, 0.26);
+  padding: 0.2rem 0.48rem;
+  white-space: nowrap;
+}
+
+.atlas-promise-card__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sapphire-900);
+}
+
+.atlas-promise-card__desc {
+  font-size: 0.78rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+/* Warm brass pulse ring on Sri Lanka pins linked to the active Promise Pillar */
+.atlas-pin.is-promise-lit::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass-600);
+  background: rgba(194, 155, 87, 0.2);
+  pointer-events: none;
+  animation: promisePinPulse 1.8s ease-out infinite;
+}
+
+@keyframes promisePinPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* ---------- Layer 6: Act 5 World Map Guest Voices & Verified Reviews ---------- */
+.atlas-world-reviews {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.atlas-stage.is-reviews-act .atlas-world-reviews {
+  pointer-events: auto;
+}
+
+.atlas-rev-arc {
+  fill: none;
+  stroke: rgba(159, 123, 60, 0.62);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+  transition: stroke 0.24s ease, stroke-width 0.24s ease, opacity 0.24s ease;
+}
+
+.atlas-world-reviews.has-active .atlas-rev-arc:not(.is-active) {
+  opacity: 0.24;
+}
+
+.atlas-rev-arc.is-active {
+  stroke: var(--brass-600);
+  stroke-width: 2.4;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+
+.atlas-rev-origin {
+  cursor: pointer;
+  transition: opacity 0.24s ease;
+}
+
+.atlas-world-reviews.has-active .atlas-rev-origin:not(.is-active) {
+  opacity: 0.42;
+}
+
+.atlas-rev-origin__halo {
+  fill: rgba(194, 155, 87, 0.22);
+  stroke: rgba(159, 123, 60, 0.45);
+  stroke-width: 0.9;
+}
+
+.atlas-rev-origin__dot {
+  fill: var(--brass-600);
+  stroke: #fdfbf7;
+  stroke-width: 1.2;
+}
+
+.atlas-rev-origin__pill {
+  fill: rgba(253, 251, 247, 0.94);
+  stroke: rgba(14, 42, 71, 0.28);
+  stroke-width: 0.85;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.atlas-rev-origin__text {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--sapphire-900);
+  pointer-events: none;
+}
+
+.atlas-rev-origin.is-active .atlas-rev-origin__pill {
+  fill: var(--sapphire-900);
+  stroke: var(--brass-500);
+}
+
+.atlas-rev-origin.is-active .atlas-rev-origin__text {
+  fill: #fdfbf7;
+}
+
+.atlas-reviews-overlay {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem clamp(1.25rem, 3.4vw, 3.25rem) 1.35rem;
+  will-change: opacity;
+}
+
+.atlas-stage.is-reviews-act .atlas-reviews-head,
+.atlas-stage.is-reviews-act .atlas-reviews-dock {
+  pointer-events: auto;
+}
+
+.atlas-reviews-head__sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.atlas-reviews-dock {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.atlas-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.atlas-rev-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.05rem 1.15rem;
+  background: rgba(253, 251, 247, 0.93);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(14, 42, 71, 0.14);
+  box-shadow: 0 14px 30px -20px rgba(7, 24, 41, 0.34);
+  cursor: pointer;
+  transition: border-color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.atlas-rev-card.is-page-hidden {
+  display: none;
+}
+
+.atlas-rev-card:hover,
+.atlas-rev-card:focus-visible,
+.atlas-rev-card.is-active {
+  border-color: var(--brass-600);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -18px rgba(7, 24, 41, 0.42);
+}
+
+.atlas-rev-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.atlas-rev-card__date {
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.atlas-rev-card__text {
+  font-size: 0.78rem;
+  line-height: 1.56;
+  color: var(--sapphire-900);
+  flex: 1;
+}
+
+.atlas-rev-card__author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.atlas-rev-card__author strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sapphire-900);
+}
+
+.atlas-rev-card__author span {
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+}
+
+.atlas-reviews-pager {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(253, 251, 247, 0.94);
+  border: 1px solid rgba(14, 42, 71, 0.16);
+  box-shadow: 0 8px 20px -14px rgba(7, 24, 41, 0.34);
+}
+
+.atlas-rev-pager__btn {
+  border: 0;
+  background: transparent;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sapphire-900);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.atlas-rev-pager__btn:hover {
+  background: rgba(194, 155, 87, 0.14);
+  color: var(--brass-600);
+}
+
+.atlas-rev-pager__status {
+  padding: 0.42rem 0.72rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  border-left: 1px solid rgba(14, 42, 71, 0.1);
+  border-right: 1px solid rgba(14, 42, 71, 0.1);
+}
+
+/* ---------- Full 6-Act Interactive Mobile Experience (<= 900px) ---------- */
+@keyframes atlasMarqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes atlasMarqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  /* Keep sticky 6-Act 100dvh choreography identical to desktop */
+  .opening-track {
+    height: 600vh;
+  }
+
+  .opening-stage {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Act 0: Compact mobile cinema hero */
+  .hero-cinema__overlay {
+    padding-bottom: 1.35rem;
+    gap: 1rem;
+  }
+
+  .hero-cinema__main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .hero-cinema__title {
+    font-size: clamp(1.9rem, 8.2vw, 2.6rem);
+  }
+
+  .hero-cinema__subtitle {
+    font-size: 0.84rem;
+  }
+
+  .hero-cinema__bar {
+    gap: 0.65rem;
+  }
+
+  .hero-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Act 1: World map intro */
+  .atlas-intro {
+    top: calc(var(--header-h) + 0.95rem);
+    width: 92vw;
+    gap: 0.45rem;
+  }
+
+  .atlas-intro__title {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+
+  /* Act 2: Clean square Unified Bottom Route Sheet + spacious centered Sri Lanka map */
+  .atlas-wave-img {
+    opacity: 0.14;
+  }
+
+  .atlas-island-wrap {
+    height: min(50dvh, 415px);
+    max-width: 86vw;
+  }
+
+  .atlas-map-cue {
+    display: block;
+    text-align: center;
+    font-size: 0.54rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: -0.35rem;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .atlas-stage.is-gallery-act .atlas-map-cue,
+  .atlas-stage.is-promise-act .atlas-map-cue,
+  .atlas-stage.is-reviews-act .atlas-map-cue {
+    opacity: 0;
+  }
+
+  .atlas-ui {
+    padding: 0.7rem 0.85rem 0.85rem;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .atlas-sidebar {
+    width: 100%;
+    max-height: none;
+    gap: 0;
+    overflow: visible;
+  }
+
+  .atlas-sidebar__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .atlas-sidebar__title {
+    order: 1;
+    font-size: 1.24rem;
+    line-height: 1.08;
+  }
+
+  #atlasBackWorld {
+    order: 2;
+    padding: 0.36rem 0.6rem;
+    background: #fdfbf7;
+    border: 1px solid rgba(14, 42, 71, 0.2);
+    border-radius: 0;
+    font-size: 0.56rem;
+    flex-shrink: 0;
+  }
+
+  .atlas-sidebar__eyebrow,
+  .atlas-pkg-list,
+  .atlas-sidebar__foot {
+    display: none;
+  }
+
+  .atlas-right-col {
+    width: 100%;
+    max-height: none;
+  }
+
+  .atlas-dossier {
+    max-height: none;
+    background: #fdfbf7;
+    border: 1px solid rgba(14, 42, 71, 0.2);
+    border-radius: 0;
+    box-shadow: 0 16px 36px -18px rgba(7, 24, 41, 0.36);
+    overflow: hidden;
+  }
+
+  .atlas-dossier__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid rgba(14, 42, 71, 0.14);
+    background: #f7f3ec;
+  }
+
+  .atlas-dossier__tab {
+    padding: 0.46rem 0.25rem;
+    border: 0;
+    border-right: 1px solid rgba(14, 42, 71, 0.1);
+    border-radius: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .atlas-dossier__tab:last-child {
+    border-right: 0;
+  }
+
+  .atlas-dossier__tab.is-active {
+    background: var(--sapphire-900);
+    color: #fdfbf7;
+    box-shadow: inset 0 2px 0 var(--brass-500);
+  }
+
+  .atlas-dossier__tab-days {
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--brass-600);
+  }
+
+  .atlas-dossier__tab.is-active .atlas-dossier__tab-days {
+    color: var(--brass-500);
+  }
+
+  .atlas-dossier__tab-name {
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--sapphire-900);
+  }
+
+  .atlas-dossier__tab.is-active .atlas-dossier__tab-name {
+    color: #fdfbf7;
+  }
+
+  .atlas-dossier__media,
+  .atlas-dossier__summary,
+  .atlas-dossier__label,
+  .atlas-stops-list,
+  .atlas-dossier__perks,
+  .atlas-dossier__foot-top {
+    display: none;
+  }
+
+  .atlas-dossier__body {
+    padding: 0.65rem 0.85rem 0.5rem;
+    gap: 0;
+  }
+
+  .atlas-dossier__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.12rem 0.75rem;
+  }
+
+  .atlas-dossier__title {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.08rem;
+    line-height: 1.12;
+  }
+
+  .atlas-dossier__mobile-meta {
+    display: block;
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.62rem;
+    color: var(--ink-muted);
+  }
+
+  .atlas-dossier__mobile-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    line-height: 1.05;
+  }
+
+  .atlas-dossier__mobile-price strong {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 500;
+    color: var(--sapphire-900);
+  }
+
+  .atlas-dossier__mobile-price small {
+    font-size: 0.56rem;
+    color: var(--ink-muted);
+  }
+
+  .atlas-dossier__foot {
+    padding: 0 0.85rem 0.72rem;
+    border-top: 0;
+    background: transparent;
+  }
+
+  .atlas-dossier__btns {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 0.55rem;
+  }
+
+  .atlas-dossier__btns .btn {
+    border-radius: 0;
+    justify-content: center;
+  }
+
+  .atlas-pin__label {
+    font-size: 0.5rem;
+  }
+
+  /* Live 3D Blueprint city view on tap (top 58% orbitable canvas + bottom 40% plate) */
+  .atlas-3d-canvas-wrap {
+    inset: 0 0 42dvh 0;
+    touch-action: none;
+  }
+
+  .atlas-3d-back {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .atlas-3d-dock {
+    left: 0.75rem;
+    bottom: calc(42dvh + 0.55rem);
+  }
+
+  .atlas-hud-callout {
+    display: none;
+  }
+
+  .atlas-detail-card.bp-card {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    top: auto;
+    width: auto;
+    max-height: 39dvh;
+    overflow-y: auto;
+    z-index: 95;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  .atlas-detail-card.bp-card .bp-card__top,
+  .atlas-detail-card.bp-card .bp-card__body,
+  .atlas-detail-card.bp-card .bp-card__foot {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  .atlas-detail-card.bp-card .bp-card__body {
+    padding-top: 0.55rem;
+    padding-bottom: 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .atlas-stage.is-detail-open .atlas-detail-card.bp-card {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Act 3: Horizontal counter-scrolling heritage ribbons framing the live map (2D White & 3D Blueprint) */
+  .atlas-gal-overlay {
+    padding: 0.6rem 0 0.75rem;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+
+  .atlas-gal-bar {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    align-self: center;
+    margin-top: 0.1rem;
+    order: 0;
+  }
+
+  .atlas-gal-bar__back,
+  .atlas-gal-bar__all,
+  .atlas-gal-bar__btn {
+    padding: 0.42rem 0.62rem;
+    font-size: 0.56rem;
+  }
+
+  .atlas-gal-col {
+    width: 100%;
+    height: 108px;
+    overflow: hidden;
+    flex-shrink: 0;
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+
+  .atlas-gal-col--left {
+    order: 1;
+    margin-bottom: auto;
+    margin-top: 0.5rem;
+  }
+
+  .atlas-gal-col--right {
+    order: 2;
+    margin-top: auto;
+  }
+
+  .atlas-gal-track {
+    flex-direction: row;
+    height: 100%;
+    width: max-content;
+    gap: 0;
+  }
+
+  .atlas-gal-col--left .atlas-gal-track {
+    animation: atlasMarqueeLeft 34s linear infinite;
+  }
+
+  .atlas-gal-col--right .atlas-gal-track {
+    animation: atlasMarqueeRight 34s linear infinite;
+  }
+
+  .atlas-gal-card {
+    width: 158px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .atlas-gal-card__photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .atlas-gal-card__meta {
+    padding: 0.9rem 0.55rem 0.4rem;
+  }
+
+  .atlas-gal-card__title {
+    font-size: 0.85rem;
+  }
+
+  .atlas-gal-card__motif {
+    display: none;
+  }
+
+  .atlas-gal-sep {
+    width: 20px;
+    height: 100%;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid rgba(14, 42, 71, 0.16);
+    border-bottom: 1px solid rgba(14, 42, 71, 0.16);
+  }
+
+  .atlas-gal-sep__pattern {
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+  }
+
+  .atlas-stage.is-gallery-act.is-3d-gallery .atlas-3d-canvas-wrap {
+    inset: 150px 0 135px 0;
+  }
+
+  .atlas-stage.is-gallery-act.is-3d-gallery .atlas-3d-dock {
+    bottom: 126px;
+  }
+
+  .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-col--left .atlas-gal-card,
+  .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-col--right .atlas-gal-card,
+  .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-col--left .atlas-gal-sep,
+  .atlas-stage.is-gallery-act.is-3d-gallery .atlas-gal-col--right .atlas-gal-sep {
+    transform: none;
+  }
+
+  /* Act 4: Saphaya Sapphire Gem Hub & 4 Promise Pillar tabs below centered map */
+  .atlas-liyawal {
+    width: 38vw;
+    max-width: 175px;
+    opacity: 0.62;
+  }
+
+  .atlas-promise-overlay {
+    padding: 0.75rem 0.9rem 0.9rem;
+    justify-content: flex-start;
+  }
+
+  .atlas-promise-callout {
+    display: none;
+  }
+
+  .atlas-promise-head {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .atlas-promise-head__title,
+  .atlas-reviews-head__title {
+    font-size: 1.28rem;
+  }
+
+  .atlas-promise-head__nav .atlas-gal-bar__back,
+  .atlas-promise-head__nav .atlas-gal-bar__all,
+  .atlas-reviews-head__nav .atlas-gal-bar__back,
+  .atlas-reviews-head__nav .atlas-gal-bar__all {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.54rem;
+  }
+
+  .atlas-promise-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+    margin-top: auto;
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .atlas-stage.is-promise-act .atlas-promise-tabs {
+    pointer-events: auto;
+  }
+
+  .atlas-promise-tab {
+    padding: 0.42rem 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--sapphire-900);
+    background: rgba(253, 251, 247, 0.92);
+    border: 1px solid rgba(14, 42, 71, 0.18);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .atlas-promise-tab.is-active {
+    background: var(--sapphire-900);
+    color: #fdfbf7;
+    border-color: var(--sapphire-900);
+  }
+
+  .atlas-promise-grid {
+    flex: none;
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .atlas-promise-col {
+    width: 100%;
+    display: contents;
+  }
+
+  .atlas-promise-card:not(.is-active) {
+    display: none;
+  }
+
+  .atlas-promise-card.is-active {
+    padding: 0.8rem 0.95rem;
+    gap: 0.3rem;
+    transform: none;
+  }
+
+  .atlas-promise-card__head {
+    flex-wrap: wrap;
+  }
+
+  .atlas-promise-card__desc {
+    font-size: 0.74rem;
+    line-height: 1.48;
+  }
+
+  .atlas-gem-node__label {
+    font-size: 10.5px;
+  }
+
+  /* Act 5: World Map Guest Voices with single-card bottom dock */
+  .atlas-reviews-overlay {
+    padding: 0.75rem 0.9rem 0.9rem;
+  }
+
+  .atlas-reviews-head {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .atlas-reviews-head__sub {
+    font-size: 0.68rem;
+  }
+
+  .atlas-reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .atlas-rev-card {
+    padding: 0.85rem 0.95rem;
+    gap: 0.5rem;
+  }
+
+  .atlas-rev-card__text {
+    font-size: 0.76rem;
+    line-height: 1.48;
+  }
 }
 
 /* ---------- Quick Trip Finder Bar ---------- */
@@ -4980,7 +6352,11 @@ p {
   }
 
   .whatsapp-fab {
-    padding: 0.9rem;
+    right: 0.85rem;
+    bottom: 11.75rem;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border-radius: 50%;
   }
 
