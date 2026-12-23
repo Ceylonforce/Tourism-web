@@ -105,7 +105,16 @@ export function renderHome(root) {
             ${slides
               .map(
                 (sl, idx) =>
-                  `<img class="hero-cinema__img ${idx === 0 ? 'is-active' : ''}" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />`
+                  idx === 0
+                    ? `<div class="hero-cinema__slide sigiriya-hero is-active" aria-label="Sigiriya Lion Rock">
+                        <img class="sigiriya-hero__backdrop" src="images/destinations/sigiriya-panorama-enhanced.jpg" alt="Sigiriya Lion Rock rising above the central jungle" />
+                        <span class="sigiriya-hero__text" aria-hidden="true">SIGIRIYA</span>
+                        <img class="sigiriya-hero__rock" src="images/destinations/sigiriya-rock-cutout.png" alt="" aria-hidden="true" />
+                      </div>`
+                    : `<div class="hero-cinema__slide destination-hero" aria-label="${escapeHtml(sl.title || sl.region)}">
+                        <img class="destination-hero__backdrop" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />
+                        <span class="destination-hero__text" aria-hidden="true">${escapeHtml(sl.shortName || sl.region || sl.title)}</span>
+                      </div>`
               )
               .join('')}
           </div>
@@ -173,7 +182,7 @@ export function renderHome(root) {
   // Full-bleed curved cinema hero + dynamic editorial spotlight logic
   let activeSlide = 0;
   const nSlides = slides.length;
-  const stageImgs = root.querySelectorAll('.hero-cinema__img');
+  const stageImgs = root.querySelectorAll('.hero-cinema__slide');
   const pillBtns = root.querySelectorAll('[data-hero-thumb]');
   const badgeEl = document.getElementById('heroBadge');
   const counterEl = document.getElementById('heroCounter');
@@ -185,6 +194,7 @@ export function renderHome(root) {
   function setHeroSlide(i) {
     activeSlide = ((i % nSlides) + nSlides) % nSlides;
     const cur = slides[activeSlide];
+    heroWrapEl?.classList.toggle('is-sigiriya', activeSlide === 0);
     stageImgs.forEach((el, idx) => el.classList.toggle('is-active', idx === activeSlide));
     pillBtns.forEach((btn, idx) => {
       const active = idx === activeSlide;
@@ -215,6 +225,25 @@ export function renderHome(root) {
   if (heroWrapEl) {
     heroWrapEl.addEventListener('mouseenter', stopHeroTimer);
     heroWrapEl.addEventListener('mouseleave', startHeroTimer);
+    heroWrapEl.classList.toggle('is-sigiriya', activeSlide === 0);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let parallaxFrame = 0;
+    const updateSigiriyaParallax = () => {
+      parallaxFrame = 0;
+      if (reducedMotion.matches || activeSlide !== 0) return;
+      const rect = heroWrapEl.getBoundingClientRect();
+      const progress = Math.max(-1, Math.min(1, (-rect.top + window.innerHeight * 0.5) / window.innerHeight));
+      heroWrapEl.style.setProperty('--sigiriya-text-y', `${(progress * 18).toFixed(2)}px`);
+      heroWrapEl.style.setProperty('--sigiriya-rock-y', `${(progress * -10).toFixed(2)}px`);
+      heroWrapEl.style.setProperty('--sigiriya-backdrop-y', `${(progress * 7).toFixed(2)}px`);
+    };
+    const requestSigiriyaParallax = () => {
+      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateSigiriyaParallax);
+    };
+    window.addEventListener('scroll', requestSigiriyaParallax, { passive: true });
+    window.addEventListener('resize', requestSigiriyaParallax);
+    requestSigiriyaParallax();
   }
   startHeroTimer();
 
