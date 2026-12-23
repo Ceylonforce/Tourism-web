@@ -145,11 +145,6 @@ export function renderHome(root) {
                   )
                   .join('')}
               </div>
-              <div class="hero-cinema__controls">
-                <span class="hero-cinema__counter" id="heroCounter">01 / ${String(slides.length).padStart(2, '0')}</span>
-                <button type="button" class="hero-deck__nav" id="heroPrev" aria-label="Previous destination">${icon('chevron-left', 18)}</button>
-                <button type="button" class="hero-deck__nav" id="heroNext" aria-label="Next destination">${icon('chevron-right', 18)}</button>
-              </div>
             </div>
           </div>
         </div>
