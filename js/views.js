@@ -195,6 +195,11 @@ export function renderHome(root) {
       const active = idx === activeSlide;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) {
+        btn.classList.remove('is-active');
+        void btn.offsetWidth;
+        btn.classList.add('is-active');
+      }
     });
     if (badgeEl) badgeEl.textContent = cur.region || cur.badge || '';
     if (counterEl) counterEl.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(nSlides).padStart(2, '0')}`;
@@ -211,6 +216,7 @@ export function renderHome(root) {
   pillBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       setHeroSlide(Number(btn.dataset.heroThumb));
+      startHeroTimer();
     });
   });
 
