@@ -139,6 +139,7 @@ export function renderHome(root) {
                   .map(
                     (sl, idx) => `
                     <button type="button" class="hero-pill ${idx === 0 ? 'is-active' : ''}" data-hero-thumb="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="Show ${escapeHtml(sl.title)}">
+                      <span class="hero-pill__name">${escapeHtml(sl.shortName || sl.region)}</span>
                       <span class="hero-pill__progress"></span>
                     </button>
                   `

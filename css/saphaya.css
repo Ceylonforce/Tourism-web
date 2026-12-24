@@ -741,7 +741,7 @@ p {
   position: relative;
   flex: 1 1 0;
   width: auto;
-  height: 34px;
+  height: 48px;
   display: inline-flex;
   align-items: flex-end;
   padding: 0 0 0.55rem;
@@ -749,13 +749,31 @@ p {
   border-radius: 0;
   background: transparent;
   backdrop-filter: none;
-  color: transparent;
+  color: rgba(253, 251, 247, 0.56);
   overflow: hidden;
-  text-indent: -9999px;
 }
 
 .hero-pill:hover {
-  color: transparent;
+  color: rgba(253, 251, 247, 0.82);
+}
+
+.hero-pill__name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-shadow: 0 1px 8px rgba(7, 24, 41, 0.45);
+  transition: color 0.2s ease;
 }
 
 .hero-pill::before,
@@ -780,7 +798,7 @@ p {
 
 .hero-pill.is-active {
   background: transparent;
-  color: transparent;
+  color: #C29B57;
 }
 
 .hero-pill.is-active .hero-pill__progress {
@@ -6440,8 +6458,13 @@ p {
   }
 
   .hero-pill {
-    height: 28px;
+    height: 42px;
     padding: 0 0 0.45rem;
+  }
+
+  .hero-pill__name {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
   }
 
   .hero-deck__nav {
