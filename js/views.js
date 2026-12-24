@@ -16,7 +16,7 @@ let atlasCleanup = null;
 
 function stopHeroTimer() {
   if (heroTimer) {
-    clearInterval(heroTimer);
+    clearTimeout(heroTimer);
     heroTimer = null;
   }
 }
@@ -139,7 +139,7 @@ export function renderHome(root) {
                   .map(
                     (sl, idx) => `
                     <button type="button" class="hero-pill ${idx === 0 ? 'is-active' : ''}" data-hero-thumb="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="Show ${escapeHtml(sl.title)}">
-                      <span>${escapeHtml(sl.shortName || sl.region)}</span>
+                      <span class="hero-pill__progress"></span>
                     </button>
                   `
                   )
@@ -210,7 +210,8 @@ export function renderHome(root) {
 
   function startHeroTimer() {
     stopHeroTimer();
-    heroTimer = setInterval(() => setHeroSlide(activeSlide + 1), 7000);
+    // The active progress bar's animation-end event advances the hero.
+    heroTimer = null;
   }
 
   pillBtns.forEach((btn) => {
@@ -218,14 +219,19 @@ export function renderHome(root) {
       setHeroSlide(Number(btn.dataset.heroThumb));
       startHeroTimer();
     });
+
+    btn.querySelector('.hero-pill__progress')?.addEventListener('animationend', () => {
+      if (btn.classList.contains('is-active')) {
+        setHeroSlide(activeSlide + 1);
+        startHeroTimer();
+      }
+    });
   });
 
   document.getElementById('heroPrev')?.addEventListener('click', () => setHeroSlide(activeSlide - 1));
   document.getElementById('heroNext')?.addEventListener('click', () => setHeroSlide(activeSlide + 1));
 
   if (heroWrapEl) {
-    heroWrapEl.addEventListener('mouseenter', stopHeroTimer);
-    heroWrapEl.addEventListener('mouseleave', startHeroTimer);
     heroWrapEl.classList.toggle('is-sigiriya', activeSlide === 0);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

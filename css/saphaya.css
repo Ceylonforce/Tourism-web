@@ -759,7 +759,7 @@ p {
 }
 
 .hero-pill::before,
-.hero-pill::after {
+.hero-pill__progress {
   content: "";
   position: absolute;
   left: 0;
@@ -773,7 +773,7 @@ p {
   background: rgba(253, 251, 247, 0.28);
 }
 
-.hero-pill::after {
+.hero-pill__progress {
   width: 0;
   background: #C29B57;
 }
@@ -783,7 +783,7 @@ p {
   color: transparent;
 }
 
-.hero-pill.is-active::after {
+.hero-pill.is-active .hero-pill__progress {
   width: 100%;
   animation: hero-loading-bar 7s linear forwards;
 }
