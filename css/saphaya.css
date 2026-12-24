@@ -624,6 +624,47 @@ p {
   white-space: nowrap;
 }
 
+.destination-hero.is-active .destination-hero__text {
+  animation: destination-name-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sigiriya-hero.is-active .sigiriya-hero__text {
+  animation: sigiriya-name-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes destination-name-in {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate(-50%, calc(-50% + 34px)) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes sigiriya-name-in {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(-50%, calc(-50% + var(--sigiriya-text-y, 0px) + 34px), 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(-50%, calc(-50% + var(--sigiriya-text-y, 0px)), 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-hero.is-active .destination-hero__text,
+  .sigiriya-hero.is-active .sigiriya-hero__text {
+    animation: none;
+  }
+}
+
 .sigiriya-hero {
   opacity: 0;
   overflow: hidden;
