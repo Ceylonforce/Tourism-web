@@ -107,9 +107,7 @@ export function renderHome(root) {
                 (sl, idx) =>
                   idx === 0
                     ? `<div class="hero-cinema__slide sigiriya-hero is-active" aria-label="Sigiriya Lion Rock">
-                        <img class="sigiriya-hero__backdrop" src="images/destinations/sigiriya-panorama-enhanced.jpg" alt="Sigiriya Lion Rock rising above the central jungle" />
-                        <span class="sigiriya-hero__text" aria-hidden="true">SIGIRIYA</span>
-                        <img class="sigiriya-hero__rock" src="images/destinations/sigiriya-rock-cutout.png" alt="" aria-hidden="true" />
+                        <img class="sigiriya-hero__backdrop" src="images/destinations/sander-traa-sigiriya-v2.jpg" alt="Sigiriya Lion Rock rising above the central jungle" fetchpriority="high" decoding="async" />
                       </div>`
                     : `<div class="hero-cinema__slide destination-hero" aria-label="${escapeHtml(sl.title || sl.region)}">
                         <img class="destination-hero__backdrop" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />

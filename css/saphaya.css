@@ -628,10 +628,6 @@ p {
   animation: destination-name-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.sigiriya-hero.is-active .sigiriya-hero__text {
-  animation: sigiriya-name-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 @keyframes destination-name-in {
   0% {
     opacity: 0;
@@ -645,22 +641,8 @@ p {
   }
 }
 
-@keyframes sigiriya-name-in {
-  0% {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translate3d(-50%, calc(-50% + var(--sigiriya-text-y, 0px) + 34px), 0) scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(-50%, calc(-50% + var(--sigiriya-text-y, 0px)), 0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .destination-hero.is-active .destination-hero__text,
-  .sigiriya-hero.is-active .sigiriya-hero__text {
+  .destination-hero.is-active .destination-hero__text {
     animation: none;
   }
 }
@@ -700,27 +682,6 @@ p {
   object-position: 50% 48%;
   filter: saturate(1.06) contrast(1.08) brightness(1.02);
   transform-origin: 50% 58%;
-}
-
-.sigiriya-hero__text {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 49%;
-  transform: translate3d(-50%, calc(-50% + var(--sigiriya-text-y, 0)), 0);
-  width: 100%;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: clamp(5.5rem, 13vw, 12.5rem);
-  line-height: 0.82;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(247, 243, 236, 0.92);
-  text-shadow:
-    0 2px 18px rgba(7, 24, 41, 0.16),
-    0 0 1px rgba(7, 24, 41, 0.28);
-  will-change: transform;
-  white-space: nowrap;
 }
 
 .hero-cinema__heading {
@@ -6453,12 +6414,6 @@ p {
   .container--narrow,
   .site-header__inner {
     width: calc(100% - 1.75rem);
-  }
-
-  .sigiriya-hero__text {
-    top: 44%;
-    font-size: clamp(3.25rem, 18vw, 5.5rem);
-    letter-spacing: 0.055em;
   }
 
   .destination-hero__text {

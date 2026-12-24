@@ -33,7 +33,7 @@ export const DEFAULT_DATA = {
         'Rising 200 metres above the central jungle canopy, this 5th-century royal sky fortress preserves celestial frescoes, ancient terraced water gardens, and sweeping sunrise panoramas.',
       bestSeason: 'Jan – Apr & Jul – Sep',
       highlight: '5th-Century Sky Citadel',
-      image: 'images/destinations/sigiriya-panorama.jpg',
+      image: 'images/destinations/sander-traa-sigiriya-v2.jpg',
       thumb: 'images/destinations/sigiriya.jpg',
       tourSlug: '7-day-classic-ceylon'
     },
