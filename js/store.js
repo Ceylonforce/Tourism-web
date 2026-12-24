@@ -41,7 +41,9 @@ class SaphayaStoreClass {
       ...parsed,
       settings: { ...base.settings, ...(parsed.settings || {}) },
       heroSlides: Array.isArray(parsed.heroSlides) && parsed.heroSlides.length >= 5 && parsed.heroSlides[0]?.description
-        ? parsed.heroSlides
+        ? parsed.heroSlides.map(slide => slide.id === 'mirissa'
+          ? { ...slide, image: base.heroSlides.find(defaultSlide => defaultSlide.id === 'mirissa').image }
+          : slide)
         : base.heroSlides,
       tours: Array.isArray(parsed.tours) ? parsed.tours : base.tours,
       transfers: Array.isArray(parsed.transfers) ? parsed.transfers : base.transfers,

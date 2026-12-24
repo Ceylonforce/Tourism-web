@@ -47,7 +47,7 @@ export const DEFAULT_DATA = {
         'Where palm-fringed turquoise bays meet 17th-century Dutch ramparts. Set out at dawn for blue whales off Mirissa, then wander lantern-lit cobblestone lanes inside UNESCO-listed Galle Fort.',
       bestSeason: 'Nov – Apr',
       highlight: 'Whale Sanctuary & Dutch Fort',
-      image: 'images/destinations/down-south-panorama.jpg',
+      image: 'images/destinations/mirissa-coast.jpg',
       thumb: 'images/destinations/mirissa.jpg',
       tourSlug: '12-day-grand-sri-lanka'
     },
