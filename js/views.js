@@ -111,7 +111,7 @@ export function renderHome(root) {
                       </div>`
                     : `<div class="hero-cinema__slide destination-hero" aria-label="${escapeHtml(sl.title || sl.region)}">
                         <img class="destination-hero__backdrop" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />
-                        <span class="destination-hero__text" aria-hidden="true">${escapeHtml(sl.shortName || sl.region || sl.title)}</span>
+                        ${idx === 1 ? '' : `<span class="destination-hero__text" aria-hidden="true">${escapeHtml(sl.shortName || sl.region || sl.title)}</span>`}
                       </div>`
               )
               .join('')}
