@@ -44,7 +44,6 @@ function renderShell(routeName) {
     (headerSolidOverride !== null ? headerSolidOverride : window.scrollY > 40);
 
   header.classList.toggle('is-solid', shouldSolid);
-  header.classList.toggle('is-home', routeName === 'home');
   const logoVariant = header.classList.contains('is-solid') ? 'dark' : 'light';
 
   header.innerHTML = `
