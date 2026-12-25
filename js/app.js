@@ -33,6 +33,37 @@ function getRoute() {
 }
 
 let headerSolidOverride = null;
+let pendingAmbientStart = null;
+
+function syncHomeAmbient(routeName) {
+  const audio = document.getElementById('homeAmbientAudio');
+  if (!audio) return;
+
+  if (pendingAmbientStart) {
+    window.removeEventListener('pointerdown', pendingAmbientStart);
+    window.removeEventListener('keydown', pendingAmbientStart);
+    pendingAmbientStart = null;
+  }
+
+  if (routeName !== 'home') {
+    audio.pause();
+    audio.currentTime = 0;
+    return;
+  }
+
+  const start = () => {
+    audio.play().catch(() => {});
+  };
+  start();
+  pendingAmbientStart = () => {
+    start();
+    window.removeEventListener('pointerdown', pendingAmbientStart);
+    window.removeEventListener('keydown', pendingAmbientStart);
+    pendingAmbientStart = null;
+  };
+  window.addEventListener('pointerdown', pendingAmbientStart, { once: true });
+  window.addEventListener('keydown', pendingAmbientStart, { once: true });
+}
 
 function renderShell(routeName) {
   const s = SaphayaStore.getSettings();
@@ -175,6 +206,7 @@ function syncHeaderScroll() {
 
 function navigate() {
   const { name, param } = getRoute();
+  syncHomeAmbient(name);
   const app = document.getElementById('app');
   headerSolidOverride = null;
   closeModal();
