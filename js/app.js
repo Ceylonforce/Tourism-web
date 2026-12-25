@@ -130,7 +130,19 @@ function renderShell(routeName) {
     ambientMuted = !ambientMuted;
     localStorage.setItem('saphaya_ambient_muted', String(ambientMuted));
     const audio = document.getElementById('homeAmbientAudio');
-    if (audio) audio.muted = ambientMuted;
+    if (audio) {
+      audio.muted = ambientMuted;
+      if (!ambientMuted && getRoute().name !== 'admin') {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.volume = 1;
+        clearTimeout(ambientFadeTimer);
+        clearInterval(ambientFadeInterval);
+        ambientFadeTimer = null;
+        ambientFadeInterval = null;
+        syncHomeAmbient(getRoute().name);
+      }
+    }
     const button = document.getElementById('hdrSoundBtn');
     const label = ambientMuted ? 'Unmute sound' : 'Mute sound';
     button.setAttribute('aria-label', label);
