@@ -75,7 +75,7 @@ export const DEFAULT_DATA = {
         'Bordering sunlit coastal lagoons and dry-zone forest, Yala shelters one of the world’s highest densities of wild Sri Lankan leopards alongside elephant herds, sloth bears, and vibrant birdlife.',
       bestSeason: 'Feb – Jul',
       highlight: 'Private 4×4 Leopard Safaris',
-      image: 'images/gallery/leopard.jpg',
+      image: 'images/destinations/yala-hero.jpg',
       thumb: 'images/destinations/yala.jpg',
       tourSlug: '10-day-essential-island'
     },
