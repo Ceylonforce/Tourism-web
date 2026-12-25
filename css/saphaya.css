@@ -675,6 +675,22 @@ p {
   filter: saturate(1.08) contrast(1.06) brightness(1.03);
 }
 
+.sigiriya-hero.is-active .sigiriya-hero__backdrop {
+  animation: sigiriya-image-in 6.5s ease-out both;
+}
+
+@keyframes sigiriya-image-in {
+  from { transform: translate3d(-50%, var(--sigiriya-backdrop-y, 0), 0) scale(1.055); }
+  to { transform: translate3d(-50%, var(--sigiriya-backdrop-y, 0), 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sigiriya-hero.is-active .sigiriya-hero__backdrop {
+    animation: none;
+    transform: translate3d(-50%, var(--sigiriya-backdrop-y, 0), 0) scale(1);
+  }
+}
+
 .sigiriya-hero__rock {
   z-index: 3;
   transform: translate3d(-50%, var(--sigiriya-rock-y, 0), 0) scale(1.055);

@@ -61,7 +61,7 @@ export const DEFAULT_DATA = {
         'Cradled among emerald tea estates and cloud-forest peaks, Ella pairs scenic hikes along Little Adam’s Peak with Sri Lanka’s celebrated blue-train crossing over the colonial Nine Arch viaduct.',
       bestSeason: 'Year-Round (Best Jan – May)',
       highlight: 'Iconic Highland Rail',
-      image: 'images/destinations/ella-panorama.jpg',
+      image: 'images/destinations/ella-train-hero.jpg',
       thumb: 'images/destinations/ella-nine-arch-train.png',
       tourSlug: '5-day-highlands-safari'
     },
