@@ -33,7 +33,7 @@ export const DEFAULT_DATA = {
         'Rising 200 metres above the central jungle canopy, this 5th-century royal sky fortress preserves celestial frescoes, ancient terraced water gardens, and sweeping sunrise panoramas.',
       bestSeason: 'Jan – Apr & Jul – Sep',
       highlight: '5th-Century Sky Citadel',
-      image: 'images/destinations/sander-traa-sigiriya-v2.jpg',
+      image: 'images/destinations/sigiriya-hero.jpg',
       thumb: 'images/destinations/sigiriya.jpg',
       tourSlug: '7-day-classic-ceylon'
     },
@@ -89,7 +89,7 @@ export const DEFAULT_DATA = {
         'Set around a tranquil misty lake in the central hills, Sri Lanka’s cultural capital guards the revered Temple of the Sacred Tooth Relic, century-old botanical gardens, and living ceremonial dance.',
       bestSeason: 'Dec – Apr & Aug Perahera',
       highlight: 'Temple of the Sacred Tooth',
-      image: 'images/destinations/kandy-panorama.jpg',
+      image: 'images/destinations/kandy-hero.jpg',
       thumb: 'images/destinations/kandy.jpg',
       tourSlug: '15-day-ultimate-explorer'
     }
