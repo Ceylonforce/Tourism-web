@@ -184,6 +184,13 @@ export function renderHome(root) {
   const routeLinkEl = document.getElementById('heroRouteLink');
   const heroWrapEl = document.getElementById('heroWrap');
 
+  function replayHeroCopy(el) {
+    if (!el) return;
+    el.classList.remove('hero-copy-enter');
+    void el.offsetWidth;
+    el.classList.add('hero-copy-enter');
+  }
+
   function setHeroSlide(i) {
     activeSlide = ((i % nSlides) + nSlides) % nSlides;
     const cur = slides[activeSlide];
@@ -204,6 +211,7 @@ export function renderHome(root) {
     if (titleEl) titleEl.textContent = cur.title || cur.region;
     if (subtitleEl) subtitleEl.textContent = cur.highlight || '';
     if (routeLinkEl) routeLinkEl.href = `#tour/${cur.tourSlug || '7-day-classic-ceylon'}`;
+    [badgeEl, titleEl, subtitleEl, routeLinkEl].forEach(replayHeroCopy);
   }
 
   function startHeroTimer() {
