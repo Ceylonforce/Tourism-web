@@ -34,10 +34,14 @@ function getRoute() {
 
 let headerSolidOverride = null;
 let pendingAmbientStart = null;
+let ambientMuted = localStorage.getItem('saphaya_ambient_muted') === 'true';
+let ambientFadeTimer = null;
+let ambientFadeInterval = null;
 
 function syncHomeAmbient(routeName) {
   const audio = document.getElementById('homeAmbientAudio');
   if (!audio) return;
+  audio.muted = ambientMuted;
 
   if (pendingAmbientStart) {
     window.removeEventListener('pointerdown', pendingAmbientStart);
@@ -48,11 +52,35 @@ function syncHomeAmbient(routeName) {
   if (routeName === 'admin') {
     audio.pause();
     audio.currentTime = 0;
+    audio.volume = 1;
+    clearTimeout(ambientFadeTimer);
+    clearInterval(ambientFadeInterval);
+    ambientFadeTimer = null;
+    ambientFadeInterval = null;
     return;
   }
 
   const start = () => {
-    audio.play().catch(() => {});
+    audio.play().then(() => {
+      if (ambientFadeTimer || ambientFadeInterval) return;
+      audio.volume = 1;
+      ambientFadeTimer = window.setTimeout(() => {
+        ambientFadeTimer = null;
+        const fadeStarted = Date.now();
+        const fadeDuration = 2000;
+        ambientFadeInterval = window.setInterval(() => {
+          const progress = Math.min(1, (Date.now() - fadeStarted) / fadeDuration);
+          audio.volume = 1 - progress;
+          if (progress >= 1) {
+            clearInterval(ambientFadeInterval);
+            ambientFadeInterval = null;
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = 1;
+          }
+        }, 50);
+      }, 10000);
+    }).catch(() => {});
   };
   start();
   pendingAmbientStart = () => {
@@ -90,6 +118,7 @@ function renderShell(routeName) {
         }).join('')}
       </nav>
       <div class="header-actions">
+        <button type="button" class="header-sound-toggle" id="hdrSoundBtn" aria-label="${ambientMuted ? 'Unmute sound' : 'Mute sound'}" aria-pressed="${ambientMuted}" title="${ambientMuted ? 'Unmute sound' : 'Mute sound'}">${icon(ambientMuted ? 'volume-x' : 'volume', 19)}</button>
         <button type="button" class="btn ${header.classList.contains('is-solid') ? 'btn--primary' : 'btn--outline-light'} btn--sm btn--desktop" id="hdrBookBtn">Book Now</button>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu">${icon('menu', 20)}</button>
       </div>
@@ -97,6 +126,18 @@ function renderShell(routeName) {
   `;
 
   document.getElementById('hdrBookBtn').addEventListener('click', () => openBookingModal({ type: 'tour' }));
+  document.getElementById('hdrSoundBtn').addEventListener('click', () => {
+    ambientMuted = !ambientMuted;
+    localStorage.setItem('saphaya_ambient_muted', String(ambientMuted));
+    const audio = document.getElementById('homeAmbientAudio');
+    if (audio) audio.muted = ambientMuted;
+    const button = document.getElementById('hdrSoundBtn');
+    const label = ambientMuted ? 'Unmute sound' : 'Mute sound';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+    button.setAttribute('aria-pressed', String(ambientMuted));
+    button.innerHTML = icon(ambientMuted ? 'volume-x' : 'volume', 19);
+  });
   document.getElementById('navToggle').addEventListener('click', openMobileDrawer);
 
   footer.style.display = routeName === 'admin' ? 'none' : 'block';
