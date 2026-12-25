@@ -45,7 +45,7 @@ function syncHomeAmbient(routeName) {
     pendingAmbientStart = null;
   }
 
-  if (routeName !== 'home') {
+  if (routeName === 'admin') {
     audio.pause();
     audio.currentTime = 0;
     return;
