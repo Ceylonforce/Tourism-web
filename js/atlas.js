@@ -541,6 +541,17 @@ function buildRoutePath(stopIds) {
   return smoothPath(pts, false, 0.22);
 }
 
+const ATLAS_RETURN_KEY = 'saphaya_atlas_return';
+
+function saveAtlasReturnState(routeId, placeId = null) {
+  try {
+    sessionStorage.setItem(
+      ATLAS_RETURN_KEY,
+      JSON.stringify({ act: 2, routeId, placeId: placeId || null })
+    );
+  } catch {}
+}
+
 function getRouteDossierHtml(route, tours) {
   const tour = tours.find((t) => t.id === route.tourId) || tours[0];
   const price = tour ? formatUSD(tour.pricePerPerson) : '$480';
@@ -620,7 +631,7 @@ function getRouteDossierHtml(route, tours) {
         <span class="atlas-dossier__note">Private vehicle incl.</span>
       </div>
       <div class="atlas-dossier__btns">
-        <a href="#tour/${escapeHtml(slug)}" class="btn btn--outline btn--sm">Details</a>
+        <a href="#tour/${escapeHtml(slug)}?from=atlas&amp;route=${encodeURIComponent(route.tourId)}" data-atlas-details-route="${escapeHtml(route.tourId)}" class="btn btn--outline btn--sm">Details</a>
         <button type="button" class="btn btn--primary btn--sm" data-atlas-book-route="${escapeHtml(route.tourId)}">Book Route</button>
       </div>
     </div>
@@ -777,6 +788,61 @@ function renderTraditionalWavesSvg() {
 }
 
 /* Act 4 Promise Pillar → Sri Lanka Map metadata */
+const PROMISE_LOOP_MS = 4200;
+
+function renderPromiseAnimSvg(num) {
+  switch (num) {
+    case '01':
+      // Private Chauffeur-Guide: gently steering wheel + pulsing brass hub
+      return `
+        <svg class="atlas-panim atlas-panim--steer" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <g class="atlas-panim__wheel">
+            <circle cx="18" cy="18" r="11" />
+            <path d="M7.5 16.5c3.5 1.8 6.8 2 10.5 2s7-.2 10.5-2" />
+            <path d="M18 18.5V29" />
+            <circle class="atlas-panim__hub" cx="18" cy="18" r="2.6" fill="currentColor" stroke="none" />
+          </g>
+        </svg>`;
+    case '02':
+      // Transparent Inclusions: verified shield + animated checkmark draw
+      return `
+        <svg class="atlas-panim atlas-panim--check" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path class="atlas-panim__shield" d="M18 6.5 27.5 10v7.6c0 5.6-3.9 9.7-9.5 11.9-5.6-2.2-9.5-6.3-9.5-11.9V10L18 6.5Z" />
+          <path class="atlas-panim__tick" d="M13.5 18.2l3.1 3.1 6-6.3" pathLength="1" />
+          <circle class="atlas-panim__spark" cx="24.5" cy="11.5" r="1.4" fill="currentColor" stroke="none" />
+        </svg>`;
+    case '03':
+      // Comfort-First Fleet: gliding touring van over scrolling road + cool A/C breeze
+      return `
+        <svg class="atlas-panim atlas-panim--fleet" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <g class="atlas-panim__breeze">
+            <path d="M6.5 10.5h6" />
+            <path d="M8.5 13.5h4.5" />
+          </g>
+          <g class="atlas-panim__van">
+            <path d="M7.5 21.5v-5.2c0-1.4 1.1-2.5 2.5-2.5h11.2c1.2 0 2.2.6 2.8 1.6l2.4 3.4c.5.7 1.1 1.1 1.9 1.3.7.2 1.2.8 1.2 1.5v.9a1 1 0 0 1-1 1H27" />
+            <path d="M10.5 22.5h11.5" />
+            <circle cx="12.5" cy="22.8" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="24.3" cy="22.8" r="2.2" fill="currentColor" stroke="none" />
+            <path d="M11 17.5h11.5" stroke-width="1.4" />
+          </g>
+          <line class="atlas-panim__road" x1="5.5" y1="27.5" x2="30.5" y2="27.5" stroke-dasharray="4 4" />
+        </svg>`;
+    case '04':
+      // Direct Local Host: chat bubble with pulsing rings & sequential typing dots
+      return `
+        <svg class="atlas-panim atlas-panim--host" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle class="atlas-panim__ring" cx="26.5" cy="10.5" r="3" />
+          <path d="M8 12.5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v8.2a3 3 0 0 1-3 3H15.5l-5.2 4v-4H11a3 3 0 0 1-3-3v-8.2Z" />
+          <circle class="atlas-panim__dot atlas-panim__dot--1" cx="14" cy="16.6" r="1.4" fill="currentColor" stroke="none" />
+          <circle class="atlas-panim__dot atlas-panim__dot--2" cx="18" cy="16.6" r="1.4" fill="currentColor" stroke="none" />
+          <circle class="atlas-panim__dot atlas-panim__dot--3" cx="22" cy="16.6" r="1.4" fill="currentColor" stroke="none" />
+        </svg>`;
+    default:
+      return '';
+  }
+}
+
 const PROMISE_MAP_META = {
   '01': {
     side: 'left',
@@ -872,13 +938,13 @@ function computeReviewArcs(reviews = []) {
   });
 }
 
-function renderReviewCardHtml(r, idx) {
+function renderReviewCardHtml(r, idx, isClone = false) {
   return `
     <article
       class="atlas-rev-card"
       data-rev-card="${escapeHtml(r.id || `rev-${idx}`)}"
       data-rev-index="${idx}"
-      tabindex="0"
+      ${isClone ? 'data-rev-clone="true" aria-hidden="true" tabindex="-1"' : 'tabindex="0"'}
     >
       <div class="atlas-rev-card__top">
         ${renderStars(r.rating, 13)}
@@ -961,44 +1027,141 @@ function renderSapphireGemNetworkSvg() {
   }).join('');
 
   return `
-    <g class="atlas-gem-network" id="atlasGemNetwork">
+    <g class="atlas-gem-network" id="atlasGemNetwork" data-active-promise="01">
       <path class="atlas-gem-mesh" d="${meshD}" />
       ${raysHtml}
       ${nodesHtml}
-      <!-- Central Official Saphaya Ceylon Sapphire & Blooming Lotus Gem Medallion -->
-      <g class="atlas-gem-hub" transform="translate(${hubX} ${hubY})">
-        <circle class="atlas-gem-hub__aura" cx="0" cy="0" r="44" />
-        <circle class="atlas-gem-hub__ring" cx="0" cy="0" r="35" />
-        <circle class="atlas-gem-hub__disc" cx="0" cy="0" r="28" />
-        <g transform="translate(-18 -24) scale(0.36)">
-          <path d="M50 4C46 14 14 52 14 78c0 21.5 16.2 38 36 38s36-16.5 36-38C86 52 54 14 50 4z" fill="#0E2A47"/>
-          <g fill="#FDFBF7">
-            <path d="M50 44c6.2 9.5 8.8 19.5 7.4 29.8L50 85.5l-7.4-11.7C41.2 63.5 43.8 53.5 50 44z"/>
-            <path d="M35.5 52.5c6.4 5.2 10.6 13.8 12.2 25.5L46 86c-8.2-4.5-12.5-13.2-10.5-33.5z"/>
-            <path d="M64.5 52.5c2 20.3-2.3 29-10.5 33.5l-1.7-8c1.6-11.7 5.8-20.3 12.2-25.5z"/>
-            <path d="M23.5 67c8.2 1.2 15 6.8 19.2 17.5L40 89c-8.8-2.2-14.6-8.4-16.5-22z"/>
-            <path d="M76.5 67c-1.9 13.6-7.7 19.8-16.5 22l-2.7-4.5C61.5 73.8 68.3 68.2 76.5 67z"/>
-            <path d="M29.5 87.5c6.8-.4 12.6 1.2 17.5 4.8-6.4 2.4-13.4 1.6-17.5-4.8z"/>
-            <path d="M70.5 87.5c-4.1 6.4-11.1 7.2-17.5 4.8 4.9-3.6 10.7-5.2 17.5-4.8z"/>
+
+      <!-- Scene 01: Private Chauffeur-Guide (looping route + steering medallion) -->
+      <g class="atlas-promise-scene atlas-promise-scene--01 is-active" data-promise-scene="01">
+        <path class="atlas-map-route" d="M 121.9 523.5 Q 165 445 237.2 468.8 Q 248 585 175.6 654.7 Q 108 612 121.9 523.5 Z" />
+        <path class="atlas-map-route__flow" d="M 121.9 523.5 Q 165 445 237.2 468.8 Q 248 585 175.6 654.7 Q 108 612 121.9 523.5 Z" />
+        <g class="atlas-map-tag atlas-map-tag--1" transform="translate(121.9 501)">
+          <g class="atlas-map-tag__inner">
+            <rect class="atlas-map-tag__bg" x="-26" y="-10" width="52" height="18" rx="2" />
+            <text class="atlas-map-tag__text" x="0" y="2.5" text-anchor="middle">CMB</text>
           </g>
-          <path d="M50 86v30" stroke="#C29B57" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M27 89.5c7.5 5.6 15.6 6.8 23 1.5 7.4 5.3 15.5 4.1 23-1.5" stroke="#C29B57" stroke-width="2.3" stroke-linecap="round" fill="none"/>
         </g>
-        <text class="atlas-gem-hub__brand" x="0" y="-40" text-anchor="middle">SAPHAYA</text>
+        <g class="atlas-gem-hub" transform="translate(${hubX} ${hubY})">
+          <circle class="atlas-gem-hub__aura" cx="0" cy="0" r="44" />
+          <circle class="atlas-gem-hub__ring" cx="0" cy="0" r="35" />
+          <circle class="atlas-gem-hub__disc" cx="0" cy="0" r="28" />
+          <g class="atlas-map-wheel" fill="none" stroke="#0E2A47" stroke-width="2.1" stroke-linecap="round">
+            <circle cx="0" cy="0" r="14.5" />
+            <path d="M -13.5 -2 Q 0 2.5 13.5 -2" />
+            <path d="M 0 1 L 0 14.5" />
+            <circle cx="0" cy="0.5" r="3.4" fill="#C29B57" stroke="none" />
+          </g>
+          <text class="atlas-gem-hub__brand" x="0" y="-42" text-anchor="middle">01 · CHAUFFEUR</text>
+        </g>
+      </g>
+
+      <!-- Scene 02: Transparent Inclusions (floating verified badges + shield medallion) -->
+      <g class="atlas-promise-scene atlas-promise-scene--02" data-promise-scene="02">
+        <g class="atlas-map-tag atlas-map-tag--1" transform="translate(198 292)">
+          <g class="atlas-map-tag__inner">
+            <rect class="atlas-map-tag__bg" x="-38" y="-10" width="76" height="18" rx="2" />
+            <text class="atlas-map-tag__text" x="0" y="2.5" text-anchor="middle">✓ FIXED USD</text>
+          </g>
+        </g>
+        <g class="atlas-map-tag atlas-map-tag--2" transform="translate(262 346)">
+          <g class="atlas-map-tag__inner">
+            <rect class="atlas-map-tag__bg" x="-36" y="-10" width="72" height="18" rx="2" />
+            <text class="atlas-map-tag__text" x="0" y="2.5" text-anchor="middle">✓ ALL INCL.</text>
+          </g>
+        </g>
+        <g class="atlas-map-tag atlas-map-tag--3" transform="translate(324 250)">
+          <g class="atlas-map-tag__inner">
+            <rect class="atlas-map-tag__bg" x="-31" y="-10" width="62" height="18" rx="2" />
+            <text class="atlas-map-tag__text" x="0" y="2.5" text-anchor="middle">✓ 0 FEES</text>
+          </g>
+        </g>
+        <g class="atlas-gem-hub" transform="translate(${hubX} ${hubY})">
+          <circle class="atlas-gem-hub__aura" cx="0" cy="0" r="44" />
+          <circle class="atlas-gem-hub__ring" cx="0" cy="0" r="35" />
+          <circle class="atlas-gem-hub__disc" cx="0" cy="0" r="28" />
+          <g fill="none" stroke="#0E2A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 0 -15 L 12.5 -10.5 V -0.5 C 12.5 7 7.3 12.5 0 15.2 C -7.3 12.5 -12.5 7 -12.5 -0.5 V -10.5 Z" />
+            <path class="atlas-map-tick" d="M -5.8 -0.2 L -1.6 4 L 6.4 -4.5" stroke="#C29B57" stroke-width="2.5" pathLength="1" />
+          </g>
+          <text class="atlas-gem-hub__brand" x="0" y="-42" text-anchor="middle">02 · FIXED USD</text>
+        </g>
+      </g>
+
+      <!-- Scene 03: Comfort-First Fleet (highland road + breeze waves + van medallion) -->
+      <g class="atlas-promise-scene atlas-promise-scene--03" data-promise-scene="03">
+        <path class="atlas-map-route atlas-map-route--highland" d="M 237.2 468.8 Q 224 504 260.4 520.1 Q 282 544 298.8 532.6" />
+        <path class="atlas-map-route__flow atlas-map-route__flow--highland" d="M 237.2 468.8 Q 224 504 260.4 520.1 Q 282 544 298.8 532.6" />
+        <g class="atlas-map-breeze-wrap" fill="none" stroke="#C29B57" stroke-width="1.5" stroke-linecap="round">
+          <path class="atlas-map-breeze" d="M 192 486 Q 204 481 216 486" />
+          <path class="atlas-map-breeze atlas-map-breeze--2" d="M 184 496 Q 198 491 212 496" />
+        </g>
+        <g class="atlas-map-tag atlas-map-tag--1" transform="translate(306 508)">
+          <g class="atlas-map-tag__inner">
+            <rect class="atlas-map-tag__bg" x="-36" y="-10" width="72" height="18" rx="2" />
+            <text class="atlas-map-tag__text" x="0" y="2.5" text-anchor="middle">A/C FLEET</text>
+          </g>
+        </g>
+        <g class="atlas-gem-hub" transform="translate(${hubX} ${hubY})">
+          <circle class="atlas-gem-hub__aura" cx="0" cy="0" r="44" />
+          <circle class="atlas-gem-hub__ring" cx="0" cy="0" r="35" />
+          <circle class="atlas-gem-hub__disc" cx="0" cy="0" r="28" />
+          <g class="atlas-map-van" fill="none" stroke="#0E2A47" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -14 2.5 V -4.5 A 3 3 0 0 1 -11 -7.5 H 3.5 C 5.2 -7.5 6.8 -6.6 7.7 -5.1 L 10.6 -0.8 C 11.2 0 12.1 .5 13 .8 C 14 1.1 14.5 2 14.5 3 V 4.5 A 1.2 1.2 0 0 1 13.3 5.7 H 10.2" />
+            <path d="M -9 5.5 H 6" />
+            <path d="M -10 -3 H 4.5" stroke-width="1.4" />
+            <circle cx="-7.5" cy="5.8" r="2.7" fill="#C29B57" stroke="none" />
+            <circle cx="8" cy="5.8" r="2.7" fill="#C29B57" stroke="none" />
+          </g>
+          <line class="atlas-map-road" x1="-15" y1="11.5" x2="15" y2="11.5" stroke="#C29B57" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" />
+          <text class="atlas-gem-hub__brand" x="0" y="-42" text-anchor="middle">03 · A/C FLEET</text>
+        </g>
+      </g>
+
+      <!-- Scene 04: Direct Local Host (island-wide radar rings + live beacons + lotus hub) -->
+      <g class="atlas-promise-scene atlas-promise-scene--04" data-promise-scene="04">
+        <circle class="atlas-map-radar atlas-map-radar--1" cx="${hubX}" cy="${hubY}" r="68" />
+        <circle class="atlas-map-radar atlas-map-radar--2" cx="${hubX}" cy="${hubY}" r="116" />
+        <circle class="atlas-map-radar atlas-map-radar--3" cx="${hubX}" cy="${hubY}" r="168" />
+        <circle class="atlas-map-beacon atlas-map-beacon--1" cx="121.9" cy="523.5" r="7" />
+        <circle class="atlas-map-beacon atlas-map-beacon--2" cx="323.9" cy="273.4" r="7" />
+        <circle class="atlas-map-beacon atlas-map-beacon--3" cx="275.2" cy="596.9" r="7" />
+        <circle class="atlas-map-beacon atlas-map-beacon--4" cx="369" cy="606.8" r="7" />
+        <circle class="atlas-map-beacon atlas-map-beacon--5" cx="213" cy="670.5" r="7" />
+        <g class="atlas-gem-hub" transform="translate(${hubX} ${hubY})">
+          <circle class="atlas-gem-hub__aura" cx="0" cy="0" r="44" />
+          <circle class="atlas-gem-hub__ring" cx="0" cy="0" r="35" />
+          <circle class="atlas-gem-hub__disc" cx="0" cy="0" r="28" />
+          <g transform="translate(-18 -24) scale(0.36)">
+            <path d="M50 4C46 14 14 52 14 78c0 21.5 16.2 38 36 38s36-16.5 36-38C86 52 54 14 50 4z" fill="#0E2A47"/>
+            <g fill="#FDFBF7">
+              <path d="M50 44c6.2 9.5 8.8 19.5 7.4 29.8L50 85.5l-7.4-11.7C41.2 63.5 43.8 53.5 50 44z"/>
+              <path d="M35.5 52.5c6.4 5.2 10.6 13.8 12.2 25.5L46 86c-8.2-4.5-12.5-13.2-10.5-33.5z"/>
+              <path d="M64.5 52.5c2 20.3-2.3 29-10.5 33.5l-1.7-8c1.6-11.7 5.8-20.3 12.2-25.5z"/>
+              <path d="M23.5 67c8.2 1.2 15 6.8 19.2 17.5L40 89c-8.8-2.2-14.6-8.4-16.5-22z"/>
+              <path d="M76.5 67c-1.9 13.6-7.7 19.8-16.5 22l-2.7-4.5C61.5 73.8 68.3 68.2 76.5 67z"/>
+              <path d="M29.5 87.5c6.8-.4 12.6 1.2 17.5 4.8-6.4 2.4-13.4 1.6-17.5-4.8z"/>
+              <path d="M70.5 87.5c-4.1 6.4-11.1 7.2-17.5 4.8 4.9-3.6 10.7-5.2 17.5-4.8z"/>
+            </g>
+            <path d="M50 86v30" stroke="#C29B57" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M27 89.5c7.5 5.6 15.6 6.8 23 1.5 7.4 5.3 15.5 4.1 23-1.5" stroke="#C29B57" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+          </g>
+          <circle class="atlas-map-live-dot" cx="19" cy="-19" r="5" fill="#C29B57" stroke="#FDFBF7" stroke-width="1.8" />
+          <text class="atlas-gem-hub__brand" x="0" y="-42" text-anchor="middle">04 · 24/7 HOST</text>
+        </g>
       </g>
     </g>
   `;
 }
 
-export function renderAtlasMarkup(tours = [], gallery = [], pillars = [], reviews = [], reviewStats = null) {
-  const initialRoute = ATLAS_ROUTES[0];
+export function renderAtlasMarkup(tours = [], gallery = [], pillars = [], reviews = [], reviewStats = null, initialRouteId = null) {
+  const initialRoute = ATLAS_ROUTES.find((r) => r.tourId === initialRouteId) || ATLAS_ROUTES[0];
   const initialPath = buildRoutePath(initialRoute.stops);
   const leftPillars = pillars.slice(0, 2);
   const rightPillars = pillars.slice(2, 4);
   const reviewArcs = computeReviewArcs(reviews);
   const avgStr = reviewStats?.avg || '4.8';
   const countNum = reviewStats?.count ?? reviews.length;
-  const pageCount = Math.max(1, Math.ceil(reviews.length / 3));
 
   const renderPillarBtn = (p, idx) => {
     const meta = PROMISE_MAP_META[p.num] || {
@@ -1017,11 +1180,15 @@ export function renderAtlasMarkup(tours = [], gallery = [], pillars = [], review
         data-promise-places="${meta.places.join(',')}"
       >
         <span class="atlas-promise-card__head">
-          <span class="atlas-promise-card__num">${escapeHtml(p.num)}</span>
+          <span class="atlas-promise-card__ident">
+            <span class="atlas-promise-card__anim atlas-promise-card__anim--${escapeHtml(p.num)}" aria-hidden="true">${renderPromiseAnimSvg(p.num)}</span>
+            <span class="atlas-promise-card__num">${escapeHtml(p.num)}</span>
+          </span>
           <span class="atlas-promise-card__badge">${escapeHtml(meta.badge)}</span>
         </span>
         <span class="atlas-promise-card__title">${escapeHtml(p.title)}</span>
         <span class="atlas-promise-card__desc">${escapeHtml(p.description)}</span>
+        <span class="atlas-promise-card__progress" aria-hidden="true"></span>
       </button>
     `;
   };
@@ -1224,18 +1391,19 @@ export function renderAtlasMarkup(tours = [], gallery = [], pillars = [], review
             </div>
 
             <div class="atlas-pkg-list" role="tablist" aria-label="Available journey packages">
-              ${ATLAS_ROUTES.map((r, idx) => {
+              ${ATLAS_ROUTES.map((r) => {
                 const tour = tours.find((t) => t.id === r.tourId);
                 const pkgTitle = tour ? tour.title : r.shortLabel;
                 const cleanTitle = pkgTitle.replace(/^\d+-Day\s+/i, '');
                 const shortDays = r.daysTag.replace(/^0/, '');
                 const pkgPrice = tour ? formatUSD(tour.pricePerPerson) : '';
+                const isActiveRoute = r.tourId === initialRoute.tourId;
                 return `
                   <button
                     type="button"
-                    class="atlas-pkg-card ${idx === 0 ? 'is-active' : ''}"
+                    class="atlas-pkg-card ${isActiveRoute ? 'is-active' : ''}"
                     role="tab"
-                    aria-selected="${idx === 0 ? 'true' : 'false'}"
+                    aria-selected="${isActiveRoute ? 'true' : 'false'}"
                     data-atlas-route="${escapeHtml(r.tourId)}"
                   >
                     <div class="atlas-pkg-card__row">
@@ -1357,7 +1525,7 @@ export function renderAtlasMarkup(tours = [], gallery = [], pillars = [], review
               .slice(0, 4)
               .map(
                 (p, i) =>
-                  `<button type="button" class="atlas-promise-tab ${i === 0 ? 'is-active' : ''}" data-promise-tab="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}">${escapeHtml(p.num)}</button>`
+                  `<button type="button" class="atlas-promise-tab ${i === 0 ? 'is-active' : ''}" data-promise-tab="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}"><span>${escapeHtml(p.num)}</span><span class="atlas-promise-tab__progress" aria-hidden="true"></span></button>`
               )
               .join('')}
           </div>
@@ -1387,20 +1555,12 @@ export function renderAtlasMarkup(tours = [], gallery = [], pillars = [], review
           </div>
 
           <div class="atlas-reviews-dock">
-            <div class="atlas-reviews-grid" id="atlasReviewsGrid">
-              ${reviews.map((r, idx) => renderReviewCardHtml(r, idx)).join('')}
+            <div class="atlas-reviews-viewport" id="atlasReviewsViewport">
+              <div class="atlas-reviews-track" id="atlasReviewsGrid">
+                ${reviews.map((r, idx) => renderReviewCardHtml(r, idx, false)).join('')}
+                ${reviews.length > 1 ? reviews.map((r, idx) => renderReviewCardHtml(r, idx, true)).join('') : ''}
+              </div>
             </div>
-            ${
-              pageCount > 1
-                ? `
-                  <div class="atlas-reviews-pager">
-                    <button type="button" class="atlas-rev-pager__btn" id="atlasRevPrev" aria-label="Previous reviews">← Prev</button>
-                    <span class="atlas-rev-pager__status" id="atlasRevStatus">01–03 / ${String(reviews.length).padStart(2, '0')}</span>
-                    <button type="button" class="atlas-rev-pager__btn" id="atlasRevNext" aria-label="Next reviews">Next →</button>
-                  </div>
-                `
-                : ''
-            }
           </div>
         </div>
     </div>
@@ -1493,6 +1653,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
   const gemRayEls = [...root.querySelectorAll('[data-gem-ray]')];
   const gemFlowEls = [...root.querySelectorAll('[data-gem-flow]')];
   const gemNodeEls = [...root.querySelectorAll('[data-gem-node]')];
+  const promiseSceneEls = [...root.querySelectorAll('[data-promise-scene]')];
   const promiseCards = [...root.querySelectorAll('.atlas-promise-card')];
   const promiseTabs = [...root.querySelectorAll('[data-promise-tab]')];
   const promiseLine = root.querySelector('#atlasPromiseLine');
@@ -1503,15 +1664,13 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
   const reviewsOverlay = root.querySelector('#atlasReviewsOverlay');
   const reviewsBackBtn = root.querySelector('#atlasReviewsBack');
   const revCards = [...root.querySelectorAll('[data-rev-card]')];
-  const revPrevBtn = root.querySelector('#atlasRevPrev');
-  const revNextBtn = root.querySelector('#atlasRevNext');
-  const revStatusEl = root.querySelector('#atlasRevStatus');
 
-  let activeRouteId = ATLAS_ROUTES[0].tourId;
+  const initialRouteObj = ATLAS_ROUTES.find((r) => r.tourId === options.initialRouteId) || ATLAS_ROUTES[0];
+  let activeRouteId = initialRouteObj.tourId;
   let activePlaceId = null;
   let activePromiseIdx = 0;
-  let activeReviewPage = 0;
-  const getReviewsPerPage = () => (window.innerWidth <= 900 ? 1 : 3);
+  let promiseLoopTimer = null;
+  let promiseHoverPaused = false;
   let gallery3dMode = false;
   let currentT = 0; // 0 = Hero, 1 = World Map, 2 = Sri Lanka Routes, 3 = Gallery, 4 = Promise, 5 = World Reviews
   let targetAct = 0;
@@ -1635,27 +1794,71 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     gemRayEls.forEach((el) => el.classList.remove('is-active'));
     gemFlowEls.forEach((el) => el.classList.remove('is-active'));
     gemNodeEls.forEach((el) => el.classList.remove('is-active'));
+    promiseSceneEls.forEach((el, i) => el.classList.toggle('is-active', i === 0));
+    gemNetworkEl?.setAttribute('data-active-promise', '01');
+  }
+
+  function stopPromiseLoop() {
+    if (promiseLoopTimer !== null) {
+      window.clearInterval(promiseLoopTimer);
+      promiseLoopTimer = null;
+    }
+  }
+
+  function startPromiseLoop() {
+    stopPromiseLoop();
+    if (disposed || targetAct !== 4 || isStaticViewport() || promiseHoverPaused || promiseCards.length < 2) {
+      return;
+    }
+    promiseLoopTimer = window.setInterval(() => {
+      if (disposed || targetAct !== 4 || isStaticViewport() || promiseHoverPaused) {
+        stopPromiseLoop();
+        return;
+      }
+      setActivePromise(activePromiseIdx + 1);
+    }, PROMISE_LOOP_MS);
+  }
+
+  function restartPromiseLoop() {
+    stopPromiseLoop();
+    startPromiseLoop();
   }
 
   function setActivePromise(idx) {
     if (!promiseCards.length) return;
     activePromiseIdx = ((idx % promiseCards.length) + promiseCards.length) % promiseCards.length;
     const activeCard = promiseCards[activePromiseIdx];
-    promiseCards.forEach((card, i) => card.classList.toggle('is-active', i === activePromiseIdx));
+    promiseCards.forEach((card, i) => {
+      const on = i === activePromiseIdx;
+      card.classList.remove('is-active');
+      if (on) {
+        void card.offsetWidth;
+        card.classList.add('is-active');
+      }
+    });
     promiseTabs.forEach((tab, i) => {
       const on = i === activePromiseIdx;
-      tab.classList.toggle('is-active', on);
+      tab.classList.remove('is-active');
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) {
+        void tab.offsetWidth;
+        tab.classList.add('is-active');
+      }
     });
 
     const placeList = (activeCard.dataset.promisePlaces || '').split(',').filter(Boolean);
+    const activeNum = String(activePromiseIdx + 1).padStart(2, '0');
     pinBtns.forEach((btn) => {
       btn.classList.toggle('is-promise-lit', placeList.includes(btn.dataset.atlasPin));
     });
     gemNetworkEl?.classList.toggle('has-active', placeList.length > 0);
+    gemNetworkEl?.setAttribute('data-active-promise', activeNum);
     gemRayEls.forEach((el) => el.classList.toggle('is-active', placeList.includes(el.dataset.gemRay)));
     gemFlowEls.forEach((el) => el.classList.toggle('is-active', placeList.includes(el.dataset.gemFlow)));
     gemNodeEls.forEach((el) => el.classList.toggle('is-active', placeList.includes(el.dataset.gemNode)));
+    promiseSceneEls.forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.promiseScene === activeNum);
+    });
 
     if (
       targetAct !== 4 ||
@@ -1697,26 +1900,6 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     if (promiseDotEnd) {
       promiseDotEnd.setAttribute('cx', x2.toFixed(1));
       promiseDotEnd.setAttribute('cy', y2.toFixed(1));
-    }
-  }
-
-  function renderReviewPage(pageIdx) {
-    const perPage = getReviewsPerPage();
-    const pageCount = Math.max(1, Math.ceil(reviews.length / perPage));
-    activeReviewPage = ((pageIdx % pageCount) + pageCount) % pageCount;
-    const start = activeReviewPage * perPage;
-    const end = start + perPage;
-    revCards.forEach((card, i) => {
-      card.classList.toggle('is-page-hidden', i < start || i >= end);
-    });
-    if (revStatusEl && reviews.length) {
-      const sNum = String(start + 1).padStart(2, '0');
-      const eNum = String(Math.min(reviews.length, end)).padStart(2, '0');
-      const tNum = String(reviews.length).padStart(2, '0');
-      revStatusEl.textContent = perPage === 1 ? `${sNum} / ${tNum}` : `${sNum}–${eNum} / ${tNum}`;
-    }
-    if (targetAct === 5 && perPage === 1 && reviews[start]) {
-      setActiveReviewHighlight(reviews[start].id || `rev-${start}`);
     }
   }
 
@@ -1768,11 +1951,13 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
         heroEl.style.clipPath = 'none';
         heroEl.style.opacity = '1';
         heroEl.style.pointerEvents = 'auto';
+        heroEl.style.setProperty('--hero-scroll-p', '0');
         heroOverlayEl.style.opacity = '1';
         heroOverlayEl.style.transform = 'translate3d(0, 0, 0)';
         heroSlidesEl.style.transform = 'scale(1)';
       } else if (u < 0.42) {
         const ov = smoothstep(0, 0.18, u);
+        heroEl.style.setProperty('--hero-scroll-p', clamp(u / 0.36, 0, 1).toFixed(4));
         heroOverlayEl.style.opacity = String(+(1 - ov).toFixed(4));
         heroOverlayEl.style.transform = `translate3d(0, ${(14 * ov).toFixed(2)}px, 0)`;
 
@@ -2090,6 +2275,12 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     isAnimating = true;
     onActChange(targetAct);
 
+    if (targetAct !== 4) {
+      stopPromiseLoop();
+      promiseHoverPaused = false;
+      promiseOverlay?.classList.remove('is-promise-paused');
+    }
+
     if (targetAct < 2) {
       hasDrawnForEntry = false;
       gallery3dMode = false;
@@ -2129,7 +2320,10 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
         hasDrawnForEntry = true;
         drawRoute(activeRouteId);
       }
-      requestAnimationFrame(() => setActivePromise(activePromiseIdx));
+      requestAnimationFrame(() => {
+        setActivePromise(activePromiseIdx);
+        startPromiseLoop();
+      });
     } else if (targetAct === 5) {
       // Act 5: Zoom smoothly back out to World Map for verified guest voices
       clearHudCallout();
@@ -2137,7 +2331,6 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
       stage.classList.remove('is-gallery-act', 'is-3d-gallery', 'is-promise-act');
       island3d?.setActive(false);
       if (activePlaceId) closePlace();
-      renderReviewPage(activeReviewPage);
     }
 
     if (animRafId === null && !disposed) {
@@ -2165,6 +2358,10 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
       btn.addEventListener('click', () => {
         drawRoute(btn.dataset.dossierRoute);
       });
+    });
+
+    dossierEl?.querySelector('[data-atlas-details-route]')?.addEventListener('click', () => {
+      saveAtlasReturnState(activeRouteId, null);
     });
 
     dossierEl?.querySelector('[data-atlas-book-route]')?.addEventListener('click', (e) => {
@@ -2261,7 +2458,9 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     if (detailSeason) detailSeason.textContent = place.bestSeason;
     if (detailNote) detailNote.textContent = [place.elevation, place.drive].filter(Boolean).join(' · ');
     if (detailIdx) detailIdx.textContent = `${String(placeIndex + 1).padStart(2, '0')} / ${String(ATLAS_PLACES.length).padStart(2, '0')}`;
-    if (detailLink) detailLink.href = `#tour/${place.tourSlug}`;
+    if (detailLink) {
+      detailLink.href = `#tour/${place.tourSlug}?from=atlas&route=${encodeURIComponent(activeRouteId)}&place=${encodeURIComponent(place.id)}`;
+    }
     if (detailCard) {
       detailCard.setAttribute('aria-hidden', 'false');
       if (wasOpen) {
@@ -2386,6 +2585,9 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     const place = PLACE_MAP.get(activePlaceId);
     openBookingModal({ type: 'tour', itemId: place ? place.tourSlug : activeRouteId });
   });
+  detailLink?.addEventListener('click', () => {
+    saveAtlasReturnState(activeRouteId, activePlaceId);
+  });
   beaconBtn?.addEventListener('click', scrollToZoomedView);
   backWorldBtn?.addEventListener('click', scrollToWorldView);
   customQuoteBtn?.addEventListener('click', () => openQuoteModal());
@@ -2426,27 +2628,35 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     animateTo(5);
   });
   promiseCards.forEach((card, idx) => {
-    card.addEventListener('mouseenter', () => setActivePromise(idx));
+    card.addEventListener('mouseenter', () => {
+      promiseHoverPaused = true;
+      promiseOverlay?.classList.add('is-promise-paused');
+      stopPromiseLoop();
+      setActivePromise(idx);
+    });
+    card.addEventListener('mouseleave', () => {
+      promiseHoverPaused = false;
+      promiseOverlay?.classList.remove('is-promise-paused');
+      restartPromiseLoop();
+    });
     card.addEventListener('focus', () => setActivePromise(idx));
-    card.addEventListener('click', () => setActivePromise(idx));
+    card.addEventListener('click', () => {
+      setActivePromise(idx);
+      restartPromiseLoop();
+    });
   });
   promiseTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => setActivePromise(idx));
+    tab.addEventListener('click', () => {
+      setActivePromise(idx);
+      restartPromiseLoop();
+    });
   });
 
-  // Act 5 World Map Guest Voices navigation, pagination & bidirectional arc highlights
+  // Act 5 World Map Guest Voices navigation & bidirectional arc highlights
   reviewsBackBtn?.addEventListener('click', () => {
     const { maxScroll, sectionTop } = getTrackMetrics();
     window.scrollTo({ top: getActAnchorTop(4, sectionTop, maxScroll), behavior: 'instant' });
     animateTo(4);
-  });
-  revPrevBtn?.addEventListener('click', () => {
-    setActiveReviewHighlight(null);
-    renderReviewPage(activeReviewPage - 1);
-  });
-  revNextBtn?.addEventListener('click', () => {
-    setActiveReviewHighlight(null);
-    renderReviewPage(activeReviewPage + 1);
   });
   revCards.forEach((card) => {
     const id = card.dataset.revCard;
@@ -2457,15 +2667,12 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
   });
   revOriginEls.forEach((origin) => {
     const id = origin.dataset.revOrigin;
-    const idx = Number(origin.dataset.revIndex || 0);
     origin.addEventListener('mouseenter', () => setActiveReviewHighlight(id));
     origin.addEventListener('mouseleave', () => setActiveReviewHighlight(null));
     origin.addEventListener('click', () => {
-      renderReviewPage(Math.floor(idx / getReviewsPerPage()));
       setActiveReviewHighlight(id);
     });
   });
-  renderReviewPage(0);
 
   const onKeyDown = (e) => {
     if (e.key === 'Escape' && activePlaceId) {
@@ -2538,6 +2745,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     }
     isAnimating = false;
     hasDrawnForEntry = true;
+    stopPromiseLoop();
     clearPromiseHighlights();
     setActiveReviewHighlight(null);
     clearHudCallout();
@@ -2590,17 +2798,48 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     if (heroSlidesEl) {
       heroSlidesEl.style.transform = 'none';
     }
-    renderReviewPage(activeReviewPage);
     if (!activePlaceId) {
       island3d?.setActive(false);
     }
   }
 
-  // Initialize desktop 6-act state OR static mobile layout
+  // Initialize desktop 6-act state OR static mobile layout OR restored Act anchor
+  const requestedAct = Number.isFinite(Number(options.initialAct))
+    ? clamp(Math.round(Number(options.initialAct)), 0, 5)
+    : 0;
+  const requestedPlaceId =
+    options.initialPlaceId && PLACE_MAP.has(options.initialPlaceId) ? options.initialPlaceId : null;
+
   if (isStaticViewport()) {
     currentT = 2;
     targetAct = 2;
     applyStaticMobileState();
+    drawRoute(activeRouteId);
+    if (requestedPlaceId) openPlace(requestedPlaceId);
+  } else if (requestedAct > 0) {
+    scaleRatioR = computeScaleRatio();
+    currentT = requestedAct;
+    targetAct = requestedAct;
+    renderStage(requestedAct);
+    onActChange(requestedAct);
+    if (requestedAct === 2) {
+      hasDrawnForEntry = true;
+      drawRoute(activeRouteId);
+    } else if (requestedAct === 4) {
+      requestAnimationFrame(() => {
+        setActivePromise(activePromiseIdx);
+        startPromiseLoop();
+      });
+    }
+    const snapToRestoredAct = () => {
+      if (disposed) return;
+      const { maxScroll, sectionTop } = getTrackMetrics();
+      window.scrollTo({ top: getActAnchorTop(requestedAct, sectionTop, maxScroll), behavior: 'instant' });
+    };
+    snapToRestoredAct();
+    requestAnimationFrame(snapToRestoredAct);
+    settleUntil = performance.now() + 500;
+    if (requestedPlaceId) openPlace(requestedPlaceId);
   } else {
     scaleRatioR = computeScaleRatio();
     renderStage(0);
@@ -2736,7 +2975,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
   function shouldIgnoreTouchTarget(target) {
     if (!target || !target.closest) return false;
     return !!target.closest(
-      '.atlas-3d-canvas-wrap, .atlas-pkg-list, .atlas-gal-col, .hero-pills, .atlas-detail-card.bp-card, .atlas-3d-dock'
+      '.atlas-3d-canvas-wrap, .atlas-pkg-list, .atlas-gal-col, .atlas-reviews-viewport, .hero-pills, .atlas-detail-card.bp-card, .atlas-3d-dock'
     );
   }
 
@@ -2818,7 +3057,6 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     }
     scaleRatioR = computeScaleRatio();
     renderStage(currentT);
-    renderReviewPage(activeReviewPage);
     if (targetAct === 4) {
       setActivePromise(activePromiseIdx);
     }
@@ -2840,6 +3078,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
 
   return () => {
     disposed = true;
+    stopPromiseLoop();
     viewportObserver?.disconnect();
     island3d?.destroy();
     island3d = null;

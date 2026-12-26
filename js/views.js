@@ -12,6 +12,7 @@ import {
 import { renderAtlasMarkup, mountIslandAtlas } from './atlas.js';
 
 let heroTimer = null;
+let heroCleanup = null;
 let atlasCleanup = null;
 
 function stopHeroTimer() {
@@ -23,6 +24,10 @@ function stopHeroTimer() {
 
 export function clearViewTimers() {
   stopHeroTimer();
+  if (heroCleanup) {
+    heroCleanup();
+    heroCleanup = null;
+  }
   if (atlasCleanup) {
     atlasCleanup();
     atlasCleanup = null;
@@ -86,7 +91,7 @@ function computeReviewStats(reviews) {
 /* =========================================================================
    HOME VIEW
    ========================================================================= */
-export function renderHome(root) {
+export function renderHome(root, query = null) {
   clearViewTimers();
   const data = SaphayaStore.get();
   const s = data.settings;
@@ -96,6 +101,27 @@ export function renderHome(root) {
   const featuredReviews = publishedReviews.slice(0, 3);
   void featuredReviews;
 
+  let initialAct = 0;
+  let initialRouteId = null;
+  let initialPlaceId = null;
+  let storedReturn = null;
+  try {
+    const raw = sessionStorage.getItem('saphaya_atlas_return');
+    if (raw) storedReturn = JSON.parse(raw);
+    sessionStorage.removeItem('saphaya_atlas_return');
+  } catch {}
+
+  const queryAct = query?.get('act');
+  if (queryAct !== null && queryAct !== '' && Number.isFinite(Number(queryAct))) {
+    initialAct = Number(queryAct);
+    initialRouteId = query.get('route') || null;
+    initialPlaceId = query.get('place') || null;
+  } else if (storedReturn && Number.isFinite(Number(storedReturn.act))) {
+    initialAct = Number(storedReturn.act);
+    initialRouteId = storedReturn.routeId || null;
+    initialPlaceId = storedReturn.placeId || null;
+  }
+
   root.innerHTML = `
     <!-- 1. Unified 6-Act Opening: Hero → World Map → Sri Lanka Journeys → Heritage Gallery → Saphaya Promise → World Guest Voices -->
     <section class="opening-track" id="homeOpening" aria-label="Saphaya Sri Lanka showcase, interactive route map, heritage gallery, promise standards, and guest voices">
@@ -103,16 +129,37 @@ export function renderHome(root) {
         <div class="hero-cinema" id="heroWrap">
           <div class="hero-cinema__slides" id="heroSlides">
             ${slides
-              .map(
-                (sl, idx) =>
-                  idx === 0
-                    ? `<div class="hero-cinema__slide sigiriya-hero is-active" aria-label="Sigiriya Lion Rock">
-                        <img class="sigiriya-hero__backdrop" src="images/destinations/sigiriya-hero.jpg" alt="Sigiriya Lion Rock rising above the central jungle" fetchpriority="high" decoding="async" />
-                      </div>`
-                    : `<div class="hero-cinema__slide destination-hero" aria-label="${escapeHtml(sl.title || sl.region)}">
-                        <img class="destination-hero__backdrop" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />
-                      </div>`
-              )
+              .map((sl, idx) => {
+                const mobileImg = sl.mobileImage || sl.image;
+                const mobilePos = sl.mobilePosition || '50% 50%';
+                const titleText = (sl.shortName || sl.region || '').toUpperCase();
+                const titleY = sl.mobileTitleY || '32%';
+                const titleSize = sl.mobileTitleSize || 'clamp(3.4rem, 19vw, 6rem)';
+                const cutoutMarkup = sl.mobileCutout
+                  ? `<picture class="hero-cinema__cutout-picture">
+                      <source media="(max-width: 900px)" srcset="${escapeHtml(sl.mobileCutout)}" />
+                      <img class="hero-cinema__cutout" style="--hero-mobile-pos: ${escapeHtml(mobilePos)};" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" decoding="async" />
+                    </picture>`
+                  : '';
+                const depthTitleMarkup = `<span class="hero-cinema__depth-title" aria-hidden="true" style="--hero-title-y: ${escapeHtml(titleY)}; --hero-title-size: ${escapeHtml(titleSize)};">${escapeHtml(titleText)}</span>`;
+                return idx === 0
+                  ? `<div class="hero-cinema__slide sigiriya-hero is-active" aria-label="Sigiriya Lion Rock">
+                      <picture class="hero-cinema__picture">
+                        <source media="(max-width: 900px)" srcset="${escapeHtml(mobileImg)}" />
+                        <img class="sigiriya-hero__backdrop" style="--hero-mobile-pos: ${escapeHtml(mobilePos)};" src="${escapeHtml(sl.image)}" alt="Sigiriya Lion Rock rising above the central jungle" fetchpriority="high" decoding="async" />
+                      </picture>
+                      ${depthTitleMarkup}
+                      ${cutoutMarkup}
+                    </div>`
+                  : `<div class="hero-cinema__slide destination-hero" aria-label="${escapeHtml(sl.title || sl.region)}">
+                      <picture class="hero-cinema__picture">
+                        <source media="(max-width: 900px)" srcset="${escapeHtml(mobileImg)}" />
+                        <img class="destination-hero__backdrop" style="--hero-mobile-pos: ${escapeHtml(mobilePos)};" src="${escapeHtml(sl.image)}" alt="${escapeHtml(sl.title || sl.region)}" />
+                      </picture>
+                      ${depthTitleMarkup}
+                      ${cutoutMarkup}
+                    </div>`;
+              })
               .join('')}
           </div>
           <div class="hero-cinema__top-scrim"></div>
@@ -147,7 +194,7 @@ export function renderHome(root) {
           </div>
         </div>
 
-        ${renderAtlasMarkup(data.tours, data.gallery, data.promisePillars, publishedReviews, reviewStats)}
+        ${renderAtlasMarkup(data.tours, data.gallery, data.promisePillars, publishedReviews, reviewStats, initialRouteId)}
       </div>
     </section>
 
@@ -239,24 +286,89 @@ export function renderHome(root) {
 
   if (heroWrapEl) {
     heroWrapEl.classList.toggle('is-sigiriya', activeSlide === 0);
+    [badgeEl, titleEl, subtitleEl, routeLinkEl].forEach(replayHeroCopy);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let parallaxFrame = 0;
-    const updateSigiriyaParallax = () => {
+    let dragStartY = 0;
+    let dragDelta = 0;
+    let isDraggingHero = false;
+
+    const applyParallaxVars = (scrollProgress = 0, dragProgress = 0) => {
+      if (reducedMotion.matches) {
+        heroWrapEl.style.setProperty('--hero-photo-y', '0px');
+        heroWrapEl.style.setProperty('--hero-text-y', '0px');
+        heroWrapEl.style.setProperty('--hero-copy-y', '0px');
+        heroWrapEl.style.setProperty('--sigiriya-text-y', '0px');
+        heroWrapEl.style.setProperty('--sigiriya-rock-y', '0px');
+        heroWrapEl.style.setProperty('--sigiriya-backdrop-y', '0px');
+        return;
+      }
+      const combined = Math.max(-1, Math.min(1, scrollProgress + dragProgress));
+      // Backdrop & cutout stay locked to --hero-photo-y so edges never separate.
+      heroWrapEl.style.setProperty('--hero-photo-y', `${(combined * -12).toFixed(2)}px`);
+      heroWrapEl.style.setProperty('--hero-text-y', `${(combined * 36).toFixed(2)}px`);
+      heroWrapEl.style.setProperty('--hero-copy-y', `${(combined * 14).toFixed(2)}px`);
+      // Keep desktop Sigiriya variables synced.
+      heroWrapEl.style.setProperty('--sigiriya-text-y', `${(scrollProgress * 18).toFixed(2)}px`);
+      heroWrapEl.style.setProperty('--sigiriya-rock-y', `${(scrollProgress * -10).toFixed(2)}px`);
+      heroWrapEl.style.setProperty('--sigiriya-backdrop-y', `${(scrollProgress * 7).toFixed(2)}px`);
+    };
+
+    const updateHeroParallax = () => {
       parallaxFrame = 0;
-      if (reducedMotion.matches || activeSlide !== 0) return;
       const rect = heroWrapEl.getBoundingClientRect();
-      const progress = Math.max(-1, Math.min(1, (-rect.top + window.innerHeight * 0.5) / window.innerHeight));
-      heroWrapEl.style.setProperty('--sigiriya-text-y', `${(progress * 18).toFixed(2)}px`);
-      heroWrapEl.style.setProperty('--sigiriya-rock-y', `${(progress * -10).toFixed(2)}px`);
-      heroWrapEl.style.setProperty('--sigiriya-backdrop-y', `${(progress * 7).toFixed(2)}px`);
+      const scrollProgress = Math.max(-1, Math.min(1, (-rect.top) / Math.max(1, window.innerHeight)));
+      applyParallaxVars(scrollProgress, dragDelta);
     };
-    const requestSigiriyaParallax = () => {
-      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateSigiriyaParallax);
+
+    const requestHeroParallax = () => {
+      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateHeroParallax);
     };
-    window.addEventListener('scroll', requestSigiriyaParallax, { passive: true });
-    window.addEventListener('resize', requestSigiriyaParallax);
-    requestSigiriyaParallax();
+
+    const onHeroTouchStart = (e) => {
+      if (reducedMotion.matches || e.touches.length !== 1) return;
+      if (e.target && e.target.closest && e.target.closest('.hero-pills')) return;
+      isDraggingHero = true;
+      dragStartY = e.touches[0].clientY;
+      heroWrapEl.classList.remove('is-parallax-settling');
+    };
+
+    const onHeroTouchMove = (e) => {
+      if (!isDraggingHero || reducedMotion.matches || e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - dragStartY;
+      dragDelta = Math.max(-1, Math.min(1, -dy / 180));
+      requestHeroParallax();
+    };
+
+    const onHeroTouchEnd = () => {
+      if (!isDraggingHero) return;
+      isDraggingHero = false;
+      dragDelta = 0;
+      heroWrapEl.classList.add('is-parallax-settling');
+      requestHeroParallax();
+    };
+
+    window.addEventListener('scroll', requestHeroParallax, { passive: true });
+    window.addEventListener('resize', requestHeroParallax);
+    heroWrapEl.addEventListener('touchstart', onHeroTouchStart, { passive: true });
+    heroWrapEl.addEventListener('touchmove', onHeroTouchMove, { passive: true });
+    heroWrapEl.addEventListener('touchend', onHeroTouchEnd, { passive: true });
+    heroWrapEl.addEventListener('touchcancel', onHeroTouchEnd, { passive: true });
+    requestHeroParallax();
+
+    heroCleanup = () => {
+      if (parallaxFrame) {
+        cancelAnimationFrame(parallaxFrame);
+        parallaxFrame = 0;
+      }
+      window.removeEventListener('scroll', requestHeroParallax);
+      window.removeEventListener('resize', requestHeroParallax);
+      heroWrapEl.removeEventListener('touchstart', onHeroTouchStart);
+      heroWrapEl.removeEventListener('touchmove', onHeroTouchMove);
+      heroWrapEl.removeEventListener('touchend', onHeroTouchEnd);
+      heroWrapEl.removeEventListener('touchcancel', onHeroTouchEnd);
+    };
   }
   startHeroTimer();
 
@@ -266,6 +378,9 @@ export function renderHome(root) {
   atlasCleanup = mountIslandAtlas(root, data.tours, {
     gallery: data.gallery,
     reviews: publishedReviews,
+    initialAct,
+    initialRouteId,
+    initialPlaceId,
     onActChange: (act) => {
       if (act === 0) {
         startHeroTimer();
@@ -274,6 +389,8 @@ export function renderHome(root) {
       }
     }
   });
+
+  return initialAct > 0;
 }
 
 /* =========================================================================
@@ -332,16 +449,29 @@ export function renderTours(root) {
 /* =========================================================================
    TOUR DETAIL PAGE
    ========================================================================= */
-export function renderTourDetail(root, slug) {
+export function renderTourDetail(root, slug, query = null) {
   clearViewTimers();
   const data = SaphayaStore.get();
+  let storedReturn = null;
+  try {
+    const raw = sessionStorage.getItem('saphaya_atlas_return');
+    if (raw) storedReturn = JSON.parse(raw);
+  } catch {}
+  const fromAtlas = query?.get('from') === 'atlas' || (!query?.get('from') && !!storedReturn);
+  const returnRoute = query?.get('route') || storedReturn?.routeId || slug || '';
+  const returnPlace = query?.get('place') || storedReturn?.placeId || '';
+  const backHref = fromAtlas
+    ? `#home?act=2&route=${encodeURIComponent(returnRoute)}${returnPlace ? `&place=${encodeURIComponent(returnPlace)}` : ''}`
+    : '#tours';
+  const backLabel = fromAtlas ? 'Back to Journeys' : 'All Tours';
+
   const tour = SaphayaStore.getTourBySlug(slug);
   if (!tour) {
     root.innerHTML = `
       <div class="container" style="padding:10rem 0 6rem;text-align:center;">
         <h1 style="font-size:2.6rem;">Itinerary not found</h1>
         <p style="margin:1rem 0 2rem;color:var(--ink-muted);">That package may have been updated or removed.</p>
-        <a href="#tours" class="btn btn--primary">Browse All Tours</a>
+        <a href="${escapeHtml(backHref)}" class="btn btn--primary">${escapeHtml(fromAtlas ? 'Back to Journeys' : 'Browse All Tours')}</a>
       </div>
     `;
     return;
@@ -363,7 +493,7 @@ export function renderTourDetail(root, slug) {
       <div class="page-hero__bg" style="background-image:url('${escapeHtml(tour.image)}');"></div>
       <div class="page-hero__scrim"></div>
       <div class="page-hero__inner container">
-        <a href="#tours" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass-500);margin-bottom:0.4rem;">${icon('arrow-left', 14)} All Tours</a>
+        <a href="${escapeHtml(backHref)}" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass-500);margin-bottom:0.4rem;">${icon('arrow-left', 14)} ${escapeHtml(backLabel)}</a>
         <h1 class="page-hero__title">${escapeHtml(tour.title)}</h1>
         <p class="page-hero__lead">${escapeHtml(tour.summary)}</p>
         <div style="display:flex;flex-wrap:wrap;gap:1.25rem;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(247,243,236,0.85);margin-top:0.35rem;">

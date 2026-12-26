@@ -41,9 +41,19 @@ class SaphayaStoreClass {
       ...parsed,
       settings: { ...base.settings, ...(parsed.settings || {}) },
       heroSlides: Array.isArray(parsed.heroSlides) && parsed.heroSlides.length >= 5 && parsed.heroSlides[0]?.description
-        ? parsed.heroSlides.map(slide => ['sigiriya', 'mirissa', 'ella', 'yala', 'kandy'].includes(slide.id)
-          ? { ...slide, image: base.heroSlides.find(defaultSlide => defaultSlide.id === slide.id).image }
-          : slide)
+        ? parsed.heroSlides.map((slide) => {
+          if (!['sigiriya', 'mirissa', 'ella', 'yala', 'kandy'].includes(slide.id)) return slide;
+          const defaultSlide = base.heroSlides.find((d) => d.id === slide.id);
+          return {
+            ...slide,
+            image: defaultSlide.image,
+            mobileImage: defaultSlide.mobileImage,
+            mobileCutout: defaultSlide.mobileCutout,
+            mobilePosition: defaultSlide.mobilePosition,
+            mobileTitleY: defaultSlide.mobileTitleY,
+            mobileTitleSize: defaultSlide.mobileTitleSize
+          };
+        })
         : base.heroSlides,
       tours: Array.isArray(parsed.tours) ? parsed.tours : base.tours,
       transfers: Array.isArray(parsed.transfers) ? parsed.transfers : base.transfers,

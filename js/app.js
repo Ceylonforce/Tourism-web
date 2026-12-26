@@ -26,72 +26,17 @@ const NAV_ITEMS = [
 ];
 
 function getRoute() {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw) return { name: 'home', param: null };
-  const [name, ...rest] = raw.split('/');
-  return { name: name || 'home', param: rest.join('/') || null };
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+  const qIdx = rawHash.indexOf('?');
+  const path = qIdx >= 0 ? rawHash.slice(0, qIdx) : rawHash;
+  const queryStr = qIdx >= 0 ? rawHash.slice(qIdx + 1) : '';
+  const query = new URLSearchParams(queryStr);
+  if (!path) return { name: 'home', param: null, query };
+  const [name, ...rest] = path.split('/');
+  return { name: name || 'home', param: rest.join('/') || null, query };
 }
 
 let headerSolidOverride = null;
-let pendingAmbientStart = null;
-let ambientMuted = localStorage.getItem('saphaya_ambient_muted') === 'true';
-let ambientFadeTimer = null;
-let ambientFadeInterval = null;
-
-function syncHomeAmbient(routeName) {
-  const audio = document.getElementById('homeAmbientAudio');
-  if (!audio) return;
-  audio.muted = ambientMuted;
-
-  if (pendingAmbientStart) {
-    window.removeEventListener('pointerdown', pendingAmbientStart);
-    window.removeEventListener('keydown', pendingAmbientStart);
-    pendingAmbientStart = null;
-  }
-
-  if (routeName === 'admin') {
-    audio.pause();
-    audio.currentTime = 0;
-    audio.volume = 1;
-    clearTimeout(ambientFadeTimer);
-    clearInterval(ambientFadeInterval);
-    ambientFadeTimer = null;
-    ambientFadeInterval = null;
-    return;
-  }
-
-  const start = () => {
-    audio.play().then(() => {
-      if (ambientFadeTimer || ambientFadeInterval) return;
-      audio.volume = 1;
-      ambientFadeTimer = window.setTimeout(() => {
-        ambientFadeTimer = null;
-        const fadeStarted = Date.now();
-        const fadeDuration = 2000;
-        ambientFadeInterval = window.setInterval(() => {
-          const progress = Math.min(1, (Date.now() - fadeStarted) / fadeDuration);
-          audio.volume = 1 - progress;
-          if (progress >= 1) {
-            clearInterval(ambientFadeInterval);
-            ambientFadeInterval = null;
-            audio.pause();
-            audio.currentTime = 0;
-            audio.volume = 1;
-          }
-        }, 50);
-      }, 10000);
-    }).catch(() => {});
-  };
-  start();
-  pendingAmbientStart = () => {
-    start();
-    window.removeEventListener('pointerdown', pendingAmbientStart);
-    window.removeEventListener('keydown', pendingAmbientStart);
-    pendingAmbientStart = null;
-  };
-  window.addEventListener('pointerdown', pendingAmbientStart, { once: true });
-  window.addEventListener('keydown', pendingAmbientStart, { once: true });
-}
 
 function renderShell(routeName) {
   const s = SaphayaStore.getSettings();
@@ -108,7 +53,7 @@ function renderShell(routeName) {
 
   header.innerHTML = `
     <div class="site-header__inner">
-      <a href="#home" aria-label="${escapeHtml(s.brandName)} Home">
+      <a href="#home" data-reset-atlas aria-label="${escapeHtml(s.brandName)} Home">
         ${renderBrandMark(logoVariant, true, s.brandName, s.subtitle)}
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -118,7 +63,6 @@ function renderShell(routeName) {
         }).join('')}
       </nav>
       <div class="header-actions">
-        <button type="button" class="header-sound-toggle" id="hdrSoundBtn" aria-label="${ambientMuted ? 'Unmute sound' : 'Mute sound'}" aria-pressed="${ambientMuted}" title="${ambientMuted ? 'Unmute sound' : 'Mute sound'}">${icon(ambientMuted ? 'volume-x' : 'volume', 19)}</button>
         <button type="button" class="btn ${header.classList.contains('is-solid') ? 'btn--primary' : 'btn--outline-light'} btn--sm btn--desktop" id="hdrBookBtn">Book Now</button>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu">${icon('menu', 20)}</button>
       </div>
@@ -126,31 +70,10 @@ function renderShell(routeName) {
   `;
 
   document.getElementById('hdrBookBtn').addEventListener('click', () => openBookingModal({ type: 'tour' }));
-  document.getElementById('hdrSoundBtn').addEventListener('click', () => {
-    ambientMuted = !ambientMuted;
-    localStorage.setItem('saphaya_ambient_muted', String(ambientMuted));
-    const audio = document.getElementById('homeAmbientAudio');
-    if (audio) {
-      audio.muted = ambientMuted;
-      if (!ambientMuted && getRoute().name !== 'admin') {
-        audio.pause();
-        audio.currentTime = 0;
-        audio.volume = 1;
-        clearTimeout(ambientFadeTimer);
-        clearInterval(ambientFadeInterval);
-        ambientFadeTimer = null;
-        ambientFadeInterval = null;
-        syncHomeAmbient(getRoute().name);
-      }
-    }
-    const button = document.getElementById('hdrSoundBtn');
-    const label = ambientMuted ? 'Unmute sound' : 'Mute sound';
-    button.setAttribute('aria-label', label);
-    button.setAttribute('title', label);
-    button.setAttribute('aria-pressed', String(ambientMuted));
-    button.innerHTML = icon(ambientMuted ? 'volume-x' : 'volume', 19);
-  });
   document.getElementById('navToggle').addEventListener('click', openMobileDrawer);
+  header.querySelector('[data-reset-atlas]')?.addEventListener('click', () => {
+    try { sessionStorage.removeItem('saphaya_atlas_return'); } catch {}
+  });
 
   footer.style.display = routeName === 'admin' ? 'none' : 'block';
   footer.innerHTML = `
@@ -220,7 +143,7 @@ function openMobileDrawer() {
           <button type="button" class="modal-close" data-close-drawer aria-label="Close menu">${icon('x', 18)}</button>
         </div>
         <nav class="mobile-drawer__links">
-          <a href="#home" class="${routeName === 'home' ? 'is-active' : ''}" data-close-drawer>Home</a>
+          <a href="#home" data-reset-atlas class="${routeName === 'home' ? 'is-active' : ''}" data-close-drawer>Home</a>
           ${NAV_ITEMS.map(
             (i) =>
               `<a href="#${i.route}" class="${routeName === i.route ? 'is-active' : ''}" data-close-drawer>${i.label}</a>`
@@ -237,6 +160,9 @@ function openMobileDrawer() {
   drawer.classList.add('is-open');
   drawer.querySelectorAll('[data-close-drawer]').forEach((el) => {
     el.addEventListener('click', () => drawer.classList.remove('is-open'));
+  });
+  drawer.querySelector('[data-reset-atlas]')?.addEventListener('click', () => {
+    try { sessionStorage.removeItem('saphaya_atlas_return'); } catch {}
   });
   document.getElementById('drawerBookBtn').addEventListener('click', () => {
     drawer.classList.remove('is-open');
@@ -258,20 +184,25 @@ function syncHeaderScroll() {
 }
 
 function navigate() {
-  const { name, param } = getRoute();
-  syncHomeAmbient(name);
+  const { name, param, query } = getRoute();
   const app = document.getElementById('app');
   headerSolidOverride = null;
   closeModal();
   clearViewTimers();
   renderShell(name);
 
+  if (name !== 'home' && name !== 'tour') {
+    try { sessionStorage.removeItem('saphaya_atlas_return'); } catch {}
+  }
+
+  let handledScroll = false;
+
   switch (name) {
     case 'tours':
       renderTours(app);
       break;
     case 'tour':
-      renderTourDetail(app, param);
+      renderTourDetail(app, param, query);
       break;
     case 'transfers':
       renderTransfers(app);
@@ -292,10 +223,12 @@ function navigate() {
       renderAdminView(app);
       break;
     default:
-      renderHome(app);
+      handledScroll = !!renderHome(app, query);
   }
 
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!handledScroll) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 window.addEventListener('hashchange', navigate);

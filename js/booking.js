@@ -33,11 +33,6 @@ export function closeModal() {
   modalRoot.innerHTML = '';
   modalRoot.classList.add('is-hidden');
   document.body.style.overflow = '';
-  const audio = document.getElementById('lightboxAmbientAudio');
-  if (audio) {
-    audio.pause();
-    audio.currentTime = 0;
-  }
 }
 
 function mountModal(html, { dark = false, narrow = false } = {}) {
@@ -620,11 +615,9 @@ export function openGalleryLightbox(items, startIndex = 0) {
           <div style="position:relative;width:100%;max-height:60vh;overflow:hidden;">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;max-height:60vh;object-fit:cover;opacity:0.78;" />
             <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.85rem;padding:1.5rem;text-align:center;background:rgba(7,24,41,0.38);">
-              <button type="button" class="btn btn--brass" id="lbPlayAmbient">${icon('volume', 16)} Play Ceylon Soundscape</button>
               <p style="max-width:44ch;font-size:0.88rem;color:#fdfbf7;">${escapeHtml(item.description || '')}</p>
               <span style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass-500);">Featured Reel Preview · ${escapeHtml(item.duration || '02:00')} (Add YouTube/MP4 URL in Admin)</span>
             </div>
-            <audio id="lightboxAmbientAudio" src="${escapeHtml(item.audio || 'sounds/sri-lanka-sound.mp3')}" loop></audio>
           </div>
         `
       : `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" />`;
@@ -654,20 +647,6 @@ export function openGalleryLightbox(items, startIndex = 0) {
     const next = document.getElementById('lbNext');
     if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + items.length) % items.length; renderSlide(); });
     if (next) next.addEventListener('click', () => { idx = (idx + 1) % items.length; renderSlide(); });
-
-    const playBtn = document.getElementById('lbPlayAmbient');
-    const audio = document.getElementById('lightboxAmbientAudio');
-    if (playBtn && audio) {
-      playBtn.addEventListener('click', () => {
-        if (audio.paused) {
-          audio.play().catch(() => {});
-          playBtn.innerHTML = `${icon('volume-x', 16)} Pause Soundscape`;
-        } else {
-          audio.pause();
-          playBtn.innerHTML = `${icon('volume', 16)} Play Ceylon Soundscape`;
-        }
-      });
-    }
   }
 
   renderSlide();
