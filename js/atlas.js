@@ -1051,11 +1051,16 @@ function renderSapphireGemNetworkSvg() {
           <circle class="atlas-gem-hub__aura" cx="0" cy="0" r="44" />
           <circle class="atlas-gem-hub__ring" cx="0" cy="0" r="35" />
           <circle class="atlas-gem-hub__disc" cx="0" cy="0" r="28" />
-          <g class="atlas-map-wheel" fill="none" stroke="#0E2A47" stroke-width="2.1" stroke-linecap="round">
-            <circle cx="0" cy="0" r="14.5" />
-            <path d="M -13.5 -2 Q 0 2.5 13.5 -2" />
-            <path d="M 0 1 L 0 14.5" />
-            <circle cx="0" cy="0.5" r="3.4" fill="#C29B57" stroke="none" />
+          <g class="atlas-map-wheel" fill="none" stroke="#0E2A47" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -16.8 -8.8 A 18.8 18.8 0 0 1 -13.6 -13.5 M 16.8 -8.8 A 18.8 18.8 0 0 0 13.6 -13.5" stroke="#C29B57" stroke-width="1.3" opacity="0.7" />
+            <circle cx="0" cy="0" r="14.8" stroke-width="2.6" />
+            <circle cx="0" cy="0" r="11.6" stroke-width="1.05" opacity="0.38" />
+            <path d="M 0 -15.2 L 0 -12.2" stroke="#C29B57" stroke-width="1.8" />
+            <path d="M -14.2 -2.9 C -10.1 -1.7 -7.2 -1.3 -4.8 -1.3 M 14.2 -2.9 C 10.1 -1.7 7.2 -1.3 4.8 -1.3" stroke-width="2.2" />
+            <path d="M -14.0 0.8 C -10.3 1.3 -7.5 1.4 -5.0 1.3 M 14.0 0.8 C 10.3 1.3 7.5 1.4 5.0 1.3" stroke-width="1.3" opacity="0.65" />
+            <path d="M -2.0 5.0 L -2.0 14.2 M 2.0 5.0 L 2.0 14.2" stroke-width="1.7" />
+            <circle cx="0" cy="0" r="5.4" stroke-width="1.6" />
+            <circle cx="0" cy="0" r="2.8" fill="#C29B57" stroke="none" />
           </g>
           <text class="atlas-gem-hub__brand" x="0" y="-42" text-anchor="middle">01 · CHAUFFEUR</text>
         </g>
