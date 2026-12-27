@@ -793,14 +793,19 @@ const PROMISE_LOOP_MS = 4200;
 function renderPromiseAnimSvg(num) {
   switch (num) {
     case '01':
-      // Private Chauffeur-Guide: gently steering wheel + pulsing brass hub
+      // Private Chauffeur-Guide: sculpted luxury grand-touring steering wheel + pulsing brass hub
       return `
-        <svg class="atlas-panim atlas-panim--steer" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="atlas-panim atlas-panim--steer" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.2 11.2a14.2 14.2 0 0 1 2.4-3.6M30.8 11.2a14.2 14.2 0 0 0-2.4-3.6" stroke-width="1.1" opacity="0.45" />
           <g class="atlas-panim__wheel">
-            <circle cx="18" cy="18" r="11" />
-            <path d="M7.5 16.5c3.5 1.8 6.8 2 10.5 2s7-.2 10.5-2" />
-            <path d="M18 18.5V29" />
-            <circle class="atlas-panim__hub" cx="18" cy="18" r="2.6" fill="currentColor" stroke="none" />
+            <circle cx="18" cy="18" r="11.2" stroke-width="2.1" />
+            <circle cx="18" cy="18" r="8.8" stroke-width="0.9" opacity="0.4" />
+            <path d="M18 6.4v2.3" stroke-width="1.5" />
+            <path d="M7.2 15.8c3.1 0.9 5.3 1.2 7.2 1.2M28.8 15.8c-3.1 0.9-5.3 1.2-7.2 1.2" stroke-width="1.8" />
+            <path d="M7.4 18.6c2.8 0.4 4.9 0.5 6.8 0.4M28.6 18.6c-2.8 0.4-4.9 0.5-6.8 0.4" stroke-width="1.1" opacity="0.7" />
+            <path d="M16.5 21.8V28.8M19.5 21.8V28.8" stroke-width="1.35" />
+            <circle cx="18" cy="18" r="4.1" stroke-width="1.3" />
+            <circle class="atlas-panim__hub" cx="18" cy="18" r="2.1" fill="currentColor" stroke="none" />
           </g>
         </svg>`;
     case '02':

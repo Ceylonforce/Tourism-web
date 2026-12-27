@@ -4482,6 +4482,10 @@ p {
   }
 
   /* Act 0: Compact mobile cinema hero with 3-layer depth parallax */
+  :root {
+    --mobile-photo-grade: sepia(0.14) saturate(0.84) contrast(0.98) brightness(0.98) hue-rotate(-3deg);
+  }
+
   .sigiriya-hero__backdrop,
   .destination-hero__backdrop,
   .hero-cinema__cutout {
@@ -4492,10 +4496,39 @@ p {
     height: 100%;
     object-fit: cover;
     object-position: var(--hero-mobile-pos, 50% 50%);
+    filter: var(--mobile-photo-grade);
     user-select: none;
     pointer-events: none;
     will-change: transform;
     transform: translate3d(0, calc(var(--hero-photo-y, 0px) + var(--hero-scroll-p, 0) * -14px), 0) scale(1.06);
+  }
+
+  /* Warm-ivory / muted-sage / sapphire-shadow editorial film grade (mobile view only) */
+  .hero-cinema__slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(247, 243, 236, 0.1) 0%,
+      rgba(194, 155, 87, 0.06) 45%,
+      rgba(7, 24, 41, 0.18) 100%
+    );
+    mix-blend-mode: soft-light;
+  }
+
+  .tour-card__media img,
+  .atlas-dossier__mobile-cover img,
+  .atlas-backdrop__img,
+  .atlas-gal-card img,
+  .gallery-card img,
+  .gallery-item img,
+  .page-hero__bg,
+  .fleet-card img,
+  .about-mosaic img {
+    filter: var(--mobile-photo-grade);
   }
 
   .sigiriya-hero.is-active .sigiriya-hero__backdrop,
