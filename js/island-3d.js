@@ -758,12 +758,68 @@ export async function createIsland3D(containerEl, options = {}) {
         break;
       }
       case 'yala': {
-        // Twin faceted granite rocks + flat-top geometric acacia canopy
-        addBlueprintPart(model, new THREE.DodecahedronGeometry(0.078, 0), edgeMat, -0.04, 0.095, 0.01, 0, 0, 0, 1.1, 0.8, 0.9);
-        addBlueprintPart(model, new THREE.DodecahedronGeometry(0.056, 0), edgeMat, 0.05, 0.078, -0.02, 0, 0, 0, 0.95, 1.15, 0.85);
-        addBlueprintPart(model, new THREE.CylinderGeometry(0.012, 0.018, 0.15, 6), edgeMat, 0.022, 0.145, 0.038);
-        addBlueprintPart(model, new THREE.CylinderGeometry(0.095, 0.055, 0.03, 7), edgeMat, 0.022, 0.228, 0.038);
-        tipHeight = 0.40;
+        // Yala 4×4 Open-Sided Safari Jeep — blueprint wireframe with bullbar, roll-cage canopy, tiered seats & spare tire
+        const jeep = new THREE.Group();
+        jeep.rotation.y = -0.42;
+        model.add(jeep);
+
+        const detailMat = trackMat(
+          new THREE.LineBasicMaterial({
+            color: 0xaad4ff,
+            transparent: true,
+            opacity: 0.52
+          })
+        );
+
+        // 4 chunky off-road wheels + axles (sitting cleanly on plinth top y = 0.036)
+        const wheelCoords = [
+          [0.074, 0.058],
+          [0.074, -0.058],
+          [-0.072, 0.058],
+          [-0.072, -0.058]
+        ];
+        wheelCoords.forEach(([wx, wz]) => {
+          addBlueprintPart(jeep, new THREE.CylinderGeometry(0.032, 0.032, 0.024, 12), edgeMat, wx, 0.068, wz, Math.PI / 2, 0, 0);
+        });
+        addBlueprintPart(jeep, new THREE.CylinderGeometry(0.006, 0.006, 0.112, 6), detailMat, 0.074, 0.068, 0, Math.PI / 2, 0, 0);
+        addBlueprintPart(jeep, new THREE.CylinderGeometry(0.006, 0.006, 0.112, 6), detailMat, -0.072, 0.068, 0, Math.PI / 2, 0, 0);
+
+        // Raised chassis, lower body tub & front hood
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.215, 0.016, 0.088), detailMat, 0.002, 0.074, 0);
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.228, 0.04, 0.104), edgeMat, 0.002, 0.102, 0);
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.078, 0.02, 0.096), edgeMat, 0.074, 0.128, 0);
+
+        // Front bullbar / bumper guard & dual headlights
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.018, 0.034, 0.108), edgeMat, 0.124, 0.106, 0);
+        addBlueprintPart(jeep, new THREE.CylinderGeometry(0.009, 0.009, 0.012, 8), detailMat, 0.12, 0.118, 0.034, 0, 0, Math.PI / 2);
+        addBlueprintPart(jeep, new THREE.CylinderGeometry(0.009, 0.009, 0.012, 8), detailMat, 0.12, 0.118, -0.034, 0, 0, Math.PI / 2);
+
+        // Tilted windshield frame & off-road snorkel
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.01, 0.058, 0.098), edgeMat, 0.036, 0.16, 0, 0, 0, 0.22);
+        addBlueprintPart(jeep, new THREE.CylinderGeometry(0.005, 0.005, 0.078, 6), detailMat, 0.048, 0.156, 0.055, 0, 0, 0.18);
+
+        // Open-sided safari roll-cage pillars
+        [
+          [-0.022, 0.047],
+          [-0.022, -0.047],
+          [-0.102, 0.047],
+          [-0.102, -0.047]
+        ].forEach(([px, pz]) => {
+          addBlueprintPart(jeep, new THREE.BoxGeometry(0.008, 0.072, 0.008), edgeMat, px, 0.156, pz);
+        });
+
+        // Raised safari sun-canopy roof & luggage rack
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.158, 0.012, 0.108), edgeMat, -0.034, 0.194, 0);
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.126, 0.014, 0.088), detailMat, -0.046, 0.207, 0);
+
+        // Tiered safari viewing benches inside the open rear cabin
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.034, 0.022, 0.084), detailMat, -0.024, 0.133, 0);
+        addBlueprintPart(jeep, new THREE.BoxGeometry(0.034, 0.028, 0.084), detailMat, -0.078, 0.138, 0);
+
+        // Rear-mounted spare off-road tire
+        addBlueprintPart(jeep, new THREE.CylinderGeometry(0.028, 0.028, 0.022, 10), edgeMat, -0.122, 0.112, 0, 0, 0, Math.PI / 2);
+
+        tipHeight = 0.35;
         break;
       }
       case 'mirissa': {
