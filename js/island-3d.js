@@ -555,12 +555,150 @@ export async function createIsland3D(containerEl, options = {}) {
         break;
       }
       case 'sigiriya': {
-        // Sigiriya Lion Rock — faceted monolith + flat royal citadel summit
-        addBlueprintPart(model, new THREE.CylinderGeometry(0.09, 0.118, 0.24, 7), edgeMat, 0, 0.156, 0);
-        addBlueprintPart(model, new THREE.CylinderGeometry(0.098, 0.082, 0.065, 7), edgeMat, 0.005, 0.3, -0.005);
-        addBlueprintPart(model, new THREE.BoxGeometry(0.095, 0.028, 0.075), edgeMat, 0, 0.346, 0);
-        addBlueprintPart(model, new THREE.BoxGeometry(0.045, 0.028, 0.045), edgeMat, -0.015, 0.37, 0.01);
-        tipHeight = 0.50;
+        // Sigiriya Lion Rock — architectural blueprint wireframe matching real ~660m × 370m × 200m table monolith
+        const sigiriyaGroup = new THREE.Group();
+        sigiriyaGroup.rotation.y = -0.32;
+        model.add(sigiriyaGroup);
+
+        const contourMat = trackMat(
+          new THREE.LineBasicMaterial({
+            color: 0xaad4ff,
+            transparent: true,
+            opacity: 0.42
+          })
+        );
+
+        // 1. Sculpted rounded-rectangular table monolith with undercut belly & overhanging cliff walls
+        const rings = [
+          { y: 0.022, sx: 1.32, sz: 1.36, crag: 0.08 }, // Broad forested talus skirt
+          { y: 0.058, sx: 1.16, sz: 1.18, crag: 0.06 }, // Lower rocky hillside
+          { y: 0.092, sx: 0.94, sz: 0.92, crag: 0.04 }, // Undercut rock belly / waist
+          { y: 0.125, sx: 1.01, sz: 1.01, crag: 0.04 }, // Lower sheer cliff swell
+          { y: 0.162, sx: 1.06, sz: 1.05, crag: 0.04 }, // Iconic overhanging cliff brow
+          { y: 0.194, sx: 1.02, sz: 1.00, crag: 0.03 }, // Upper cliff shoulder
+          { y: 0.212, sx: 0.96, sz: 0.94, crag: 0.015 } // Flat summit plateau rim
+        ];
+        const segs = 22;
+        const baseRx = 0.142;
+        const baseRz = 0.086;
+
+        const ringPts = rings.map((r, ri) => {
+          const pts = [];
+          for (let i = 0; i < segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            const ca = Math.cos(a);
+            const sa = Math.sin(a);
+            // Superellipse (rounded rectangular table-rock footprint)
+            const exp = 0.72;
+            const sxShape = Math.sign(ca) * Math.pow(Math.abs(ca), exp);
+            const szShape = Math.sign(sa) * Math.pow(Math.abs(sa), exp);
+            // Natural granite fissures & subtle cleft on right flank (a ~ 0.15) for the stairway
+            const cleft = ri >= 2 ? -0.075 * Math.exp(-Math.pow(Math.atan2(Math.sin(a - 0.18), Math.cos(a - 0.18)) / 0.28, 2)) : 0;
+            const crag =
+              1 +
+              0.055 * Math.sin(a * 4 + 0.6) +
+              0.038 * Math.cos(a * 7 - 0.9) +
+              r.crag * Math.sin(a * 5 + ri * 1.3) +
+              cleft;
+            pts.push([sxShape * baseRx * r.sx * crag, r.y, szShape * baseRz * r.sz * crag]);
+          }
+          return pts;
+        });
+
+        // Solid occluded core mesh
+        const verts = [];
+        const pushTri = (a, b, c) => {
+          verts.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+        };
+        for (let r = 0; r < rings.length - 1; r++) {
+          for (let i = 0; i < segs; i++) {
+            const next = (i + 1) % segs;
+            const v00 = ringPts[r][i];
+            const v01 = ringPts[r][next];
+            const v10 = ringPts[r + 1][i];
+            const v11 = ringPts[r + 1][next];
+            pushTri(v00, v10, v11);
+            pushTri(v00, v11, v01);
+          }
+        }
+        const topCenter = [0, rings[rings.length - 1].y, 0];
+        const botCenter = [0, rings[0].y, 0];
+        const topRing = ringPts[ringPts.length - 1];
+        const botRing = ringPts[0];
+        for (let i = 0; i < segs; i++) {
+          const next = (i + 1) % segs;
+          pushTri(topCenter, topRing[next], topRing[i]);
+          pushTri(botCenter, botRing[i], botRing[next]);
+        }
+
+        const rockGeo = trackGeo(new THREE.BufferGeometry());
+        rockGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+        rockGeo.computeVertexNormals();
+        sigiriyaGroup.add(new THREE.Mesh(rockGeo, coreMatShared));
+
+        // Clean architectural quad-grid wireframe (horizontal contour strata + vertical rock fissures, no messy diagonals)
+        const primaryLines = [];
+        const secondaryLines = [];
+        const pushSeg = (arr, a, b) => arr.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+        for (let r = 0; r < rings.length; r++) {
+          const isKeyContour = r === 0 || r === 2 || r === 4 || r === rings.length - 1;
+          const target = isKeyContour ? primaryLines : secondaryLines;
+          for (let i = 0; i < segs; i++) {
+            pushSeg(target, ringPts[r][i], ringPts[r][(i + 1) % segs]);
+          }
+        }
+        for (let i = 0; i < segs; i++) {
+          const isMajorRib = i % 2 === 0;
+          const target = isMajorRib ? primaryLines : secondaryLines;
+          for (let r = 0; r < rings.length - 1; r++) {
+            pushSeg(target, ringPts[r][i], ringPts[r + 1][i]);
+          }
+        }
+        const priLineGeo = trackGeo(new THREE.BufferGeometry());
+        priLineGeo.setAttribute('position', new THREE.Float32BufferAttribute(primaryLines, 3));
+        sigiriyaGroup.add(new THREE.LineSegments(priLineGeo, edgeMat));
+
+        const secLineGeo = trackGeo(new THREE.BufferGeometry());
+        secLineGeo.setAttribute('position', new THREE.Float32BufferAttribute(secondaryLines, 3));
+        sigiriyaGroup.add(new THREE.LineSegments(secLineGeo, contourMat));
+
+        // 2. Stepped Royal Citadel Summit Complex (covering the broad flat plateau)
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.235, 0.011, 0.125), edgeMat, -0.004, 0.217, 0);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.185, 0.013, 0.098), edgeMat, -0.012, 0.229, -0.004);
+        // Upper palace terraces & pavilions
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.088, 0.016, 0.064), edgeMat, -0.036, 0.243, -0.012);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.048, 0.013, 0.038), edgeMat, -0.042, 0.257, -0.014);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.064, 0.014, 0.056), edgeMat, 0.046, 0.241, -0.006);
+        // Sunken royal water cistern & lower stepped terrace on east/front edge
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.048, 0.01, 0.038), edgeMat, 0.044, 0.228, 0.036);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.056, 0.011, 0.034), edgeMat, -0.022, 0.232, 0.034);
+        // Summit connecting stairway
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.018, 0.016, 0.026), edgeMat, 0.018, 0.235, 0.012, 0.45, 0, 0);
+
+        // 3. Ascending Cliff-Face Stairway & Lion Terrace Bastions (right/front-right flank)
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.044, 0.016, 0.036), edgeMat, 0.132, 0.105, 0.024);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.022, 0.068, 0.02), edgeMat, 0.136, 0.152, 0.022, 0, 0, 0.16);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.02, 0.056, 0.02), edgeMat, 0.154, 0.068, 0.034, 0, 0, 0.48);
+
+        // 4. Lower Ceremonial Boulder-Garden Entrance Terraces & Central Steps (front foreground)
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.118, 0.018, 0.058), edgeMat, 0.005, 0.046, 0.105);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.088, 0.016, 0.044), edgeMat, 0.005, 0.063, 0.094);
+        addBlueprintPart(sigiriyaGroup, new THREE.BoxGeometry(0.026, 0.018, 0.042), edgeMat, -0.002, 0.042, 0.134, 0.42, 0, 0);
+
+        // 5. Architectural wireframe jungle canopy clusters around base & summit rim for scale
+        const treeSpots = [
+          [-0.145, 0.052, 0.065, 0.016],
+          [-0.092, 0.056, 0.112, 0.015],
+          [0.095, 0.052, 0.115, 0.016],
+          [0.168, 0.048, -0.042, 0.015],
+          [-0.108, 0.228, 0.026, 0.012],
+          [0.088, 0.228, -0.036, 0.012]
+        ];
+        treeSpots.forEach(([tx, ty, tz, tr]) => {
+          addBlueprintPart(sigiriyaGroup, new THREE.IcosahedronGeometry(tr, 0), contourMat, tx, ty, tz);
+        });
+
+        tipHeight = 0.39;
         break;
       }
       case 'trincomalee': {
