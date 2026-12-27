@@ -71,16 +71,13 @@ function renderShell(routeName) {
 
   document.getElementById('hdrBookBtn').addEventListener('click', () => openBookingModal({ type: 'tour' }));
   document.getElementById('navToggle').addEventListener('click', openMobileDrawer);
-  header.querySelector('[data-reset-atlas]')?.addEventListener('click', () => {
-    try { sessionStorage.removeItem('saphaya_atlas_return'); } catch {}
-  });
 
   footer.style.display = routeName === 'admin' ? 'none' : 'block';
   footer.innerHTML = `
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="#home">${renderBrandMark('light', true, s.brandName, s.subtitle)}</a>
+          <a href="#home" data-reset-atlas aria-label="${escapeHtml(s.brandName)} Home">${renderBrandMark('light', true, s.brandName, s.subtitle)}</a>
           <p class="footer-bio">
             Private chauffeur-guided Sri Lanka itineraries, fixed-rate airport transfers, and tailor-made island escapes hosted personally by ${escapeHtml(s.ownerName)}.
           </p>
@@ -139,7 +136,9 @@ function openMobileDrawer() {
     <div class="mobile-drawer__panel">
       <div>
         <div class="mobile-drawer__head">
-          ${renderBrandMark('dark', true, s.brandName, s.subtitle)}
+          <a href="#home" data-reset-atlas data-close-drawer aria-label="${escapeHtml(s.brandName)} Home">
+            ${renderBrandMark('dark', true, s.brandName, s.subtitle)}
+          </a>
           <button type="button" class="modal-close" data-close-drawer aria-label="Close menu">${icon('x', 18)}</button>
         </div>
         <nav class="mobile-drawer__links">
@@ -160,9 +159,6 @@ function openMobileDrawer() {
   drawer.classList.add('is-open');
   drawer.querySelectorAll('[data-close-drawer]').forEach((el) => {
     el.addEventListener('click', () => drawer.classList.remove('is-open'));
-  });
-  drawer.querySelector('[data-reset-atlas]')?.addEventListener('click', () => {
-    try { sessionStorage.removeItem('saphaya_atlas_return'); } catch {}
   });
   document.getElementById('drawerBookBtn').addEventListener('click', () => {
     drawer.classList.remove('is-open');
@@ -232,6 +228,19 @@ function navigate() {
 }
 
 window.addEventListener('hashchange', navigate);
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('[data-reset-atlas]');
+  if (!link) return;
+  try { sessionStorage.removeItem('saphaya_atlas_return'); } catch {}
+  if (getRoute().name === 'home') {
+    e.preventDefault();
+    if (window.location.hash !== '#home') {
+      history.replaceState(null, '', '#home');
+    }
+    navigate();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 window.addEventListener('scroll', syncHeaderScroll, { passive: true });
 window.addEventListener('saphaya:header', (e) => {
   const next = e.detail?.solid ?? null;
