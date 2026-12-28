@@ -900,7 +900,7 @@ export function renderAbout(root) {
           </div>
         </div>
         <div class="split-editorial__media">
-          <img src="images/destinations/sigiriya-lotus.png" alt="Sri Lankan lotus and heritage fortress" />
+          <img src="images/destinations/sigiriya-lotus.jpg" alt="Sigiriya Lion Rock rising above the central jungle" />
         </div>
       </div>
     </section>
