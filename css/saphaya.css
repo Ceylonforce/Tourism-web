@@ -7232,6 +7232,299 @@ p {
   }
 }
 
+/* ---------- Page Loading Screen ---------- */
+body.is-loading {
+  overflow: hidden;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 44%, #143658 0%, var(--sapphire-900) 48%, var(--sapphire-950) 100%);
+  color: var(--ivory-50);
+  overflow: hidden;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s ease;
+}
+
+.page-loader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader__bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.page-loader__glow {
+  width: min(76vw, 540px);
+  height: min(76vw, 540px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 155, 87, 0.22) 0%, rgba(194, 155, 87, 0.06) 42%, transparent 72%);
+  animation: loaderGlowPulse 3.2s ease-in-out infinite;
+}
+
+.page-loader__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(194, 155, 87, 0.16);
+}
+
+.page-loader__ring--outer {
+  width: min(78vw, 460px);
+  height: min(78vw, 460px);
+  border-top-color: rgba(194, 155, 87, 0.55);
+  border-right-color: rgba(253, 251, 247, 0.14);
+  animation: loaderSpin 14s linear infinite;
+}
+
+.page-loader__ring--inner {
+  width: min(62vw, 370px);
+  height: min(62vw, 370px);
+  border-style: dashed;
+  border-color: rgba(194, 155, 87, 0.14);
+  border-bottom-color: rgba(194, 155, 87, 0.45);
+  animation: loaderSpinReverse 18s linear infinite;
+}
+
+.page-loader__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.45rem;
+  width: min(88vw, 390px);
+  text-align: center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.page-loader.is-leaving .page-loader__stage {
+  transform: translateY(-18px) scale(0.97);
+  opacity: 0;
+}
+
+.page-loader__logo-wrap {
+  position: relative;
+  width: min(74vw, 310px);
+  aspect-ratio: 786 / 344;
+  animation: loaderLogoReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-loader__logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.42));
+}
+
+.page-loader__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 238, 194, 0.68) 46%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(194, 155, 87, 0.52) 54%,
+    transparent 76%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  -webkit-mask-image: url('../assets/saphaya-logo-light.png');
+  mask-image: url('../assets/saphaya-logo-light.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  animation: loaderSheen 2.4s ease-in-out 0.35s infinite;
+  pointer-events: none;
+}
+
+.page-loader__spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #e8cb88;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(232, 203, 136, 0.85));
+}
+
+.page-loader__spark--1 {
+  top: -12px;
+  right: 16%;
+  width: 12px;
+  height: 12px;
+  animation: loaderTwinkle 2.2s ease-in-out 0.2s infinite;
+}
+
+.page-loader__spark--2 {
+  top: 22%;
+  left: -2%;
+  width: 8px;
+  height: 8px;
+  animation: loaderTwinkle 2.6s ease-in-out 0.85s infinite;
+}
+
+.page-loader__spark--3 {
+  bottom: 30%;
+  right: -2%;
+  width: 9px;
+  height: 9px;
+  animation: loaderTwinkle 2.4s ease-in-out 1.35s infinite;
+}
+
+.page-loader__progress {
+  position: relative;
+  width: min(62vw, 220px);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(253, 251, 247, 0.14);
+  overflow: hidden;
+  animation: loaderFadeUp 0.8s ease 0.25s both;
+}
+
+.page-loader__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(194, 155, 87, 0.35), var(--brass-500), #f2dfb1);
+  box-shadow: 0 0 12px rgba(194, 155, 87, 0.75);
+  animation: loaderProgress 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-loader__tagline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(253, 251, 247, 0.74);
+  animation: loaderFadeUp 0.85s ease 0.4s both;
+}
+
+@keyframes loaderLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes loaderSheen {
+  0% {
+    background-position: 140% 0;
+  }
+  55%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes loaderGlowPulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes loaderTwinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45) rotate(0deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.1) rotate(18deg);
+  }
+}
+
+@keyframes loaderProgress {
+  0% {
+    transform: scaleX(0.06);
+  }
+  45% {
+    transform: scaleX(0.58);
+  }
+  85% {
+    transform: scaleX(0.9);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loaderFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__glow,
+  .page-loader__ring,
+  .page-loader__logo-wrap,
+  .page-loader__sheen,
+  .page-loader__spark,
+  .page-loader__progress,
+  .page-loader__bar,
+  .page-loader__tagline {
+    animation: none !important;
+  }
+  .page-loader__bar {
+    transform: scaleX(1);
+  }
+  .page-loader__spark {
+    display: none;
+  }
+}
+
 /* ---------- Print Receipt ---------- */
 @media print {
   .site-header,

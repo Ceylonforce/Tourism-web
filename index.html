@@ -24,9 +24,44 @@
   />
 
   <link rel="stylesheet" href="css/saphaya.css" />
+  <link rel="preload" as="image" type="image/png" href="assets/saphaya-logo-light.png" fetchpriority="high" />
   <link rel="preload" as="image" type="image/jpeg" href="images/destinations/sigiriya-hero.jpg" fetchpriority="high" />
+  <noscript>
+    <style>#pageLoader { display: none !important; }</style>
+  </noscript>
 </head>
-<body>
+<body class="is-loading">
+  <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Saphaya Sri Lanka">
+    <div class="page-loader__bg" aria-hidden="true">
+      <div class="page-loader__glow"></div>
+      <div class="page-loader__ring page-loader__ring--outer"></div>
+      <div class="page-loader__ring page-loader__ring--inner"></div>
+    </div>
+
+    <div class="page-loader__stage">
+      <span class="page-loader__spark page-loader__spark--1" aria-hidden="true"></span>
+      <span class="page-loader__spark page-loader__spark--2" aria-hidden="true"></span>
+      <span class="page-loader__spark page-loader__spark--3" aria-hidden="true"></span>
+
+      <div class="page-loader__logo-wrap">
+        <img
+          src="assets/saphaya-logo-light.png"
+          alt="Saphaya Tour Agency"
+          class="page-loader__logo"
+          decoding="sync"
+          fetchpriority="high"
+        />
+        <span class="page-loader__sheen" aria-hidden="true"></span>
+      </div>
+
+      <div class="page-loader__progress" aria-hidden="true">
+        <span class="page-loader__bar"></span>
+      </div>
+
+      <p class="page-loader__tagline">Private Chauffeur Journeys &middot; Sri Lanka</p>
+    </div>
+  </div>
+
   <header id="siteHeader" class="site-header"></header>
 
   <main id="app" aria-live="polite"></main>
