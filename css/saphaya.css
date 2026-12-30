@@ -327,6 +327,28 @@ p {
 .brand-emblem {
   flex-shrink: 0;
   display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-logo {
+  display: block;
+  height: 50px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.site-header .brand-logo {
+  height: 50px;
+}
+
+.site-footer .brand-logo {
+  height: 62px;
+}
+
+.mobile-drawer .brand-logo {
+  height: 46px;
 }
 
 .brand-lockup__text {

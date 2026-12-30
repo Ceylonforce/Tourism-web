@@ -1,54 +1,25 @@
-// Saphaya Sri Lanka — Inline Vector Brand Marks & UI Icons
+// Saphaya Sri Lanka — Brand Marks & Inline Vector UI Icons
 
-const EMBLEM_PATHS = {
-  dark: `
-    <path d="M50 4C46 14 14 52 14 78c0 21.5 16.2 38 36 38s36-16.5 36-38C86 52 54 14 50 4z" fill="#0E2A47"/>
-    <g fill="#FDFBF7">
-      <path d="M50 44c6.2 9.5 8.8 19.5 7.4 29.8L50 85.5l-7.4-11.7C41.2 63.5 43.8 53.5 50 44z"/>
-      <path d="M35.5 52.5c6.4 5.2 10.6 13.8 12.2 25.5L46 86c-8.2-4.5-12.5-13.2-10.5-33.5z"/>
-      <path d="M64.5 52.5c2 20.3-2.3 29-10.5 33.5l-1.7-8c1.6-11.7 5.8-20.3 12.2-25.5z"/>
-      <path d="M23.5 67c8.2 1.2 15 6.8 19.2 17.5L40 89c-8.8-2.2-14.6-8.4-16.5-22z"/>
-      <path d="M76.5 67c-1.9 13.6-7.7 19.8-16.5 22l-2.7-4.5C61.5 73.8 68.3 68.2 76.5 67z"/>
-      <path d="M29.5 87.5c6.8-.4 12.6 1.2 17.5 4.8-6.4 2.4-13.4 1.6-17.5-4.8z"/>
-      <path d="M70.5 87.5c-4.1 6.4-11.1 7.2-17.5 4.8 4.9-3.6 10.7-5.2 17.5-4.8z"/>
-    </g>
-    <path d="M50 86v30" stroke="#C29B57" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <path d="M27 89.5c7.5 5.6 15.6 6.8 23 1.5 7.4 5.3 15.5 4.1 23-1.5" stroke="#C29B57" stroke-width="2.3" stroke-linecap="round" fill="none"/>
-  `,
-  light: `
-    <path d="M50 4C46 14 14 52 14 78c0 21.5 16.2 38 36 38s36-16.5 36-38C86 52 54 14 50 4z" fill="rgba(253,251,247,0.12)" stroke="#F9F6F0" stroke-width="2.5"/>
-    <g fill="#F9F6F0">
-      <path d="M50 44c6.2 9.5 8.8 19.5 7.4 29.8L50 85.5l-7.4-11.7C41.2 63.5 43.8 53.5 50 44z"/>
-      <path d="M35.5 52.5c6.4 5.2 10.6 13.8 12.2 25.5L46 86c-8.2-4.5-12.5-13.2-10.5-33.5z"/>
-      <path d="M64.5 52.5c2 20.3-2.3 29-10.5 33.5l-1.7-8c1.6-11.7 5.8-20.3 12.2-25.5z"/>
-      <path d="M23.5 67c8.2 1.2 15 6.8 19.2 17.5L40 89c-8.8-2.2-14.6-8.4-16.5-22z"/>
-      <path d="M76.5 67c-1.9 13.6-7.7 19.8-16.5 22l-2.7-4.5C61.5 73.8 68.3 68.2 76.5 67z"/>
-      <path d="M29.5 87.5c6.8-.4 12.6 1.2 17.5 4.8-6.4 2.4-13.4 1.6-17.5-4.8z"/>
-      <path d="M70.5 87.5c-4.1 6.4-11.1 7.2-17.5 4.8 4.9-3.6 10.7-5.2 17.5-4.8z"/>
-    </g>
-    <path d="M50 86v30" stroke="#C29B57" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <path d="M27 89.5c7.5 5.6 15.6 6.8 23 1.5 7.4 5.3 15.5 4.1 23-1.5" stroke="#C29B57" stroke-width="2.3" stroke-linecap="round" fill="none"/>
-  `
+const LOGO_SRC = {
+  dark: 'assets/saphaya-logo-primary.png',
+  light: 'assets/saphaya-logo-light.png'
 };
 
-export function renderEmblem(variant = 'dark', size = 34) {
-  const inner = variant === 'light' ? EMBLEM_PATHS.light : EMBLEM_PATHS.dark;
-  const h = Math.round(size * 1.24);
-  return `<svg class="brand-emblem" viewBox="0 0 100 124" width="${size}" height="${h}" aria-hidden="true">${inner}</svg>`;
+export function renderEmblem(variant = 'dark', size = 46) {
+  const src = variant === 'light' ? LOGO_SRC.light : LOGO_SRC.dark;
+  const h = Math.round(size * 1.25);
+  return `<img class="brand-emblem" src="${src}" alt="Saphaya Tour Agency" height="${h}" decoding="async" />`;
 }
 
-export function renderBrandMark(variant = 'dark', showSubtitle = true, brandName = 'SAPHAYA', subtitle = 'SRI LANKA') {
+export function renderBrandMark(variant = 'dark', _showSubtitle = true, brandName = 'SAPHAYA', _subtitle = 'SRI LANKA') {
   if (variant === 'icon') {
     return renderEmblem('dark', 36);
   }
+  const src = variant === 'light' ? LOGO_SRC.light : LOGO_SRC.dark;
   const colorClass = variant === 'light' ? 'brand-lockup--light' : 'brand-lockup--dark';
   return `
-    <span class="brand-lockup ${colorClass}">
-      ${renderEmblem(variant, 32)}
-      <span class="brand-lockup__text">
-        <span class="brand-lockup__name">${escapeHtml(brandName)}</span>
-        ${showSubtitle ? `<span class="brand-lockup__sub">${escapeHtml(subtitle)}</span>` : ''}
-      </span>
+    <span class="brand-lockup brand-lockup--img ${colorClass}">
+      <img class="brand-logo" src="${src}" alt="${escapeHtml(brandName)} Tour Agency" decoding="async" />
     </span>
   `;
 }
