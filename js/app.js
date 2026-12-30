@@ -111,6 +111,10 @@ function renderShell(routeName) {
       </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} ${escapeHtml(s.brandName)} ${escapeHtml(s.subtitle)}. All rights reserved.</span>
+        <span class="footer-credit">
+          <span>Designed &amp; Developed by</span>
+          <img src="assets/ceylonforce-logo.png" alt="Ceylonforce" class="footer-credit__logo" loading="lazy" decoding="async" />
+        </span>
         <a href="#admin" style="color:var(--brass-500);">Admin Panel</a>
       </div>
     </div>

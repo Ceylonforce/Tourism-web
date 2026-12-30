@@ -6614,6 +6614,27 @@ p {
   color: rgba(247, 243, 236, 0.56);
 }
 
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.76rem;
+  color: rgba(247, 243, 236, 0.62);
+}
+
+.footer-credit__logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-credit:hover .footer-credit__logo {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
 /* ---------- Single Floating WhatsApp Button ---------- */
 .whatsapp-fab {
   position: fixed;
