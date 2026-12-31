@@ -31,35 +31,51 @@
   </noscript>
 </head>
 <body class="is-loading">
-  <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Saphaya Sri Lanka">
+  <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Saphaya Tour Agency">
     <div class="page-loader__bg" aria-hidden="true">
+      <div class="page-loader__grain"></div>
       <div class="page-loader__glow"></div>
-      <div class="page-loader__ring page-loader__ring--outer"></div>
-      <div class="page-loader__ring page-loader__ring--inner"></div>
+    </div>
+
+    <!-- Minimal top-left coordinate telemetry & bottom-right skip control -->
+    <div class="page-loader__coords" aria-hidden="true">
+      <span>07°52′N</span>
+      <span class="page-loader__sep">·</span>
+      <span>80°46′E</span>
     </div>
 
     <div class="page-loader__stage">
-      <span class="page-loader__spark page-loader__spark--1" aria-hidden="true"></span>
-      <span class="page-loader__spark page-loader__spark--2" aria-hidden="true"></span>
-      <span class="page-loader__spark page-loader__spark--3" aria-hidden="true"></span>
+      <!-- Phase 1 & 2: Minimalist Sri Lanka Wireframe & Gold Bezier Route -->
+      <div id="plMapMount" class="page-loader__map" aria-hidden="true"></div>
 
-      <div class="page-loader__logo-wrap">
-        <img
-          src="assets/saphaya-logo-light.png"
-          alt="Saphaya Tour Agency"
-          class="page-loader__logo"
-          decoding="sync"
-          fetchpriority="high"
-        />
-        <span class="page-loader__sheen" aria-hidden="true"></span>
+      <!-- Phase 3: Exact Uploaded SAPHAYA Tour Agency Logo (Centered Final State) -->
+      <div class="page-loader__logo-panel">
+        <div class="page-loader__logo-wrap">
+          <img
+            src="assets/saphaya-logo-light.png"
+            alt="Saphaya Tour Agency"
+            class="page-loader__logo"
+            decoding="sync"
+            fetchpriority="high"
+          />
+          <span class="page-loader__sheen" aria-hidden="true"></span>
+        </div>
+        <p class="page-loader__tagline">Private Chauffeur Journeys &middot; Sri Lanka</p>
       </div>
-
-      <div class="page-loader__progress" aria-hidden="true">
-        <span class="page-loader__bar"></span>
-      </div>
-
-      <p class="page-loader__tagline">Private Chauffeur Journeys &middot; Sri Lanka</p>
     </div>
+
+    <!-- Minimal bottom telemetry bar + skippable control -->
+    <div class="page-loader__footer">
+      <div class="page-loader__telemetry">
+        <span id="plStatus" class="page-loader__status">SRI LANKA · TELEMETRY</span>
+        <span id="plPercent" class="page-loader__pct">0%</span>
+      </div>
+      <div class="page-loader__progress" aria-hidden="true">
+        <span id="plBar" class="page-loader__bar"></span>
+      </div>
+    </div>
+
+    <button type="button" id="plSkipBtn" class="page-loader__skip" aria-label="Skip intro">Skip</button>
   </div>
 
   <header id="siteHeader" class="site-header"></header>

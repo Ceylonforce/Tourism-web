@@ -3,6 +3,7 @@
 import { SaphayaStore } from './store.js';
 import { renderBrandMark, icon, buildWhatsAppUrl, escapeHtml } from './icons.js';
 import { openBookingModal, closeModal } from './booking.js';
+import { initPageLoader } from './preloader.js';
 import {
   renderHome,
   renderTours,
@@ -264,50 +265,6 @@ SaphayaStore.subscribe(() => {
   const { name } = getRoute();
   renderShell(name);
 });
-
-function dismissPageLoader() {
-  const loader = document.getElementById('pageLoader');
-  if (!loader || loader.dataset.dismissed === 'true') return;
-  loader.dataset.dismissed = 'true';
-  loader.classList.add('is-leaving');
-  document.body.classList.remove('is-loading');
-  window.setTimeout(() => {
-    loader.remove();
-  }, 760);
-}
-
-function initPageLoader() {
-  const loader = document.getElementById('pageLoader');
-  if (!loader) {
-    document.body.classList.remove('is-loading');
-    return;
-  }
-
-  const minDisplayMs = 1350;
-  const maxWaitMs = 3800;
-  const startedAt = performance.now();
-
-  const waitForLoad = new Promise((resolve) => {
-    if (document.readyState === 'complete') {
-      resolve();
-    } else {
-      window.addEventListener('load', resolve, { once: true });
-    }
-  });
-
-  const waitForFonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  const waitMinTime = new Promise((resolve) => {
-    const elapsed = performance.now() - startedAt;
-    window.setTimeout(resolve, Math.max(0, minDisplayMs - elapsed));
-  });
-
-  const fallbackTimer = window.setTimeout(dismissPageLoader, maxWaitMs);
-
-  Promise.all([waitForLoad, waitForFonts, waitMinTime]).then(() => {
-    window.clearTimeout(fallbackTimer);
-    dismissPageLoader();
-  });
-}
 
 document.addEventListener('DOMContentLoaded', () => {
   navigate();
