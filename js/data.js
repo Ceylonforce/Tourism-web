@@ -1,6 +1,6 @@
-// Saphaya Sri Lanka — Curated Default Content & Schema (v1)
+// Saphaya Sri Lanka — Curated Default Content & Schema (v2)
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const DEFAULT_DATA = {
   version: SCHEMA_VERSION,
@@ -590,24 +590,24 @@ export const DEFAULT_DATA = {
   ],
 
   gallery: [
-    { id: 'g1', type: 'photo', category: 'Heritage', title: 'Sigiriya Lion Rock Aerial', location: 'Matale District', image: 'images/gallery/sigiriya-aerial.jpg' },
-    { id: 'g2', type: 'video', category: 'Videos', title: 'Dawn Over Nine Arch Bridge', location: 'Ella, Hill Country', duration: '02:18', image: 'images/destinations/ella-nine-arch-train.png', description: 'Follow the morning blue train winding through misty tea hills and across the iconic nine-arch viaduct in Ella.', videoUrl: '' },
-    { id: 'g3', type: 'photo', category: 'Wildlife', title: 'Leopard on the Granite Outcrop', location: 'Yala National Park', image: 'images/gallery/leopard.jpg' },
-    { id: 'g4', type: 'photo', category: 'Coast', title: 'Palm Horizon at Mirissa', location: 'Southern Coast', image: 'images/gallery/mirissa-palms.jpg' },
-    { id: 'g5', type: 'photo', category: 'Highlands', title: 'Emerald Tea Ridges', location: 'Nuwara Eliya', image: 'images/gallery/tea-hills.jpg' },
-    { id: 'g6', type: 'photo', category: 'Culture', title: 'Kandyan Esala Perahera', location: 'Kandy', image: 'images/experiences/kandy-esala-perahera.jpg' },
+    { id: 'g1', type: 'photo', category: 'Heritage', title: 'Sigiriya Lion Rock & Royal Gardens', location: 'Matale District', image: 'images/destinations/sigiriya-rock-entrance.jpg' },
+    { id: 'g2', type: 'video', category: 'Videos', title: 'Dawn Over Nine Arch Bridge', location: 'Ella, Hill Country', duration: '02:18', image: 'images/destinations/ella-panorama.jpg', description: 'Follow the morning blue train winding through misty tea hills and across the iconic nine-arch viaduct in Ella.', videoUrl: '' },
+    { id: 'g3', type: 'photo', category: 'Wildlife', title: 'Leopard Country at Yala', location: 'Yala National Park', image: 'images/destinations/yala.jpg' },
+    { id: 'g4', type: 'photo', category: 'Coast', title: 'Palm Horizon at Mirissa', location: 'Southern Coast', image: 'images/destinations/mirissa.jpg' },
+    { id: 'g5', type: 'photo', category: 'Highlands', title: 'Emerald Tea Ridges', location: 'Nuwara Eliya', image: 'images/destinations/nuwara-eliya-tea-entrance.jpg' },
+    { id: 'g6', type: 'photo', category: 'Culture', title: 'Kandy Lake & Temple of the Tooth', location: 'Kandy', image: 'images/destinations/kandy-panorama.jpg' },
     { id: 'g7', type: 'video', category: 'Videos', title: 'Sacred Drums of Kandy', location: 'Temple of the Tooth', duration: '01:54', image: 'images/experiences/kandy_perahera_grand_parade.jpg', description: 'Lantern light, ceremonial drummers, and timeless heritage echoing around Kandy Lake during Sri Lanka’s grand cultural procession.', videoUrl: '' },
-    { id: 'g8', type: 'photo', category: 'Heritage', title: 'Polonnaruwa Sacred Ruins', location: 'North Central Province', image: 'images/gallery/polonnaruwa.jpg' },
-    { id: 'g9', type: 'photo', category: 'Coast', title: 'Stilt Fishermen at Dusk', location: 'Koggala & Weligama', image: 'images/gallery/stilt-fishermen.jpg' },
-    { id: 'g10', type: 'photo', category: 'Wildlife', title: 'Wild Elephant Gathering', location: 'Minneriya & Udawalawe', image: 'images/gallery/elephant-herd.jpg' },
-    { id: 'g11', type: 'photo', category: 'Heritage', title: 'Anuradhapura Stupas', location: 'Cultural Triangle', image: 'images/destinations/anuradhapura.jpg' },
+    { id: 'g8', type: 'photo', category: 'Heritage', title: 'Misty Dawn Over Sigiriya', location: 'Cultural Triangle', image: 'images/destinations/sander-traa-sigiriya.jpg' },
+    { id: 'g9', type: 'photo', category: 'Coast', title: 'Southern Coast & Lighthouse Bay', location: 'Down South', image: 'images/destinations/down-south-panorama.jpg' },
+    { id: 'g10', type: 'photo', category: 'Wildlife', title: 'Wild Elephants Bathing', location: 'Minneriya & Udawalawe', image: 'images/destinations/elephants-bathing.jpg' },
+    { id: 'g11', type: 'photo', category: 'Heritage', title: 'Ruwanwelisaya Great Stupa', location: 'Anuradhapura', image: 'images/destinations/anuradhapura-panorama.jpg' },
     { id: 'g12', type: 'photo', category: 'Coast', title: 'Galle Dutch Fort Ramparts', location: 'Galle', image: 'images/destinations/galle.jpg' },
     { id: 'g13', type: 'video', category: 'Videos', title: 'Wild Elephants at Golden Hour', location: 'Udawalawe Plains', duration: '02:42', image: 'images/destinations/wild-asian-elephants-entrance.jpg', description: 'Quiet afternoon scenes beside Udawalawe’s reservoirs as family herds cross the open savannah against the highland ridge.', videoUrl: '' },
     { id: 'g14', type: 'photo', category: 'Culture', title: 'Traditional Fire Dance', location: 'Kandy', image: 'images/experiences/kandy_fire_spinning_night.jpg' },
-    { id: 'g15', type: 'photo', category: 'Highlands', title: 'Ceylon Tea Tasting Ritual', location: 'Central Highlands', image: 'images/experiences/tea-tasting.jpg' },
-    { id: 'g16', type: 'photo', category: 'Culture', title: 'Clay-Pot Village Kitchen', location: 'Habarana', image: 'images/experiences/village-cooking.jpg' },
+    { id: 'g15', type: 'photo', category: 'Highlands', title: 'Blue Train on Nine Arch Viaduct', location: 'Demodara & Ella', image: 'images/destinations/demodara-nine-arch-entrance.jpg' },
+    { id: 'g16', type: 'photo', category: 'Coast', title: 'Bentota River & Lagoon', location: 'Southwest Coast', image: 'images/destinations/bentota.jpg' },
     { id: 'g17', type: 'photo', category: 'Coast', title: 'East Coast Clarity', location: 'Trincomalee', image: 'images/destinations/trincomalee.jpg' },
-    { id: 'g18', type: 'photo', category: 'Wildlife', title: 'Blue Whale Sanctuary', location: 'Mirissa Offshore', image: 'images/experiences/whale-watching.jpg' }
+    { id: 'g18', type: 'photo', category: 'Heritage', title: 'Colombo Oceanfront Skyline', location: 'Colombo', image: 'images/destinations/colombo.jpg' }
   ],
 
   reviews: [

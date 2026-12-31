@@ -741,7 +741,7 @@ export function renderGallery(root) {
     const items = activeCat === 'All' ? gallery : gallery.filter((g) => g.category === activeCat || (activeCat === 'Videos' && g.type === 'video'));
     root.innerHTML = `
       <section class="page-hero">
-        <div class="page-hero__bg" style="background-image:url('images/gallery/tea-hills.jpg');"></div>
+        <div class="page-hero__bg" style="background-image:url('images/destinations/nuwara-eliya-tea-entrance.jpg');"></div>
         <div class="page-hero__scrim"></div>
         <div class="page-hero__inner container">
           <span class="eyebrow eyebrow--light">Visual Journal</span>
@@ -765,7 +765,6 @@ export function renderGallery(root) {
                 (item, idx) => `
               <button type="button" class="gallery-card" data-gal-idx="${idx}">
                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-                ${item.type === 'video' ? `<span class="gallery-card__play">${icon('play', 20)}</span><span class="gallery-card__dur">${escapeHtml(item.duration || '02:00')}</span>` : ''}
                 <span class="gallery-card__overlay">
                   <span class="gallery-card__cat">${escapeHtml(item.category)} · ${escapeHtml(item.location || 'Sri Lanka')}</span>
                   <span class="gallery-card__title">${escapeHtml(item.title)}</span>

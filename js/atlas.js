@@ -728,11 +728,6 @@ function renderAtlasGalleryColumn(specs, gallery) {
           <span class="atlas-gal-card__tick atlas-gal-card__tick--br" aria-hidden="true"></span>
           <span class="atlas-gal-card__photo">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            ${
-              item.type === 'video'
-                ? `<span class="atlas-gal-card__play">${icon('play', 14)}</span><span class="atlas-gal-card__dur">${escapeHtml(item.duration || '02:00')}</span>`
-                : ''
-            }
             <span class="atlas-gal-card__meta">
               <span class="atlas-gal-card__top">
                 <span>${escapeHtml(placeLabel)}</span>
