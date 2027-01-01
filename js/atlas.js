@@ -902,40 +902,93 @@ function getReviewerGeo(countryStr = '') {
   return { ll: [48.8566, 2.3522], label: short };
 }
 
-function computeReviewArcs(reviews = []) {
-  const placedBadges = [];
+function buildReviewArcEntries(reviews = []) {
   return reviews.map((rev, idx) => {
     const geo = getReviewerGeo(rev.country);
-    const pts = buildGreatCirclePoints(geo.ll, CMB_LL, 42);
-    const vis = pts.filter(([x, y]) => x >= -24 && x <= 1464 && y >= -24 && y <= 844);
+    const pts = buildGreatCirclePoints(geo.ll, CMB_LL, 80);
+    const vis = pts.filter(
+      ([x, y], i) => (i % 2 === 0 || i === pts.length - 1) && x >= -24 && x <= 1464 && y >= -24 && y <= 844
+    );
     const d = vis.length >= 2 ? `M ${vis.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')}` : '';
-
-    // Search along the visible arc for the first clear origin-badge anchor
-    const inFramePts = pts.filter(([x, y]) => x >= 110 && x <= 1320 && y >= 156 && y <= 515);
-    const isClear = (x, y) => !placedBadges.some((p) => Math.abs(p.x - x) < 105 && Math.abs(p.y - y) < 30);
-
-    let chosen = inFramePts.find(([x, y]) => isClear(x, y)) || inFramePts[0] || vis[0] || [720, 320];
-    let bx = clamp(chosen[0], 115, 1320);
-    let by = clamp(chosen[1], 156, 510);
-
-    // Monotonic downward fallback if every point on the arc clashed with an existing badge
-    let guard = 0;
-    while (!isClear(bx, by) && guard < 10) {
-      by = Math.min(510, by + 32);
-      guard += 1;
-    }
-    placedBadges.push({ x: bx, y: by });
+    const pillW = Math.max(66, geo.label.length * 7.2 + 24);
 
     return {
       id: rev.id || `rev-${idx}`,
       d,
-      bx: +bx.toFixed(1),
-      by: +by.toFixed(1),
+      pts,
+      pillW,
       label: geo.label,
       name: rev.name || 'Guest',
       country: rev.country || ''
     };
   });
+}
+
+function placeReviewOriginBadges(entries = [], opts = {}) {
+  const W = Math.max(320, opts.stageW || (typeof window !== 'undefined' ? window.innerWidth : 1440));
+  const H = Math.max(420, opts.stageH || ((typeof window !== 'undefined' ? window.innerHeight : 900) - 78));
+  const isMobile = W <= 900;
+  const s = Math.max(W / 1440, H / 820);
+  const visMinX = 720 - W / (2 * s);
+  const visMaxX = 720 + W / (2 * s);
+  const visMinY = 410 - H / (2 * s);
+  const visMaxY = 410 + H / (2 * s);
+  const topPx = opts.topReservedPx ?? (isMobile ? 132 : 120);
+  const botPx = opts.botReservedPx ?? (isMobile ? 196 : 232);
+  const minY = clamp(visMinY + topPx / s, 148, 390);
+  const maxY = clamp(visMaxY - botPx / s, minY + 60, 535);
+
+  const placed = [];
+  const hitsSl = (b) => !(b.r < 688 || b.l > 756 || b.b < 380 || b.t > 466);
+
+  return entries.map((entry) => {
+    const minX = Math.max(110, visMinX + 16);
+    const maxX = Math.max(minX + 10, Math.min(1320, visMaxX - entry.pillW - 14));
+    const boxFor = (x, y) => ({ l: x - 9, r: x + 8 + entry.pillW + 6, t: y - 13, b: y + 13 });
+    const isClear = (x, y) => {
+      const rx = +x.toFixed(1);
+      const ry = +y.toFixed(1);
+      const b = boxFor(rx, ry);
+      if (hitsSl(b)) return false;
+      return !placed.some((p) => !(b.r + 2 < p.l || b.l > p.r + 2 || b.b + 2 < p.t || b.t > p.b + 2));
+    };
+
+    const inFrame = entry.pts.filter(([x, y]) => x >= minX && x <= maxX && y >= minY && y <= maxY);
+    let chosen = inFrame.find(([x, y]) => isClear(x, y));
+
+    if (!chosen && inFrame.length) {
+      outer: for (const [px, py] of inFrame) {
+        for (const dy of [-26, 26, -50, 50, -74, 74]) {
+          for (const dx of [0, -28, 28, -56, 56]) {
+            const cx = clamp(px + dx, minX, maxX);
+            const cy = clamp(py + dy, minY, maxY);
+            if (isClear(cx, cy)) {
+              chosen = [cx, cy];
+              break outer;
+            }
+          }
+        }
+      }
+    }
+
+    if (!chosen) {
+      chosen = inFrame[0] || [clamp(720, minX, maxX), clamp(300, minY, maxY)];
+    }
+
+    const bx = +chosen[0].toFixed(1);
+    const by = +chosen[1].toFixed(1);
+    placed.push(boxFor(bx, by));
+
+    return {
+      ...entry,
+      bx,
+      by
+    };
+  });
+}
+
+function computeReviewArcs(reviews = []) {
+  return placeReviewOriginBadges(buildReviewArcEntries(reviews));
 }
 
 function renderReviewCardHtml(r, idx, isClone = false) {
@@ -1683,6 +1736,18 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
   let settleUntil = 0;
   let hasDrawnForEntry = false;
   let scaleRatioR = 10;
+  let mobileFraming = {
+    isMobile: false,
+    act2: { y: 0, s: 1 },
+    act3: { y: 0, s: 1 },
+    act4: { y: 0, s: 1 }
+  };
+  const reviewArcEntries = buildReviewArcEntries(reviews);
+  const revOriginMap = new Map();
+  revOriginEls.forEach((el) => {
+    const id = el.dataset.revOrigin;
+    if (id) revOriginMap.set(id, el);
+  });
   let animRafId = null;
   let lastHeaderSolid = null;
   let lastNow = 0;
@@ -1925,6 +1990,70 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     return sectionTop + maxScroll * 0.94;
   }
 
+  function syncResponsiveLayout() {
+    const stageW = regionLayer?.clientWidth || window.innerWidth;
+    const stageH = regionLayer?.clientHeight || Math.max(420, window.innerHeight - 78);
+    const reviewsHeadEl = reviewsOverlay?.querySelector('.atlas-reviews-head');
+    const reviewsDockEl = reviewsOverlay?.querySelector('.atlas-reviews-dock');
+    const topReservedPx = (reviewsHeadEl?.offsetHeight || (stageW <= 900 ? 116 : 96)) + 16;
+    const botReservedPx = (reviewsDockEl?.offsetHeight || (stageW <= 900 ? 178 : 214)) + 16;
+
+    const placedArcs = placeReviewOriginBadges(reviewArcEntries, {
+      stageW,
+      stageH,
+      topReservedPx,
+      botReservedPx
+    });
+    placedArcs.forEach((arc) => {
+      const originEl = revOriginMap.get(arc.id);
+      if (originEl) {
+        originEl.setAttribute('transform', `translate(${arc.bx} ${arc.by})`);
+      }
+    });
+
+    if (window.innerWidth > 900 || isStaticViewport()) {
+      mobileFraming.isMobile = false;
+      if (islandWrap) islandWrap.style.transform = '';
+      return;
+    }
+
+    const iStageH = islandLayer?.clientHeight || Math.max(440, window.innerHeight - 78);
+    const wrapH = islandWrap?.offsetHeight || Math.min(window.innerHeight * 0.48, 395);
+    const solveCorridor = (topPad, botPad, fTop, fBot, maxScale) => {
+      const corridorH = Math.max(140, iStageH - topPad - botPad);
+      const span = Math.max(1, (fBot - fTop) * wrapH);
+      const s = clamp(corridorH / span, 0.52, maxScale);
+      const corridorMid = topPad + corridorH / 2;
+      const fMid = (fTop + fBot) / 2;
+      const y = corridorMid - iStageH / 2 - (fMid - 0.5) * wrapH * s;
+      return { y, s };
+    };
+
+    const sidebarEl = uiEl?.querySelector('.atlas-sidebar');
+    const top2 = (sidebarEl?.offsetHeight || 46) + 16;
+    const bot2 = (dossierEl?.offsetHeight || 168) + 18;
+
+    const galBarEl = galOverlay?.querySelector('.atlas-gal-bar');
+    const galLeftEl = galOverlay?.querySelector('.atlas-gal-col--left');
+    const galRightEl = galOverlay?.querySelector('.atlas-gal-col--right');
+    const ribH = galLeftEl?.offsetHeight || clamp(window.innerHeight * 0.15, 102, 136);
+    const top3 = 8 + (galBarEl?.offsetHeight || 30) + 6 + ribH + 14;
+    const bot3 = 10 + (galRightEl?.offsetHeight || ribH) + 14;
+
+    const promHeadEl = promiseOverlay?.querySelector('.atlas-promise-head');
+    const promTabsEl = promiseOverlay?.querySelector('.atlas-promise-tabs');
+    const promGridEl = promiseOverlay?.querySelector('.atlas-promise-grid');
+    const top4 = 12 + (promHeadEl?.offsetHeight || 86) + 12;
+    const bot4 = 14 + (promTabsEl?.offsetHeight || 38) + 8 + Math.max(promGridEl?.offsetHeight || 134, 134) + 14;
+
+    mobileFraming = {
+      isMobile: true,
+      act2: solveCorridor(top2, bot2, 0.1, 1.02, 0.96),
+      act3: solveCorridor(top3, bot3, 0.09, 0.97, 0.86),
+      act4: solveCorridor(top4, bot4, 0.09, 0.97, 0.88)
+    };
+  }
+
   function computeScaleRatio() {
     if (!regionLayer || !islandWrap) return 10;
     const regionW = regionLayer.offsetWidth || window.innerWidth;
@@ -2056,6 +2185,9 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
         islandLayer.style.opacity = '0';
         islandLayer.style.transform = `translate3d(0, 0, 0) scale(${(1 / scaleRatioR).toFixed(4)})`;
       }
+      if (islandWrap) {
+        islandWrap.style.transform = '';
+      }
       if (island3d) {
         island3d.setActive(false);
       }
@@ -2141,6 +2273,22 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
         const islandOpacity = smoothstep(0.12, 0.34, v) * (1 - smoothstep(0.66, 0.88, rv));
         islandLayer.style.transform = `translate3d(0, 0, 0) scale(${(z / scaleRatioR).toFixed(4)})`;
         islandLayer.style.opacity = String(+islandOpacity.toFixed(4));
+      }
+      if (islandWrap) {
+        if (mobileFraming.isMobile) {
+          const gE = easeInOutCubic(g);
+          const prE = easeInOutCubic(pr);
+          const y23 = mobileFraming.act2.y + (mobileFraming.act3.y - mobileFraming.act2.y) * gE;
+          const s23 = mobileFraming.act2.s + (mobileFraming.act3.s - mobileFraming.act2.s) * gE;
+          const targetY = y23 + (mobileFraming.act4.y - y23) * prE;
+          const targetS = s23 + (mobileFraming.act4.s - s23) * prE;
+          const w = smoothstep(0.42, 0.96, v) * (1 - smoothstep(0.04, 0.58, rv));
+          const frameY = targetY * w;
+          const frameS = 1 + (targetS - 1) * w;
+          islandWrap.style.transform = `translate3d(0, ${frameY.toFixed(2)}px, 0) scale(${frameS.toFixed(4)})`;
+        } else {
+          islandWrap.style.transform = '';
+        }
       }
 
       // Act-level visibility envelopes
@@ -2771,6 +2919,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
       heroSlidesEl,
       uiEl,
       islandLayer,
+      islandWrap,
       provincesEl,
       watermarkEl,
       pinsEl,
@@ -2822,6 +2971,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     drawRoute(activeRouteId);
     if (requestedPlaceId) openPlace(requestedPlaceId);
   } else if (requestedAct > 0) {
+    syncResponsiveLayout();
     scaleRatioR = computeScaleRatio();
     currentT = requestedAct;
     targetAct = requestedAct;
@@ -2846,6 +2996,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
     settleUntil = performance.now() + 500;
     if (requestedPlaceId) openPlace(requestedPlaceId);
   } else {
+    syncResponsiveLayout();
     scaleRatioR = computeScaleRatio();
     renderStage(0);
   }
@@ -3060,6 +3211,7 @@ export function mountIslandAtlas(root, tours = [], options = {}) {
       openingStage.classList.remove('is-static-mode');
       stage.classList.remove('is-static-mode');
     }
+    syncResponsiveLayout();
     scaleRatioR = computeScaleRatio();
     renderStage(currentT);
     if (targetAct === 4) {
